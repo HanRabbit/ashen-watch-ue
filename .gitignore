@@ -1,0 +1,14 @@
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+.vs/
+.idea/
+*.xcworkspace/
+*.xcodeproj/
+*.sln
+*.slnx
+.DS_Store
+# MCP client config is machine-local (loopback port)
+.mcp.json

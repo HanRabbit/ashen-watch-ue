@@ -1,0 +1,16 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "",
+	"Description": "Ashen Watch (UE5 migration of the Three.js vertical slice)",
+	"Modules": [
+		{ "Name": "AshenSim", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "AshenWatch", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "AshenWatchTests", "Type": "Developer", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "ModelContextProtocol", "Enabled": true },
+		{ "Name": "AllToolsets", "Enabled": true },
+		{ "Name": "EnhancedInput", "Enabled": true }
+	]
+}
