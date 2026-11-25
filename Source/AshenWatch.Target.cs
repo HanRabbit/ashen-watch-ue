@@ -7,6 +7,6 @@ public class AshenWatchTarget : TargetRules
 		Type = TargetType.Game;
 		DefaultBuildSettings = BuildSettingsVersion.Latest;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
-		ExtraModuleNames.AddRange(new[] { "AshenSim", "AshenWatch", "AshenWatchTests" });
+		ExtraModuleNames.AddRange(new[] { "AshenSim", "AshenWatch" });
 	}
 }

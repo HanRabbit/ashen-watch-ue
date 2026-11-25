@@ -1,3 +1,3 @@
 #include "Modules/ModuleManager.h"
 
-IMPLEMENT_MODULE(FDefaultModuleImpl, AshenWatch);
+IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, AshenWatch, "AshenWatch");

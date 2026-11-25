@@ -4,13 +4,46 @@
 	"Category": "",
 	"Description": "Ashen Watch (UE5 migration of the Three.js vertical slice)",
 	"Modules": [
-		{ "Name": "AshenSim", "Type": "Runtime", "LoadingPhase": "Default" },
-		{ "Name": "AshenWatch", "Type": "Runtime", "LoadingPhase": "Default" },
-		{ "Name": "AshenWatchTests", "Type": "Developer", "LoadingPhase": "Default" }
+		{
+			"Name": "AshenSim",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "AshenWatch",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "AshenWatchTests",
+			"Type": "UncookedOnly",
+			"LoadingPhase": "Default"
+		}
 	],
 	"Plugins": [
-		{ "Name": "ModelContextProtocol", "Enabled": true },
-		{ "Name": "AllToolsets", "Enabled": true },
-		{ "Name": "EnhancedInput", "Enabled": true }
+		{
+			"Name": "ModelContextProtocol",
+			"Enabled": true
+		},
+		{
+			"Name": "AllToolsets",
+			"Enabled": true
+		},
+		{
+			"Name": "EnhancedInput",
+			"Enabled": true
+		},
+		{
+			"Name": "ToolsetRegistry",
+			"Enabled": true
+		},
+		{
+			"Name": "PythonScriptPlugin",
+			"Enabled": true
+		},
+		{
+			"Name": "EditorScriptingUtilities",
+			"Enabled": true
+		}
 	]
 }
