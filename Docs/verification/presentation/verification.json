@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-26",
+  "engine": "5.8.4, Mac arm64, Metal SM6",
+  "reports": [
+    "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/FullMigration/report-32lkDWif/index.json",
+    "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/FullMigration/gpu-xdIycSUm/index.json",
+    "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/Presentation/review-khT4f2Ww/index.json"
+  ],
+  "packaged_smoke_log": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/FullMigration/packed-HHbwFpO9/stdout.log",
+  "sha256": {
+    "AshenWatch": "9e95500d987a808dd555acafdc3350c449f7a18d93ce5887c604c87770f66f2b",
+    "AshenWatch-Mac.ucas": "a19cb9bf57ca256fb5e1ae580727a47d935580ae475bc73d1c71c700a1797495",
+    "ThreePlayable.umap": "94bfc06fc13ce5a5149e4d16851ed950d995c3ef824c1e3a72ba653c3e651512",
+    "Blockout.umap": "fa2174264f24655c90c1988cc909247ff115b2da12cded7d2e65c615629f10e9",
+    "ThreeOriginal.umap": "4b0285b6f23cf6f6d71b69489a87b40079aace06245dc53a0513ec62aacc792a"
+  },
+  "web_reference_commit": "a7de377916c5c39f15acfefe524a07599197eacd",
+  "witnesses": {
+    "ue_before": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/Presentation/review-ibMpDOLh",
+    "ue_after": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/Presentation/review-khT4f2Ww",
+    "web": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Docs/verification/presentation/web-reference"
+  },
+  "results": {
+    "automation_reported_successes": 62,
+    "opt_in_motion_and_court_executed_separately": true,
+    "actual_metal_gameplay_tests": 2,
+    "runtime_scenery_components": 43,
+    "forest_sectors": 24,
+    "tree_instances": 3200,
+    "bound_courtyard_slots": 33,
+    "distinct_courtyard_material_instances": 32,
+    "targeted_material_compile_failures": 0
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "medieval_blocks_03": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/medieval_blocks_03/medieval_blocks_03_disp_1k.png",
+    "md5": "3e7f906dfa59870a9618d7b6a638cb20",
+    "sha256": "da15d7b5ed6444d6c85160dfe243a7afbc1d31cf7f5554e815db938ec7bf4f20",
+    "field": "Displacement",
+    "license": "Poly Haven CC0"
+  },
+  "rustic_stone_wall_02": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rustic_stone_wall_02/rustic_stone_wall_02_disp_1k.png",
+    "md5": "bd6a4902ac04f8e71e67cb4f9e4cf0b7",
+    "sha256": "464ff2f4c2c4fb8e6c88c6794ada1a0a80f023c010129c91479d42cfae5cc0ba",
+    "field": "Displacement",
+    "license": "Poly Haven CC0"
+  },
+  "worn_tile_floor": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/worn_tile_floor/worn_tile_floor_disp_1k.png",
+    "md5": "5e71e3e33a1ac2c79c0c55e93522205f",
+    "sha256": "a8e762d06457647be3a924dc326d9c835e608287b34f26c6469ce58467e62e8d",
+    "field": "Displacement",
+    "license": "Poly Haven CC0"
+  }
+}

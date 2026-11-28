@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "source": {
+    "path": "SourceArt/cinematic_dressing/WatchHood.glb",
+    "bytes": 17239404,
+    "sha256": "aa99d0da01bca9238efe696ce18a2e57562405e141ab495f7359fdfb8bdffb6f",
+    "vertices": 87231,
+    "triangles": 135000
+  },
+  "output": {
+    "path": "SourceArt/cinematic_dressing/WatchHoodShell.glb",
+    "bytes": 15771756,
+    "sha256": "a08f5a122cb2141fcffa63ddcf6c3f4b915c8eb54fddded7e4601044c072ff3f",
+    "vertices": 57471,
+    "triangles": 92003,
+    "boundsGlbMeters": {
+      "min": [
+        -0.11342594623565672,
+        -0.0394165802001953,
+        -0.21300404429435732
+      ],
+      "max": [
+        0.32830562591552737,
+        0.3383237504959106,
+        0.23749799251556394
+      ]
+    },
+    "boundsUeImportedMeters": {
+      "min": [
+        -0.11342594623565672,
+        -0.23749799251556394,
+        -0.0394165802001953
+      ],
+      "max": [
+        0.32830562591552737,
+        0.21300404429435732,
+        0.3383237504959106
+      ],
+      "size": [
+        0.4417315721511841,
+        0.4505020368099213,
+        0.3777403306961059
+      ]
+    }
+  },
+  "edit": {
+    "removedByFaceEllipsoid": 15226,
+    "removedByCowlCrop": 27771,
+    "keptTriangles": 92003,
+    "removedTriangles": 42997
+  },
+  "fit": {
+    "source_to_ue_scale": {
+      "forward_source_z": 0.3,
+      "right_source_x": 0.38,
+      "up_source_y": 0.24
+    },
+    "ue_translation_m": {
+      "x_forward": 0.1,
+      "y_right": -0.02,
+      "z_up": 0.11
+    },
+    "crop_source_y_max": -0.6
+  },
+  "orientation": "glTF output is authored for UE import: +X forward, +Y right, +Z up; source +Z became output +X.",
+  "uv": "TEXCOORD_0 copied unchanged",
+  "normals": "authored source normals inverse-transpose transformed and normalized",
+  "material": {
+    "materialCount": 1,
+    "textureCount": 3,
+    "imageCount": 3,
+    "imageSha256": [
+      "459961589b7ac25d5c79f5c1c101bccf7e3efcc4e03cc58f9da9132ecb655ef6",
+      "ef8ebc0b66fd06d91233857b540bb0dab3a37e876dd59d9d73991835e4468730",
+      "00bc99dfe9871e456be438a546d0598a573cc758fb809d0f993cf4379ff223b6"
+    ],
+    "baseColorTexture": {
+      "index": 1
+    },
+    "normalTexture": {
+      "index": 0
+    },
+    "metallicRoughnessTexture": {
+      "index": 2
+    }
+  },
+  "warnings": []
+}

@@ -1,0 +1,10 @@
+float y=1-UV.y, x=UV.x*2-1;
+float t=Seconds*1.85+.08*World.y;
+float adv=t-9*y;
+float bend=(.035+.17*y)*(sin(adv)+.48*sin(adv*1.9+3*y));
+float w=(.24+.20*sin(3.1*y))*(1-.78*y);
+float tip=.69+.07*sin(t*1.7)+.06*sin(t*.82+1.2);
+float body=(1-smoothstep(.30,1.,abs(x-bend)/max(.034,w)))*(1-smoothstep(tip-.28,tip+.11,y));
+float side=(1-smoothstep(.10,1.,abs(x+.25-.12*sin(adv*1.33))/.15))*(1-smoothstep(.23,.61+.08*sin(t),y));
+float curl=(1-smoothstep(.16,1.,abs(x-.31+.13*sin(adv*.91))/.14))*(1-smoothstep(.28,.72+.09*sin(t*.74),y));
+return saturate((body+.64*side+.76*curl)*smoothstep(.01,.16,y));

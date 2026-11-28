@@ -1,0 +1,19 @@
+{
+  "csv": "Saved/MotionReview/replay-UfUljylN/motion_review.csv",
+  "checks": 45,
+  "failed": 0,
+  "analysis": "Saved/MotionReview/replay-UfUljylN/motion_analysis.json",
+  "stages": {
+    "idle": 0.0,
+    "walk": 1.8,
+    "sprint": 3.1,
+    "stop": 0.0,
+    "strafe": 1.756,
+    "back": 1.8,
+    "settle": 0.0,
+    "turn180": 0.0,
+    "walk_after_turn": 1.8,
+    "diag_forward_right": 1.8,
+    "diag_stop": 0.0
+  }
+}

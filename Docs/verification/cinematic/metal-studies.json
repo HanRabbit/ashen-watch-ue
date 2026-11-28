@@ -1,0 +1,213 @@
+{
+  "rejected_hardware_lumen": {
+    "on1": {
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/rt-trial-224036/on1",
+      "frame_time_wall": {
+        "frames": 707,
+        "mean_ms": 21.621,
+        "p50_ms": 21.683,
+        "p95_ms": 23.48,
+        "p99_ms": 24.684,
+        "mean_fps": 46.25,
+        "one_percent_low_fps": 29.14,
+        "over_33ms": 3
+      },
+      "active_rt": {
+        "runtimeHWRT": "1",
+        "HWRTReflections": "1",
+        "HWRTScreenProbes": "0",
+        "HWRTRadianceCache": "0",
+        "HWRTDirect": "0",
+        "HWRTShadows": "0"
+      },
+      "settings": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "1",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0"
+      }
+    },
+    "off1": {
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/rt-trial-224036/off1",
+      "frame_time_wall": {
+        "frames": 753,
+        "mean_ms": 20.25,
+        "p50_ms": 20.025,
+        "p95_ms": 22.771,
+        "p99_ms": 23.931,
+        "mean_fps": 49.38,
+        "one_percent_low_fps": 31.58,
+        "over_33ms": 2
+      },
+      "active_rt": {
+        "runtimeHWRT": "0",
+        "HWRTReflections": "1",
+        "HWRTScreenProbes": "0",
+        "HWRTRadianceCache": "0",
+        "HWRTDirect": "0",
+        "HWRTShadows": "0"
+      },
+      "settings": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "1",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0"
+      }
+    },
+    "off2": {
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/rt-trial-224036/off2",
+      "frame_time_wall": {
+        "frames": 749,
+        "mean_ms": 20.346,
+        "p50_ms": 20.269,
+        "p95_ms": 22.601,
+        "p99_ms": 23.656,
+        "mean_fps": 49.15,
+        "one_percent_low_fps": 41.65,
+        "over_33ms": 0
+      },
+      "active_rt": {
+        "runtimeHWRT": "0",
+        "HWRTReflections": "1",
+        "HWRTScreenProbes": "0",
+        "HWRTRadianceCache": "0",
+        "HWRTDirect": "0",
+        "HWRTShadows": "0"
+      },
+      "settings": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "1",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0"
+      }
+    },
+    "on2": {
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/rt-trial-224036/on2",
+      "frame_time_wall": {
+        "frames": 707,
+        "mean_ms": 21.557,
+        "p50_ms": 21.408,
+        "p95_ms": 24.874,
+        "p99_ms": 30.182,
+        "mean_fps": 46.39,
+        "one_percent_low_fps": 31.64,
+        "over_33ms": 1
+      },
+      "active_rt": {
+        "runtimeHWRT": "1",
+        "HWRTReflections": "1",
+        "HWRTScreenProbes": "0",
+        "HWRTRadianceCache": "0",
+        "HWRTDirect": "0",
+        "HWRTShadows": "0"
+      },
+      "settings": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "1",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0"
+      }
+    }
+  },
+  "hardware_reflection_comp": [
+    "[2026.11.26-14.43.56:286][692]LogRHI: Display:     \u2503     0 \u2502      0 \u2502    0 \u2502    0 \u2502  0.0% \u250a          \u2502 0.000 ms \u2503     0 \u2502      0 \u2502    0 \u2502    0 \u2502   0.0% \u250a          \u2502  0.000 ms \u2503                         ReflectionHardwareRayTracingCS default                                                                                       \u2503"
+  ],
+  "streaming_geometry": {
+    "resident1": {
+      "frames": 160,
+      "median_MiB": {
+        "ReferencedSizeMB": 89.125,
+        "TotalAlwaysResidentSizeMB": 115.5312,
+        "TotalResidentSizeMB": 117.1406
+      },
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/metal-quality-232855/resident1"
+    },
+    "resident0": {
+      "frames": 160,
+      "median_MiB": {
+        "ReferencedSizeMB": 89.125,
+        "TotalAlwaysResidentSizeMB": 0.0,
+        "TotalResidentSizeMB": 89.1797
+      },
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/metal-quality-232855/resident0"
+    }
+  },
+  "allocator_cold_launches": [
+    {
+      "result": "PASS captured gallery in new game",
+      "log_sha256": "ad50c7fa6b16e7b3f0713920bc641b18a51bd2e4a6d01f05f12fe9cd2fb741b0",
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/metal-lumen-000038/launch-ansi-1"
+    },
+    {
+      "result": "PASS captured gallery in new game",
+      "log_sha256": "b4734a57206db73d9e0ee78d9b60cbefa7ba5aca2d0214d974fbdc4ecb0793dd",
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/metal-lumen-000038/launch-ansi-2"
+    },
+    {
+      "result": "PASS captured gallery in new game",
+      "log_sha256": "4ef6fc80a0414360c054b9ff4c72d998f84e99689a3d0022426aa62b97d6833d",
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/metal-lumen-000038/launch-ansi-3"
+    },
+    {
+      "result": "PASS captured gallery in new game",
+      "log_sha256": "2b09a6cdca73694736631809a97fdda5777ea187cd4168b12d35b67ecc71055a",
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/metal-lumen-000038/launch-ansi-4"
+    },
+    {
+      "result": "PASS captured gallery in new game",
+      "log_sha256": "71e043993464182f1baa6aa3fa9b1300b647eb7cd465fdc858ef830c6177c6d7",
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/metal-lumen-000038/launch-ansi-5"
+    },
+    {
+      "result": "PASS captured gallery in new game",
+      "log_sha256": "c770379008a96c8eea400c9d850a704a26c62d07a2e556c3876592a4e85c8d02",
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/metal-lumen-000038/launch-ansi-6"
+    },
+    {
+      "result": "PASS captured gallery in new game",
+      "log_sha256": "821c799ef8c718274799e80b24740bc579348928375af801abb7e271d9b2eb39",
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/metal-lumen-000038/launch-ansi-7"
+    },
+    {
+      "result": "PASS captured gallery in new game",
+      "log_sha256": "10c26e9dd2371f2125583559a7a57d68ce4d86284974936507dba1692692e451",
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/metal-lumen-000038/launch-ansi-8"
+    }
+  ]
+}

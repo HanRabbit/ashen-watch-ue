@@ -1,0 +1,43 @@
+{
+  "yaw_deg": 60,
+  "scale": 68.52599919930596,
+  "location": [
+    13825.954190067483,
+    9506.034324351895,
+    1192.656090056652
+  ],
+  "metrics": {
+    "keep": {
+      "foundation_samples": 930,
+      "foundation_covered_ratio": 0.15698924731182795,
+      "keep_face_samples": 35135,
+      "keep_occlusion_ratio": 0.020663156396755374,
+      "keep_lower_occlusion_ratio": 0.13833841463414634,
+      "visible_crag_area_px": 30558,
+      "silhouette_complexity": 6.120984988453757
+    },
+    "ridge": {
+      "foundation_samples": 1073,
+      "foundation_covered_ratio": 0.587138863000932,
+      "keep_face_samples": 35930,
+      "keep_occlusion_ratio": 0.20748677984970776,
+      "keep_lower_occlusion_ratio": 0.6514582215065307,
+      "visible_crag_area_px": 26302,
+      "silhouette_complexity": 4.1065757898171045
+    }
+  },
+  "contact": {
+    "ray_count": 72,
+    "outer_crossing_radius_m_min": 55.0,
+    "outer_crossing_radius_m_median": 55.0,
+    "outer_crossing_radius_m_max": 55.0,
+    "crossed_ray_ratio": 1.0,
+    "terrain_above_crag_at_crossing_m_min": 11.550244445623585
+  },
+  "support": {
+    "max_keep_radius_m": 25.048301629412975,
+    "min_plateau_radius_at_yaw_m": 24.588746058796193,
+    "support_ratio_max": 3.2296924331003165,
+    "scale": 68.52599919930596
+  }
+}

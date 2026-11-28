@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "source_glb": "SourceArt/cinematic_dressing/GreywackeCrest.glb",
+  "source_sha256": "1ff6bf0ab1ea99c255ba2e44016837044e6972a42d48995c7070a04d0a50b86f",
+  "source_vertices": 406481,
+  "ue_asset": "/Game/ThreePlayable/CinematicDressing/SM_GreywackeCrest",
+  "placement": {
+    "location_cm": [
+      42018.48034336192,
+      10003.478808931593,
+      6582.8413051040625
+    ],
+    "yaw_deg": -70.0,
+    "uniform_scale": 84.0,
+    "world_bounds_cm": {
+      "min": [
+        33698.33343248961,
+        872.7402325530529,
+        2264.994482365415
+      ],
+      "max": [
+        50261.22567909475,
+        17811.0090681339,
+        10959.02724680023
+      ]
+    }
+  },
+  "landing": {
+    "method": "barycentric original ground for every distinct vertex in the lowest 12% of transformed relief",
+    "footprint_samples": 78343,
+    "terrain_min_m": 24.773371563528954,
+    "terrain_max_m": 80.60363885200566,
+    "embed_m": 1.65,
+    "highest_skirt_minus_ground_m": -1.6499999999999986,
+    "peak_above_local_ground_m": 60.8420277889271
+  },
+  "visual_acceptance": "See the final cooked extra/crest-panorama and crest-parapet; no old projection numbers carried forward."
+}

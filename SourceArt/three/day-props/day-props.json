@@ -1,0 +1,2735 @@
+{
+  "version": 1,
+  "source": {
+    "commit": "a7de377916c5c39f15acfefe524a07599197eacd",
+    "root": "view.props.group",
+    "url": "http://127.0.0.1:4180",
+    "expectedChildren": 40,
+    "sampled": true
+  },
+  "glb": "DayProps.glb",
+  "targetMap": "/Game/Maps/ThreePlayable",
+  "textureSize": 1024,
+  "coordinateSpace": {
+    "glTF": "Three render-space metres; each group has its world transform baked into vertices",
+    "UE": "Interchange maps (x,y,z) to (x,z,y)*100; actors stay at the origin with identity rotation",
+    "worldBaked": true
+  },
+  "groups": [
+    {
+      "id": "pickLantern",
+      "tag": "AW_Prop_pickLantern",
+      "meshAsset": "SM_AW_Prop_pickLantern",
+      "sourcePaths": [
+        "15"
+      ],
+      "visibilityPaths": [
+        "15"
+      ],
+      "visibilityRule": "!world.inv.hasLantern",
+      "defaultVisible": true,
+      "sourceMeshCount": 7,
+      "triangles": 536,
+      "localBox": {
+        "min": [
+          1.6917468309402466,
+          0.6625000238418579,
+          6.175000190734863
+        ],
+        "max": [
+          1.9082531929016113,
+          1.062999963760376,
+          6.425000190734863
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          169.17468309402466,
+          617.5000190734863,
+          66.25000238418579
+        ],
+        "max": [
+          190.82531929016113,
+          642.5000190734863,
+          106.2999963760376
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_pickLantern_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_pickLantern_1",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#2a1c0c",
+          "roughness": 0.22,
+          "metalness": 0,
+          "side": 2,
+          "transparent": true,
+          "opacity": 0.8,
+          "maps": {
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_pickLantern_2",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#c9b891",
+          "roughness": 1,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {}
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": false,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "shelfItems",
+      "tag": "AW_Prop_shelfItems",
+      "meshAsset": "SM_AW_Prop_shelfItems",
+      "sourcePaths": [
+        "16"
+      ],
+      "visibilityPaths": [
+        "16"
+      ],
+      "visibilityRule": "!world.taken.shelf",
+      "defaultVisible": true,
+      "sourceMeshCount": 8,
+      "triangles": 6288,
+      "localBox": {
+        "min": [
+          -10.601799964904785,
+          1.0844604969024658,
+          -5.033370494842529
+        ],
+        "max": [
+          -8.949999809265137,
+          1.3535629510879517,
+          -4.766629695892334
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -1060.1799964904785,
+          -503.33704948425293,
+          108.44604969024658
+        ],
+        "max": [
+          -894.9999809265137,
+          -476.6629695892334,
+          135.35629510879517
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_shelfItems_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-weathered-wood:onBeforeCompile() {}:aw-timber-0000",
+          "baseColor": "#9a8262",
+          "roughness": 0.82,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "aoMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_shelfItems_1",
+          "type": "MeshPhysicalMaterial",
+          "sourceCacheKey": "aw-wear-4",
+          "baseColor": "#7a6a52",
+          "roughness": 0.95,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_shelfItems_2",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_shelfItems_3",
+          "type": "MeshPhysicalMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#ffffff",
+          "roughness": 1,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "amber-hemp-cork",
+              "mimeType": "image/jpeg"
+            },
+            "normalMap": {
+              "name": "normal",
+              "mimeType": "image/jpeg"
+            },
+            "roughnessMap": {
+              "name": "coat-roughness-metalness",
+              "mimeType": "image/png"
+            },
+            "clearcoatMap": {
+              "name": "coat-roughness-metalness",
+              "mimeType": "image/png"
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": false,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "crateItems",
+      "tag": "AW_Prop_crateItems",
+      "meshAsset": "SM_AW_Prop_crateItems",
+      "sourcePaths": [
+        "17"
+      ],
+      "visibilityPaths": [
+        "17"
+      ],
+      "visibilityRule": "!world.taken.crate",
+      "defaultVisible": true,
+      "sourceMeshCount": 8,
+      "triangles": 6288,
+      "localBox": {
+        "min": [
+          11.650067329406738,
+          1.2144604921340942,
+          -20.94597816467285
+        ],
+        "max": [
+          12.468317985534668,
+          1.5099999904632568,
+          -20.24477195739746
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          1165.0067329406738,
+          -2094.597816467285,
+          121.44604921340942
+        ],
+        "max": [
+          1246.8317985534668,
+          -2024.477195739746,
+          150.99999904632568
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_crateItems_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-weathered-wood:onBeforeCompile() {}:aw-timber-0000",
+          "baseColor": "#9a8262",
+          "roughness": 0.82,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "aoMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_crateItems_1",
+          "type": "MeshPhysicalMaterial",
+          "sourceCacheKey": "aw-wear-4",
+          "baseColor": "#7a6a52",
+          "roughness": 0.95,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_crateItems_2",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_crateItems_3",
+          "type": "MeshPhysicalMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#ffffff",
+          "roughness": 1,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "amber-hemp-cork",
+              "mimeType": "image/jpeg"
+            },
+            "normalMap": {
+              "name": "normal",
+              "mimeType": "image/jpeg"
+            },
+            "roughnessMap": {
+              "name": "coat-roughness-metalness",
+              "mimeType": "image/png"
+            },
+            "clearcoatMap": {
+              "name": "coat-roughness-metalness",
+              "mimeType": "image/png"
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": false,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "crateLid",
+      "tag": "AW_Prop_crateLid",
+      "meshAsset": "SM_AW_Prop_crateLid",
+      "sourcePaths": [
+        "18"
+      ],
+      "visibilityPaths": [
+        "18"
+      ],
+      "visibilityRule": "true",
+      "defaultVisible": true,
+      "sourceMeshCount": 1,
+      "triangles": 92,
+      "localBox": {
+        "min": [
+          12.327569007873535,
+          0.5540603399276733,
+          -20.979999542236328
+        ],
+        "max": [
+          12.712431907653809,
+          1.4459396600723267,
+          -20.219999313354492
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          1232.7569007873535,
+          -2097.999954223633,
+          55.406033992767334
+        ],
+        "max": [
+          1271.2431907653809,
+          -2021.9999313354492,
+          144.59396600723267
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_crateLid_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-weathered-wood:onBeforeCompile() {}:aw-timber-0000",
+          "baseColor": "#9a8262",
+          "roughness": 0.82,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "aoMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": true,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "flask",
+      "tag": "AW_Prop_flask",
+      "meshAsset": "SM_AW_Prop_flask",
+      "sourcePaths": [
+        "19"
+      ],
+      "visibilityPaths": [
+        "19"
+      ],
+      "visibilityRule": "world.player.floor === 'B1' && !world.taken.flask",
+      "defaultVisible": false,
+      "sourceMeshCount": 1,
+      "triangles": 6000,
+      "localBox": {
+        "min": [
+          14.704022407531738,
+          -2.140000104904175,
+          -13.095999717712402
+        ],
+        "max": [
+          14.895977020263672,
+          -1.8799999952316284,
+          -12.904000282287598
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          1470.4022407531738,
+          -1309.5999717712402,
+          -214.00001049041748
+        ],
+        "max": [
+          1489.5977020263672,
+          -1290.4000282287598,
+          -187.99999952316284
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_flask_0",
+          "type": "MeshPhysicalMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#ffffff",
+          "roughness": 1,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "amber-hemp-cork",
+              "mimeType": "image/jpeg"
+            },
+            "normalMap": {
+              "name": "normal",
+              "mimeType": "image/jpeg"
+            },
+            "roughnessMap": {
+              "name": "coat-roughness-metalness",
+              "mimeType": "image/png"
+            },
+            "clearcoatMap": {
+              "name": "coat-roughness-metalness",
+              "mimeType": "image/png"
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": false,
+        "daySupplies": true,
+        "dayTaken": false,
+        "chestUnlocked": false,
+        "chestTaken": false
+      }
+    },
+    {
+      "id": "food",
+      "tag": "AW_Prop_food",
+      "meshAsset": "SM_AW_Prop_food",
+      "sourcePaths": [
+        "35"
+      ],
+      "visibilityPaths": [
+        "35"
+      ],
+      "visibilityRule": "!world.taken.food",
+      "defaultVisible": true,
+      "sourceMeshCount": 3,
+      "triangles": 640,
+      "localBox": {
+        "min": [
+          -2.2515182495117188,
+          0,
+          2.0044660568237305
+        ],
+        "max": [
+          -1.8743408918380737,
+          0.41380226612091064,
+          2.3928074836730957
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -225.15182495117188,
+          200.44660568237305,
+          0
+        ],
+        "max": [
+          -187.43408918380737,
+          239.28074836730957,
+          41.380226612091064
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_food_0",
+          "type": "MeshPhysicalMaterial",
+          "sourceCacheKey": "aw-wear-4",
+          "baseColor": "#7a6a52",
+          "roughness": 0.95,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_food_1",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#c9b891",
+          "roughness": 1,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {}
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": false,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "mealBowl",
+      "tag": "AW_Prop_mealBowl",
+      "meshAsset": "SM_AW_Prop_mealBowl",
+      "sourcePaths": [
+        "36"
+      ],
+      "visibilityPaths": [
+        "36"
+      ],
+      "visibilityRule": "world.inv.meal > 0",
+      "defaultVisible": false,
+      "sourceMeshCount": 2,
+      "triangles": 80,
+      "localBox": {
+        "min": [
+          -2.154616117477417,
+          0.3199999928474426,
+          2.440000057220459
+        ],
+        "max": [
+          -1.9453837871551514,
+          0.41499999165534973,
+          2.6600000858306885
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -215.4616117477417,
+          244.0000057220459,
+          31.999999284744263
+        ],
+        "max": [
+          -194.53837871551514,
+          266.00000858306885,
+          41.49999916553497
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_mealBowl_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#9c8a72",
+          "roughness": 0.6,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {}
+        },
+        {
+          "name": "AW_Prop_mealBowl_1",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#7a4a22",
+          "roughness": 0.5,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {}
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": false,
+        "daySupplies": true,
+        "dayTaken": false,
+        "chestUnlocked": false,
+        "chestTaken": false
+      }
+    },
+    {
+      "id": "taskBoard",
+      "tag": "AW_Prop_taskBoard",
+      "meshAsset": "SM_AW_Prop_taskBoard",
+      "sourcePaths": [
+        "23",
+        "24"
+      ],
+      "visibilityPaths": [
+        "23",
+        "24"
+      ],
+      "visibilityRule": "true",
+      "defaultVisible": true,
+      "sourceMeshCount": 2,
+      "triangles": 94,
+      "localBox": {
+        "min": [
+          2.9200000762939453,
+          1,
+          1
+        ],
+        "max": [
+          2.990000009536743,
+          2,
+          2.200000047683716
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          292.00000762939453,
+          100,
+          100
+        ],
+        "max": [
+          299.0000009536743,
+          220.00000476837158,
+          200
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_taskBoard_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-weathered-wood:onBeforeCompile() {}:aw-timber-0000",
+          "baseColor": "#9a8262",
+          "roughness": 0.82,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "aoMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_taskBoard_1",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#ffffff",
+          "roughness": 1,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": true,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "refuelStation",
+      "tag": "AW_Prop_refuelStation",
+      "meshAsset": "SM_AW_Prop_refuelStation",
+      "sourcePaths": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "visibilityPaths": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "visibilityRule": "true",
+      "defaultVisible": true,
+      "sourceMeshCount": 5,
+      "triangles": 156,
+      "localBox": {
+        "min": [
+          2.299999952316284,
+          0.949999988079071,
+          3.7149999141693115
+        ],
+        "max": [
+          2.780310869216919,
+          1.2973169088363647,
+          5.320000171661377
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          229.99999523162842,
+          371.49999141693115,
+          94.9999988079071
+        ],
+        "max": [
+          278.0310869216919,
+          532.0000171661377,
+          129.73169088363647
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_refuelStation_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_refuelStation_1",
+          "type": "MeshPhysicalMaterial",
+          "sourceCacheKey": "aw-wear-4",
+          "baseColor": "#7a6a52",
+          "roughness": 0.95,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_refuelStation_2",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#c9b891",
+          "roughness": 1,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {}
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": true,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "lampArm",
+      "tag": "AW_Prop_lampArm",
+      "meshAsset": "SM_AW_Prop_lampArm",
+      "sourcePaths": [
+        "7/1"
+      ],
+      "visibilityPaths": [
+        "7/1"
+      ],
+      "visibilityRule": "world.repairs.lamp",
+      "defaultVisible": false,
+      "sourceMeshCount": 6,
+      "triangles": 1324,
+      "localBox": {
+        "min": [
+          -5.184000015258789,
+          2.191699981689453,
+          -28.47425079345703
+        ],
+        "max": [
+          -4.815999984741211,
+          2.9932498931884766,
+          -27.630651473999023
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -518.4000015258789,
+          -2847.425079345703,
+          219.1699981689453
+        ],
+        "max": [
+          -481.5999984741211,
+          -2763.0651473999023,
+          299.32498931884766
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_lampArm_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_lampArm_1",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.4,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_lampArm_2",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#3a2a16",
+          "roughness": 0.2,
+          "metalness": 0,
+          "side": 2,
+          "transparent": true,
+          "opacity": 0.55,
+          "maps": {
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": false,
+        "daySupplies": true,
+        "dayTaken": true,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "lampStub",
+      "tag": "AW_Prop_lampStub",
+      "meshAsset": "SM_AW_Prop_lampStub",
+      "sourcePaths": [
+        "7/0"
+      ],
+      "visibilityPaths": [
+        "7/0"
+      ],
+      "visibilityRule": "!world.repairs.lamp",
+      "defaultVisible": true,
+      "sourceMeshCount": 1,
+      "triangles": 92,
+      "localBox": {
+        "min": [
+          -5.028749942779541,
+          2.4668750762939453,
+          -28.470529556274414
+        ],
+        "max": [
+          -4.971250057220459,
+          2.6571249961853027,
+          -28.259471893310547
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -502.8749942779541,
+          -2847.0529556274414,
+          246.68750762939453
+        ],
+        "max": [
+          -497.1250057220459,
+          -2825.9471893310547,
+          265.7124996185303
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_lampStub_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": false,
+        "dayTaken": false,
+        "chestUnlocked": false,
+        "chestTaken": false
+      }
+    },
+    {
+      "id": "wallLampFixtures",
+      "tag": "AW_Prop_wallLampFixtures",
+      "meshAsset": "SM_AW_Prop_wallLampFixtures",
+      "sourcePaths": [
+        "8",
+        "9"
+      ],
+      "visibilityPaths": [
+        "8",
+        "9"
+      ],
+      "visibilityRule": "true",
+      "defaultVisible": true,
+      "sourceMeshCount": 8,
+      "triangles": 2328,
+      "localBox": {
+        "min": [
+          -8.744000434875488,
+          2.194200038909912,
+          -28.475000381469727
+        ],
+        "max": [
+          2.5139999389648438,
+          3.1549999713897705,
+          -26.575292587280273
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -874.4000434875488,
+          -2847.5000381469727,
+          219.4200038909912
+        ],
+        "max": [
+          251.39999389648438,
+          -2657.5292587280273,
+          315.49999713897705
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_wallLampFixtures_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_wallLampFixtures_1",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.4,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_wallLampFixtures_2",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#3a2a16",
+          "roughness": 0.2,
+          "metalness": 0,
+          "side": 2,
+          "transparent": true,
+          "opacity": 0.55,
+          "maps": {
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_wallLampFixtures_3",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.4,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_wallLampFixtures_4",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#3a2a16",
+          "roughness": 0.2,
+          "metalness": 0,
+          "side": 2,
+          "transparent": true,
+          "opacity": 0.55,
+          "maps": {
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": true,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "brazierChapel",
+      "tag": "AW_Prop_brazierChapel",
+      "meshAsset": "SM_AW_Prop_brazierChapel",
+      "sourcePaths": [
+        "11"
+      ],
+      "visibilityPaths": [
+        "11"
+      ],
+      "visibilityRule": "true",
+      "defaultVisible": true,
+      "sourceMeshCount": 3,
+      "triangles": 1160,
+      "localBox": {
+        "min": [
+          26.690000534057617,
+          0.44253936409950256,
+          -18.800125122070312
+        ],
+        "max": [
+          27.309999465942383,
+          1.5111435651779175,
+          -18.199874877929688
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          2669.0000534057617,
+          -1880.0125122070312,
+          44.253936409950256
+        ],
+        "max": [
+          2730.9999465942383,
+          -1819.9874877929688,
+          151.11435651779175
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_brazierChapel_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_brazierChapel_1",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-wear-3",
+          "baseColor": "#7d8085",
+          "roughness": 0.88,
+          "metalness": 0.25,
+          "side": 2,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": "image/png"
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": "image/png"
+            },
+            "aoMap": {
+              "name": "",
+              "mimeType": "image/png"
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_brazierChapel_2",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#2b2420",
+          "roughness": 0.92,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {}
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": true,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "brazierSide",
+      "tag": "AW_Prop_brazierSide",
+      "meshAsset": "SM_AW_Prop_brazierSide",
+      "sourcePaths": [
+        "13"
+      ],
+      "visibilityPaths": [
+        "13"
+      ],
+      "visibilityRule": "true",
+      "defaultVisible": true,
+      "sourceMeshCount": 3,
+      "triangles": 1160,
+      "localBox": {
+        "min": [
+          -9.510000228881836,
+          3.992539405822754,
+          -14.300124168395996
+        ],
+        "max": [
+          -8.890000343322754,
+          5.061143398284912,
+          -13.699874877929688
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -951.0000228881836,
+          -1430.0124168395996,
+          399.2539405822754
+        ],
+        "max": [
+          -889.0000343322754,
+          -1369.9874877929688,
+          506.1143398284912
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_brazierSide_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_brazierSide_1",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-wear-3",
+          "baseColor": "#7d8085",
+          "roughness": 0.88,
+          "metalness": 0.25,
+          "side": 2,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": "image/png"
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": "image/png"
+            },
+            "aoMap": {
+              "name": "",
+              "mimeType": "image/png"
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_brazierSide_2",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#2b2420",
+          "roughness": 0.92,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {}
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": true,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "hearthCoals",
+      "tag": "AW_Prop_hearthCoals",
+      "meshAsset": "SM_AW_Prop_hearthCoals",
+      "sourcePaths": [
+        "30"
+      ],
+      "visibilityPaths": [
+        "30"
+      ],
+      "visibilityRule": "true",
+      "defaultVisible": true,
+      "sourceMeshCount": 1,
+      "triangles": 12,
+      "localBox": {
+        "min": [
+          -2.9200000762939453,
+          0.2750000059604645,
+          3.950000047683716
+        ],
+        "max": [
+          -2.5199999809265137,
+          0.32499998807907104,
+          4.849999904632568
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -292.00000762939453,
+          395.0000047683716,
+          27.500000596046448
+        ],
+        "max": [
+          -251.99999809265137,
+          484.99999046325684,
+          32.499998807907104
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_hearthCoals_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#2b2420",
+          "roughness": 0.92,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {}
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": true,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "gatehouseKeeper",
+      "tag": "AW_Prop_gatehouseKeeper",
+      "meshAsset": "SM_AW_Prop_gatehouseKeeper",
+      "sourcePaths": [
+        "1"
+      ],
+      "visibilityPaths": [
+        "1"
+      ],
+      "visibilityRule": "true",
+      "defaultVisible": true,
+      "sourceMeshCount": 1,
+      "triangles": 92,
+      "localBox": {
+        "min": [
+          0.8199999928474426,
+          1.1699999570846558,
+          -0.10499999672174454
+        ],
+        "max": [
+          0.9399999976158142,
+          1.3300000429153442,
+          -0.03500000014901161
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          81.99999928474426,
+          -10.499999672174454,
+          116.99999570846558
+        ],
+        "max": [
+          93.99999976158142,
+          -3.500000014901161,
+          133.00000429153442
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_gatehouseKeeper_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": true,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "stairGateFrame",
+      "tag": "AW_Prop_stairGateFrame",
+      "meshAsset": "SM_AW_Prop_stairGateFrame",
+      "sourcePaths": [
+        "3"
+      ],
+      "visibilityPaths": [
+        "3"
+      ],
+      "visibilityRule": "true",
+      "defaultVisible": true,
+      "sourceMeshCount": 5,
+      "triangles": 340,
+      "localBox": {
+        "min": [
+          23.920000076293945,
+          4.164999961853027,
+          -22.02750015258789
+        ],
+        "max": [
+          24.079999923706055,
+          5.144999980926514,
+          -20.295000076293945
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          2392.0000076293945,
+          -2202.750015258789,
+          416.49999618530273
+        ],
+        "max": [
+          2407.9999923706055,
+          -2029.5000076293945,
+          514.4999980926514
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_stairGateFrame_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": true,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "blockedSouthGrille",
+      "tag": "AW_Prop_blockedSouthGrille",
+      "meshAsset": "SM_AW_Prop_blockedSouthGrille",
+      "sourcePaths": [
+        "4"
+      ],
+      "visibilityPaths": [
+        "4"
+      ],
+      "visibilityRule": "true",
+      "defaultVisible": true,
+      "sourceMeshCount": 5,
+      "triangles": 2716,
+      "localBox": {
+        "min": [
+          4.010000228881836,
+          0.10499999672174454,
+          -0.7450000047683716
+        ],
+        "max": [
+          6.989999771118164,
+          3.558572292327881,
+          -0.4950000047683716
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          401.0000228881836,
+          -74.50000047683716,
+          10.499999672174454
+        ],
+        "max": [
+          698.9999771118164,
+          -49.50000047683716,
+          355.8572292327881
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_blockedSouthGrille_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#8e8e8e",
+          "roughness": 1,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_blockedSouthGrille_1",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-stone-mineral-relief",
+          "baseColor": "#ffffff",
+          "roughness": 0.87,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "aoMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_blockedSouthGrille_2",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_blockedSouthGrille_3",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.4,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": true,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "altarChest",
+      "tag": "AW_Prop_altarChest",
+      "meshAsset": "SM_AW_Prop_altarChest",
+      "sourcePaths": [
+        "20/0"
+      ],
+      "visibilityPaths": [
+        "20/0"
+      ],
+      "visibilityRule": "true",
+      "defaultVisible": true,
+      "sourceMeshCount": 1,
+      "triangles": 14332,
+      "localBox": {
+        "min": [
+          28.903942108154297,
+          1.5499999523162842,
+          -16.860000610351562
+        ],
+        "max": [
+          29.296058654785156,
+          2.0140082836151123,
+          -16.139999389648438
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          2890.3942108154297,
+          -1686.0000610351562,
+          154.99999523162842
+        ],
+        "max": [
+          2929.6058654785156,
+          -1613.9999389648438,
+          201.40082836151123
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_altarChest_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}:aw-timber-1100",
+          "baseColor": "#7a6a52",
+          "roughness": 0.8,
+          "metalness": 1,
+          "side": 2,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "treasure_chest_diff",
+              "mimeType": "image/png"
+            },
+            "normalMap": {
+              "name": "treasure_chest_nor_gl",
+              "mimeType": "image/png"
+            },
+            "roughnessMap": {
+              "name": "treasure_chest_metal-treasure_chest_rough",
+              "mimeType": "image/png"
+            },
+            "metalnessMap": {
+              "name": "treasure_chest_metal-treasure_chest_rough",
+              "mimeType": "image/png"
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": true,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "chestLock",
+      "tag": "AW_Prop_chestLock",
+      "meshAsset": "SM_AW_Prop_chestLock",
+      "sourcePaths": [
+        "20/1"
+      ],
+      "visibilityPaths": [
+        "20/1"
+      ],
+      "visibilityRule": "!(world.phase === 'night' || world.phase === 'dawn') && !world.taken.chest",
+      "defaultVisible": true,
+      "sourceMeshCount": 1,
+      "triangles": 92,
+      "localBox": {
+        "min": [
+          28.8700008392334,
+          1.7300000190734863,
+          -16.549999237060547
+        ],
+        "max": [
+          28.90999984741211,
+          1.850000023841858,
+          -16.450000762939453
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          2887.00008392334,
+          -1654.9999237060547,
+          173.00000190734863
+        ],
+        "max": [
+          2890.999984741211,
+          -1645.0000762939453,
+          185.0000023841858
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_chestLock_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": false,
+        "chestUnlocked": false,
+        "chestTaken": false
+      }
+    },
+    {
+      "id": "chestClapper",
+      "tag": "AW_Prop_chestClapper",
+      "meshAsset": "SM_AW_Prop_chestClapper",
+      "sourcePaths": [
+        "20/3"
+      ],
+      "visibilityPaths": [
+        "20/3"
+      ],
+      "visibilityRule": "(world.phase === 'night' || world.phase === 'dawn') && !world.taken.chest",
+      "defaultVisible": false,
+      "sourceMeshCount": 3,
+      "triangles": 288,
+      "localBox": {
+        "min": [
+          29.0191593170166,
+          1.8049999475479126,
+          -16.756250381469727
+        ],
+        "max": [
+          29.18083953857422,
+          1.975000023841858,
+          -16.19388771057129
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          2901.91593170166,
+          -1675.6250381469727,
+          180.49999475479126
+        ],
+        "max": [
+          2918.083953857422,
+          -1619.388771057129,
+          197.5000023841858
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_chestClapper_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": false,
+        "daySupplies": false,
+        "dayTaken": false,
+        "chestUnlocked": true,
+        "chestTaken": false
+      }
+    },
+    {
+      "id": "morningBell",
+      "tag": "AW_Prop_morningBell",
+      "meshAsset": "SM_AW_Prop_morningBell",
+      "sourcePaths": [
+        "21"
+      ],
+      "visibilityPaths": [
+        "21"
+      ],
+      "visibilityRule": "true",
+      "defaultVisible": true,
+      "sourceMeshCount": 3,
+      "triangles": 1100,
+      "localBox": {
+        "min": [
+          1.11476469039917,
+          1.559999942779541,
+          -1.284657597541809
+        ],
+        "max": [
+          1.6052353382110596,
+          3,
+          -0.7953423857688904
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          111.47646903991699,
+          -128.4657597541809,
+          155.9999942779541
+        ],
+        "max": [
+          160.52353382110596,
+          -79.53423857688904,
+          300
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_morningBell_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-wear-1",
+          "baseColor": "#8a7a55",
+          "roughness": 0.5,
+          "metalness": 1,
+          "side": 2,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": "image/png"
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": "image/png"
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_morningBell_1",
+          "type": "MeshPhysicalMaterial",
+          "sourceCacheKey": "aw-wear-4",
+          "baseColor": "#7a6a52",
+          "roughness": 0.95,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": true,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "bellClapper",
+      "tag": "AW_Prop_bellClapper",
+      "meshAsset": "SM_AW_Prop_bellClapper",
+      "sourcePaths": [
+        "21/1"
+      ],
+      "visibilityPaths": [
+        "21/1"
+      ],
+      "visibilityRule": "world.quest.installed",
+      "defaultVisible": false,
+      "sourceMeshCount": 3,
+      "triangles": 288,
+      "localBox": {
+        "min": [
+          1.274999976158142,
+          2.3737499713897705,
+          -1.1208398342132568
+        ],
+        "max": [
+          1.4450000524520874,
+          2.936112403869629,
+          -0.9591602087020874
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          127.49999761581421,
+          -112.08398342132568,
+          237.37499713897705
+        ],
+        "max": [
+          144.50000524520874,
+          -95.91602087020874,
+          293.6112403869629
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_bellClapper_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": false,
+        "daySupplies": true,
+        "dayTaken": false,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    },
+    {
+      "id": "bellMount",
+      "tag": "AW_Prop_bellMount",
+      "meshAsset": "SM_AW_Prop_bellMount",
+      "sourcePaths": [
+        "22"
+      ],
+      "visibilityPaths": [
+        "22"
+      ],
+      "visibilityRule": "true",
+      "defaultVisible": true,
+      "sourceMeshCount": 8,
+      "triangles": 676,
+      "localBox": {
+        "min": [
+          0.949999988079071,
+          2.614607810974121,
+          -1.159999966621399
+        ],
+        "max": [
+          1.7699999809265137,
+          3.1649999618530273,
+          -0.45000001788139343
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          94.9999988079071,
+          -115.99999666213989,
+          261.4607810974121
+        ],
+        "max": [
+          176.99999809265137,
+          -45.00000178813934,
+          316.49999618530273
+        ]
+      },
+      "materials": [
+        {
+          "name": "AW_Prop_bellMount_0",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-weathered-wood:onBeforeCompile() {}:aw-timber-0010",
+          "baseColor": "#8a7764",
+          "roughness": 0.86,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "aoMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Prop_bellMount_1",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "visibilitySamples": {
+        "dayStart": true,
+        "daySupplies": true,
+        "dayTaken": true,
+        "chestUnlocked": true,
+        "chestTaken": true
+      }
+    }
+  ],
+  "sampledStates": [
+    {
+      "name": "dayStart",
+      "note": "day, lamp unrepaired/unlit, no pickups taken, player 1F, lock closed",
+      "visibility": {
+        "pickLantern": true,
+        "shelfItems": true,
+        "crateItems": true,
+        "crateLid": true,
+        "flask": false,
+        "food": true,
+        "mealBowl": false,
+        "taskBoard": true,
+        "refuelStation": true,
+        "lampArm": false,
+        "lampStub": true,
+        "wallLampFixtures": true,
+        "brazierChapel": true,
+        "brazierSide": true,
+        "hearthCoals": true,
+        "gatehouseKeeper": true,
+        "stairGateFrame": true,
+        "blockedSouthGrille": true,
+        "altarChest": true,
+        "chestLock": true,
+        "chestClapper": false,
+        "morningBell": true,
+        "bellClapper": false,
+        "bellMount": true
+      }
+    },
+    {
+      "name": "daySupplies",
+      "note": "day with repairs, player B1, meal and bell clapper installed; all loot still present",
+      "visibility": {
+        "pickLantern": true,
+        "shelfItems": true,
+        "crateItems": true,
+        "crateLid": true,
+        "flask": true,
+        "food": true,
+        "mealBowl": true,
+        "taskBoard": true,
+        "refuelStation": true,
+        "lampArm": true,
+        "lampStub": false,
+        "wallLampFixtures": true,
+        "brazierChapel": true,
+        "brazierSide": true,
+        "hearthCoals": true,
+        "gatehouseKeeper": true,
+        "stairGateFrame": true,
+        "blockedSouthGrille": true,
+        "altarChest": true,
+        "chestLock": true,
+        "chestClapper": false,
+        "morningBell": true,
+        "bellClapper": true,
+        "bellMount": true
+      }
+    },
+    {
+      "name": "dayTaken",
+      "note": "day with lantern/loot taken and no meal; repairs remain complete",
+      "visibility": {
+        "pickLantern": false,
+        "shelfItems": false,
+        "crateItems": false,
+        "crateLid": true,
+        "flask": false,
+        "food": false,
+        "mealBowl": false,
+        "taskBoard": true,
+        "refuelStation": true,
+        "lampArm": true,
+        "lampStub": false,
+        "wallLampFixtures": true,
+        "brazierChapel": true,
+        "brazierSide": true,
+        "hearthCoals": true,
+        "gatehouseKeeper": true,
+        "stairGateFrame": true,
+        "blockedSouthGrille": true,
+        "altarChest": true,
+        "chestLock": false,
+        "chestClapper": false,
+        "morningBell": true,
+        "bellClapper": false,
+        "bellMount": true
+      }
+    },
+    {
+      "name": "chestUnlocked",
+      "note": "night/dawn chest unlock; chest is not taken and bell clapper is installed",
+      "visibility": {
+        "pickLantern": true,
+        "shelfItems": true,
+        "crateItems": true,
+        "crateLid": true,
+        "flask": false,
+        "food": true,
+        "mealBowl": false,
+        "taskBoard": true,
+        "refuelStation": true,
+        "lampArm": true,
+        "lampStub": false,
+        "wallLampFixtures": true,
+        "brazierChapel": true,
+        "brazierSide": true,
+        "hearthCoals": true,
+        "gatehouseKeeper": true,
+        "stairGateFrame": true,
+        "blockedSouthGrille": true,
+        "altarChest": true,
+        "chestLock": false,
+        "chestClapper": true,
+        "morningBell": true,
+        "bellClapper": true,
+        "bellMount": true
+      }
+    },
+    {
+      "name": "chestTaken",
+      "note": "night/dawn after chest loot is taken; lock and clapper are hidden",
+      "visibility": {
+        "pickLantern": true,
+        "shelfItems": true,
+        "crateItems": true,
+        "crateLid": true,
+        "flask": false,
+        "food": true,
+        "mealBowl": false,
+        "taskBoard": true,
+        "refuelStation": true,
+        "lampArm": true,
+        "lampStub": false,
+        "wallLampFixtures": true,
+        "brazierChapel": true,
+        "brazierSide": true,
+        "hearthCoals": true,
+        "gatehouseKeeper": true,
+        "stairGateFrame": true,
+        "blockedSouthGrille": true,
+        "altarChest": true,
+        "chestLock": false,
+        "chestClapper": false,
+        "morningBell": true,
+        "bellClapper": true,
+        "bellMount": true
+      }
+    }
+  ],
+  "coverage": {
+    "includedGroups": 24,
+    "includedSourceMeshes": 89,
+    "includedTriangles": 46174,
+    "excludedDoorLeaves": [
+      {
+        "path": "0",
+        "object": "gatehouse-leaf"
+      },
+      {
+        "path": "2",
+        "object": "S4-stair-gate"
+      },
+      {
+        "path": "5",
+        "object": "chapel-west-south-leaf"
+      },
+      {
+        "path": "6",
+        "object": "chapel-west-north-leaf"
+      }
+    ],
+    "excludedDebug": [
+      {
+        "path": "10",
+        "object": "lamp debug ring"
+      }
+    ],
+    "skippedByKind": {
+      "doorLeaf": [
+        "0/0",
+        "0/1",
+        "0/2",
+        "0/3",
+        "0/4",
+        "0/5",
+        "0/6",
+        "0/7",
+        "2/0",
+        "2/1",
+        "2/2/0",
+        "2/2/1",
+        "2/3",
+        "2/4",
+        "5/0",
+        "5/1",
+        "5/2",
+        "6/0",
+        "6/1",
+        "6/2"
+      ],
+      "debug": [
+        "10"
+      ],
+      "shader": [
+        "7/1/4/0/0",
+        "7/1/4/0/1",
+        "11/3/0",
+        "11/3/1",
+        "13/3/0",
+        "13/3/1",
+        "31/0",
+        "31/1",
+        "32/0",
+        "32/1"
+      ],
+      "sprite": [
+        "7/1/4/0/2",
+        "11/3/2",
+        "13/3/2",
+        "15/5",
+        "20/2",
+        "31/2",
+        "32/2",
+        "36/2",
+        "37",
+        "38",
+        "39"
+      ],
+      "points": [
+        "7/1/4/2",
+        "12",
+        "14",
+        "33"
+      ],
+      "light": [
+        "7/1/4/1",
+        "11/4",
+        "13/4",
+        "34"
+      ],
+      "hidden": [
+        "20/0/0/0",
+        "20/0/0/1",
+        "20/0/0/2",
+        "21/0/0/0/0/0/0/0",
+        "21/0/0/0/0/0/0/1"
+      ]
+    },
+    "includedPaths": [
+      "15/0",
+      "15/1",
+      "15/2",
+      "15/3",
+      "15/4/0",
+      "15/4/1",
+      "15/6/0",
+      "16/0/0",
+      "16/0/1",
+      "16/0/2",
+      "16/0/3",
+      "16/1/0",
+      "16/1/1",
+      "16/1/2",
+      "16/2/0",
+      "17/0/0",
+      "17/0/1",
+      "17/0/2",
+      "17/0/3",
+      "17/1/0",
+      "17/1/1",
+      "17/1/2",
+      "17/2/0",
+      "18",
+      "19/0",
+      "35/0",
+      "35/0/0",
+      "35/1",
+      "36/0",
+      "36/1",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "7/1/0/0",
+      "7/1/0/1",
+      "7/1/1/0",
+      "7/1/1/1",
+      "7/1/2",
+      "7/1/3",
+      "7/0",
+      "8/0/0",
+      "8/0/1",
+      "8/1/0",
+      "8/1/1",
+      "9/0/0",
+      "9/0/1",
+      "9/1/0",
+      "9/1/1",
+      "11/0",
+      "11/1/0/0",
+      "11/2",
+      "13/0",
+      "13/1/0/0",
+      "13/2",
+      "30",
+      "1",
+      "3/0",
+      "3/1",
+      "3/2",
+      "3/3",
+      "3/4",
+      "4/0",
+      "4/1",
+      "4/2",
+      "4/3/0",
+      "4/3/1",
+      "20/0/0/3",
+      "20/1",
+      "20/3/0",
+      "20/3/1",
+      "20/3/2",
+      "21/0/0/1",
+      "21/2",
+      "21/3",
+      "21/1/0",
+      "21/1/1",
+      "21/1/2",
+      "22/0",
+      "22/1",
+      "22/2",
+      "22/3",
+      "22/4",
+      "22/5",
+      "22/6",
+      "22/7"
+    ],
+    "unclassifiedVisibleMeshes": []
+  },
+  "alreadyCoveredElsewhere": [
+    "The static hearth/fireplace shell, shelf carcass, crate body, tables and other level furniture remain in the prior furniture/static layers.",
+    "The four moving door leaves and their leaf-attached hardware are owned by tools/export-ue-doors.mjs and import_three_doors.py."
+  ],
+  "omitted": [
+    "Sprite: glow, steam and chimney smoke. Points: ember columns. ShaderMaterial: procedural flames. PointLight: hearth, wall lamp and brazier light sources.",
+    "Debug: lampDebugRing (top-level path 10).",
+    "The wind chain branch is absent from the a7de377 props-group snapshot used here."
+  ],
+  "limitations": [
+    "Chest lid and bell swing are not skeletal or animated here. The chest is captured closed in the canonical day state; bell/rope are captured at rest. Discrete lock/clapper visibility is split into separate actors.",
+    "Flame, ember, smoke and glow motion remains a runtime/VFX responsibility; only cold meshes and coal beds are exported.",
+    "Basic PBR textures/materials are preserved. Custom ShaderMaterial effects and the custom hero shader path are not represented.",
+    "No collision is authored for these visual actors; the UE importer sets them to no-collision and Movable for runtime visibility."
+  ]
+}

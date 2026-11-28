@@ -1,0 +1,496 @@
+{
+  "schema": 1,
+  "source_csv": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/MotionReview/replay-eH4ArrYr/motion_review.csv",
+  "input": "W walk; W+Shift run; release stop; D strafe; S back; scripted 180 control turn; W after turn; W+D diagonal; release",
+  "capture": "real PIE PlayerController::InputKey; no direct Walker/bone mutation",
+  "timing": "time-axis checks; 30 Hz fixed-step runner expected but not required",
+  "stages": {
+    "idle": {
+      "samples": 20,
+      "duration_s": 0.6333,
+      "travel_cm": 0.0,
+      "average_path_speed_mps": 0.0,
+      "median_path_speed_mps": 0.0,
+      "median_measured_speed_mps": 0.0,
+      "last_measured_speed_mps": 0.0,
+      "last_gait": 0,
+      "left_plants": 0,
+      "right_plants": 0,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 0.0,
+      "median_mesh_axis_to_actor_deg": 0.0,
+      "median_forward_speed_mps": 0.0,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": 0.0,
+      "last_left_planted": 1,
+      "last_right_planted": 1
+    },
+    "walk": {
+      "samples": 56,
+      "duration_s": 1.8333,
+      "travel_cm": 318.0,
+      "average_path_speed_mps": 1.7345,
+      "median_path_speed_mps": 1.8,
+      "median_measured_speed_mps": 1.8,
+      "last_measured_speed_mps": 1.8,
+      "last_gait": 1,
+      "left_plants": 1,
+      "right_plants": 2,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 0.0,
+      "median_mesh_axis_to_actor_deg": 0.0,
+      "median_forward_speed_mps": 1.8,
+      "median_right_speed_mps": -0.0,
+      "median_forward_dot": 1.0,
+      "last_left_planted": 0,
+      "last_right_planted": 1
+    },
+    "sprint": {
+      "samples": 47,
+      "duration_s": 1.5333,
+      "travel_cm": 469.833,
+      "average_path_speed_mps": 3.0641,
+      "median_path_speed_mps": 3.1,
+      "median_measured_speed_mps": 3.1,
+      "last_measured_speed_mps": 3.1,
+      "last_gait": 3,
+      "left_plants": 4,
+      "right_plants": 5,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 0.0,
+      "median_mesh_axis_to_actor_deg": 0.0,
+      "median_forward_speed_mps": 3.1,
+      "median_right_speed_mps": -0.0,
+      "median_forward_dot": 1.0,
+      "last_left_planted": 0,
+      "last_right_planted": 1
+    },
+    "stop": {
+      "samples": 20,
+      "duration_s": 0.6333,
+      "travel_cm": 16.361,
+      "average_path_speed_mps": 0.2583,
+      "median_path_speed_mps": 0.0,
+      "median_measured_speed_mps": 0.0,
+      "last_measured_speed_mps": 0.0,
+      "last_gait": 0,
+      "left_plants": 5,
+      "right_plants": 5,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 0.0,
+      "median_mesh_axis_to_actor_deg": 0.0,
+      "median_forward_speed_mps": 0.0,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": 0.0,
+      "last_left_planted": 1,
+      "last_right_planted": 1
+    },
+    "strafe": {
+      "samples": 30,
+      "duration_s": 0.9667,
+      "travel_cm": 148.326,
+      "average_path_speed_mps": 1.5344,
+      "median_path_speed_mps": 1.8,
+      "median_measured_speed_mps": 1.8,
+      "last_measured_speed_mps": 1.8,
+      "last_gait": 1,
+      "left_plants": 6,
+      "right_plants": 6,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 90.0,
+      "median_mesh_axis_to_actor_deg": 90.0,
+      "median_forward_speed_mps": 0.0,
+      "median_right_speed_mps": 1.8,
+      "median_forward_dot": 0.0,
+      "last_left_planted": 1,
+      "last_right_planted": 0
+    },
+    "back": {
+      "samples": 27,
+      "duration_s": 0.8667,
+      "travel_cm": 133.647,
+      "average_path_speed_mps": 1.5421,
+      "median_path_speed_mps": 1.8,
+      "median_measured_speed_mps": 1.8,
+      "last_measured_speed_mps": 1.8,
+      "last_gait": 1,
+      "left_plants": 7,
+      "right_plants": 7,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 90.0,
+      "median_mesh_axis_to_actor_deg": 180.0,
+      "median_forward_speed_mps": -1.8,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": -1.0,
+      "last_left_planted": 1,
+      "last_right_planted": 0
+    },
+    "settle": {
+      "samples": 17,
+      "duration_s": 0.5333,
+      "travel_cm": 4.611,
+      "average_path_speed_mps": 0.0865,
+      "median_path_speed_mps": 0.0,
+      "median_measured_speed_mps": 0.0,
+      "last_measured_speed_mps": 0.0,
+      "last_gait": 0,
+      "left_plants": 7,
+      "right_plants": 7,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 0.0,
+      "median_mesh_axis_to_actor_deg": 180.0,
+      "median_forward_speed_mps": 0.0,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": 0.0,
+      "last_left_planted": 1,
+      "last_right_planted": 1
+    },
+    "turn180": {
+      "samples": 27,
+      "duration_s": 0.8667,
+      "travel_cm": 0.0,
+      "average_path_speed_mps": 0.0,
+      "median_path_speed_mps": 0.0,
+      "median_measured_speed_mps": 0.0,
+      "last_measured_speed_mps": 0.0,
+      "last_gait": 0,
+      "left_plants": 7,
+      "right_plants": 7,
+      "actor_yaw_delta_deg": -180.0,
+      "control_yaw_delta_deg": -180.0,
+      "mesh_axis_yaw_delta_deg": 0.0,
+      "median_mesh_axis_to_actor_deg": 0.0,
+      "median_forward_speed_mps": 0.0,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": 0.0,
+      "last_left_planted": 1,
+      "last_right_planted": 1,
+      "turn_metrics": {
+        "start_s": 7.2667,
+        "duration_s": 0.8667,
+        "start_actor_yaw_deg": -90.0,
+        "start_mesh_axis_yaw_deg": 90.0,
+        "target_actor_yaw_deg": 90.0,
+        "expected_actor_delta_deg": -180.0,
+        "mesh_axis_delta_deg": 0.0,
+        "mesh_delta_abs_error_deg": 180.0,
+        "settled_time_2deg_s": 0.0,
+        "settled_time_0_5deg_s": 0.0,
+        "steady_window_s": 0.5667,
+        "steady_window_samples": 10,
+        "steady_max_abs_error_deg": 0.0,
+        "steady_median_abs_error_deg": 0.0,
+        "final_abs_error_deg": 0.0,
+        "final_actor_control_error_deg": 0.0,
+        "angular_peak_deg_s": 0.0,
+        "angular_peak_step_deg": 0.0,
+        "overshoot_deg": 0.0,
+        "raw_samples": 27
+      }
+    },
+    "walk_after_turn": {
+      "samples": 36,
+      "duration_s": 1.1667,
+      "travel_cm": 198.0,
+      "average_path_speed_mps": 1.6972,
+      "median_path_speed_mps": 1.8,
+      "median_measured_speed_mps": 1.8,
+      "last_measured_speed_mps": 1.8,
+      "last_gait": 1,
+      "left_plants": 8,
+      "right_plants": 8,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 0.0,
+      "median_mesh_axis_to_actor_deg": 0.0,
+      "median_forward_speed_mps": 1.8,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": 1.0,
+      "last_left_planted": 1,
+      "last_right_planted": 0
+    },
+    "diag_forward_right": {
+      "samples": 36,
+      "duration_s": 1.1667,
+      "travel_cm": 207.952,
+      "average_path_speed_mps": 1.7825,
+      "median_path_speed_mps": 1.8,
+      "median_measured_speed_mps": 1.8,
+      "last_measured_speed_mps": 1.8,
+      "last_gait": 1,
+      "left_plants": 9,
+      "right_plants": 10,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 45.0,
+      "median_mesh_axis_to_actor_deg": 45.0,
+      "median_forward_speed_mps": 1.2728,
+      "median_right_speed_mps": 1.2728,
+      "median_forward_dot": 0.7071,
+      "last_left_planted": 0,
+      "last_right_planted": 1
+    },
+    "diag_stop": {
+      "samples": 20,
+      "duration_s": 0.6333,
+      "travel_cm": 4.611,
+      "average_path_speed_mps": 0.0728,
+      "median_path_speed_mps": 0.0,
+      "median_measured_speed_mps": 0.0,
+      "last_measured_speed_mps": 0.0,
+      "last_gait": 0,
+      "left_plants": 9,
+      "right_plants": 10,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 0.0,
+      "median_mesh_axis_to_actor_deg": 45.0,
+      "median_forward_speed_mps": 0.0,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": 0.0,
+      "last_left_planted": 1,
+      "last_right_planted": 1
+    },
+    "advance": {
+      "samples": 26,
+      "duration_s": 0.8333,
+      "travel_cm": 137.999,
+      "average_path_speed_mps": 1.656,
+      "median_path_speed_mps": 1.8,
+      "median_measured_speed_mps": 1.8,
+      "last_measured_speed_mps": 1.8,
+      "last_gait": 1,
+      "left_plants": 10,
+      "right_plants": 11,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": -45.0,
+      "median_mesh_axis_to_actor_deg": 0.0,
+      "median_forward_speed_mps": 1.8,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": 1.0,
+      "last_left_planted": 0,
+      "last_right_planted": 1
+    },
+    "reverse_on_move": {
+      "samples": 44,
+      "duration_s": 1.4333,
+      "travel_cm": 197.163,
+      "average_path_speed_mps": 1.3756,
+      "median_path_speed_mps": 1.8,
+      "median_measured_speed_mps": 1.8,
+      "last_measured_speed_mps": 1.8,
+      "last_gait": 1,
+      "left_plants": 11,
+      "right_plants": 12,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": -180.0,
+      "median_mesh_axis_to_actor_deg": 180.0,
+      "median_forward_speed_mps": -1.8,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": -1.0,
+      "last_left_planted": 1,
+      "last_right_planted": 0
+    },
+    "reverse_stop": {
+      "samples": 20,
+      "duration_s": 0.6333,
+      "travel_cm": 4.611,
+      "average_path_speed_mps": 0.0728,
+      "median_path_speed_mps": 0.0,
+      "median_measured_speed_mps": 0.0,
+      "last_measured_speed_mps": 0.0,
+      "last_gait": 0,
+      "left_plants": 11,
+      "right_plants": 12,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 0.0,
+      "median_mesh_axis_to_actor_deg": 180.0,
+      "median_forward_speed_mps": 0.0,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": 0.0,
+      "last_left_planted": 1,
+      "last_right_planted": 1
+    }
+  },
+  "checks": [
+    {
+      "name": "all replay stages present",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "CSV time is monotonic",
+      "ok": true,
+      "detail": "time is nondecreasing"
+    },
+    {
+      "name": "CSV has real repeated samples",
+      "ok": true,
+      "detail": "samples=426"
+    },
+    {
+      "name": "frame capture is not a single static tick",
+      "ok": true,
+      "detail": "max_gap_s=0.0333"
+    },
+    {
+      "name": "idle motion contract",
+      "ok": true,
+      "detail": "{\"samples\":20,\"duration_s\":0.6333,\"travel_cm\":0.0,\"average_path_speed_mps\":0.0,\"median_path_speed_mps\":0.0,\"median_measured_speed_mps\":0.0,\"last_measured_speed_mps\":0.0,\"last_gait\":0,\"left_plants\":0,\"right_plants\":0,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":0.0,\"median_mesh_axis_to_actor_deg\":0.0,\"median_forward_speed_mps\":0.0,\"median_right_speed_mps\":0.0,\"median_forward_dot\":0.0,\"last_left_planted\":1,\"last_right_planted\":1}"
+    },
+    {
+      "name": "walk motion contract",
+      "ok": true,
+      "detail": "{\"samples\":56,\"duration_s\":1.8333,\"travel_cm\":318.0,\"average_path_speed_mps\":1.7345,\"median_path_speed_mps\":1.8,\"median_measured_speed_mps\":1.8,\"last_measured_speed_mps\":1.8,\"last_gait\":1,\"left_plants\":1,\"right_plants\":2,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":0.0,\"median_mesh_axis_to_actor_deg\":0.0,\"median_forward_speed_mps\":1.8,\"median_right_speed_mps\":-0.0,\"median_forward_dot\":1.0,\"last_left_planted\":0,\"last_right_planted\":1}"
+    },
+    {
+      "name": "sprint motion contract",
+      "ok": true,
+      "detail": "{\"samples\":47,\"duration_s\":1.5333,\"travel_cm\":469.833,\"average_path_speed_mps\":3.0641,\"median_path_speed_mps\":3.1,\"median_measured_speed_mps\":3.1,\"last_measured_speed_mps\":3.1,\"last_gait\":3,\"left_plants\":4,\"right_plants\":5,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":0.0,\"median_mesh_axis_to_actor_deg\":0.0,\"median_forward_speed_mps\":3.1,\"median_right_speed_mps\":-0.0,\"median_forward_dot\":1.0,\"last_left_planted\":0,\"last_right_planted\":1}"
+    },
+    {
+      "name": "stop motion contract",
+      "ok": true,
+      "detail": "{\"samples\":20,\"duration_s\":0.6333,\"travel_cm\":16.361,\"average_path_speed_mps\":0.2583,\"median_path_speed_mps\":0.0,\"median_measured_speed_mps\":0.0,\"last_measured_speed_mps\":0.0,\"last_gait\":0,\"left_plants\":5,\"right_plants\":5,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":0.0,\"median_mesh_axis_to_actor_deg\":0.0,\"median_forward_speed_mps\":0.0,\"median_right_speed_mps\":0.0,\"median_forward_dot\":0.0,\"last_left_planted\":1,\"last_right_planted\":1}"
+    },
+    {
+      "name": "strafe motion contract",
+      "ok": true,
+      "detail": "{\"samples\":30,\"duration_s\":0.9667,\"travel_cm\":148.326,\"average_path_speed_mps\":1.5344,\"median_path_speed_mps\":1.8,\"median_measured_speed_mps\":1.8,\"last_measured_speed_mps\":1.8,\"last_gait\":1,\"left_plants\":6,\"right_plants\":6,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":90.0,\"median_mesh_axis_to_actor_deg\":90.0,\"median_forward_speed_mps\":0.0,\"median_right_speed_mps\":1.8,\"median_forward_dot\":0.0,\"last_left_planted\":1,\"last_right_planted\":0}"
+    },
+    {
+      "name": "back motion contract",
+      "ok": true,
+      "detail": "{\"samples\":27,\"duration_s\":0.8667,\"travel_cm\":133.647,\"average_path_speed_mps\":1.5421,\"median_path_speed_mps\":1.8,\"median_measured_speed_mps\":1.8,\"last_measured_speed_mps\":1.8,\"last_gait\":1,\"left_plants\":7,\"right_plants\":7,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":90.0,\"median_mesh_axis_to_actor_deg\":180.0,\"median_forward_speed_mps\":-1.8,\"median_right_speed_mps\":0.0,\"median_forward_dot\":-1.0,\"last_left_planted\":1,\"last_right_planted\":0}"
+    },
+    {
+      "name": "settle motion contract",
+      "ok": true,
+      "detail": "{\"samples\":17,\"duration_s\":0.5333,\"travel_cm\":4.611,\"average_path_speed_mps\":0.0865,\"median_path_speed_mps\":0.0,\"median_measured_speed_mps\":0.0,\"last_measured_speed_mps\":0.0,\"last_gait\":0,\"left_plants\":7,\"right_plants\":7,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":0.0,\"median_mesh_axis_to_actor_deg\":180.0,\"median_forward_speed_mps\":0.0,\"median_right_speed_mps\":0.0,\"median_forward_dot\":0.0,\"last_left_planted\":1,\"last_right_planted\":1}"
+    },
+    {
+      "name": "turn180 motion contract",
+      "ok": true,
+      "detail": "{\"samples\":27,\"duration_s\":0.8667,\"travel_cm\":0.0,\"average_path_speed_mps\":0.0,\"median_path_speed_mps\":0.0,\"median_measured_speed_mps\":0.0,\"last_measured_speed_mps\":0.0,\"last_gait\":0,\"left_plants\":7,\"right_plants\":7,\"actor_yaw_delta_deg\":-180.0,\"control_yaw_delta_deg\":-180.0,\"mesh_axis_yaw_delta_deg\":0.0,\"median_mesh_axis_to_actor_deg\":0.0,\"median_forward_speed_mps\":0.0,\"median_right_speed_mps\":0.0,\"median_forward_dot\":0.0,\"last_left_planted\":1,\"last_right_planted\":1,\"turn_metrics\":{\"start_s\":7.2667,\"duration_s\":0.8667,\"start_actor_yaw_deg\":-90.0,\"start_mesh_axis_yaw_deg\":90.0,\"target_actor_yaw_deg\":90.0,\"expected_actor_delta_deg\":-180.0,\"mesh_axis_delta_deg\":0.0,\"mesh_delta_abs_error_deg\":180.0,\"settled_time_2deg_s\":0.0,\"settled_time_0_5deg_s\":0.0,\"steady_window_s\":0.5667,\"steady_window_samples\":10,\"steady_max_abs_error_deg\":0.0,\"steady_median_abs_error_deg\":0.0,\"final_abs_error_deg\":0.0,\"final_actor_control_error_deg\":0.0,\"angular_peak_deg_s\":0.0,\"angular_peak_step_deg\":0.0,\"overshoot_deg\":0.0,\"raw_samples\":27}}"
+    },
+    {
+      "name": "walk_after_turn motion contract",
+      "ok": true,
+      "detail": "{\"samples\":36,\"duration_s\":1.1667,\"travel_cm\":198.0,\"average_path_speed_mps\":1.6972,\"median_path_speed_mps\":1.8,\"median_measured_speed_mps\":1.8,\"last_measured_speed_mps\":1.8,\"last_gait\":1,\"left_plants\":8,\"right_plants\":8,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":0.0,\"median_mesh_axis_to_actor_deg\":0.0,\"median_forward_speed_mps\":1.8,\"median_right_speed_mps\":0.0,\"median_forward_dot\":1.0,\"last_left_planted\":1,\"last_right_planted\":0}"
+    },
+    {
+      "name": "diag_forward_right motion contract",
+      "ok": true,
+      "detail": "{\"samples\":36,\"duration_s\":1.1667,\"travel_cm\":207.952,\"average_path_speed_mps\":1.7825,\"median_path_speed_mps\":1.8,\"median_measured_speed_mps\":1.8,\"last_measured_speed_mps\":1.8,\"last_gait\":1,\"left_plants\":9,\"right_plants\":10,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":45.0,\"median_mesh_axis_to_actor_deg\":45.0,\"median_forward_speed_mps\":1.2728,\"median_right_speed_mps\":1.2728,\"median_forward_dot\":0.7071,\"last_left_planted\":0,\"last_right_planted\":1}"
+    },
+    {
+      "name": "diag_stop motion contract",
+      "ok": true,
+      "detail": "{\"samples\":20,\"duration_s\":0.6333,\"travel_cm\":4.611,\"average_path_speed_mps\":0.0728,\"median_path_speed_mps\":0.0,\"median_measured_speed_mps\":0.0,\"last_measured_speed_mps\":0.0,\"last_gait\":0,\"left_plants\":9,\"right_plants\":10,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":0.0,\"median_mesh_axis_to_actor_deg\":45.0,\"median_forward_speed_mps\":0.0,\"median_right_speed_mps\":0.0,\"median_forward_dot\":0.0,\"last_left_planted\":1,\"last_right_planted\":1}"
+    },
+    {
+      "name": "walk to run transition ratio",
+      "ok": true,
+      "detail": "walk=1.734, sprint=3.064, ratio=1.767"
+    },
+    {
+      "name": "actor forward/right axes are orthonormal",
+      "ok": true,
+      "detail": "bad_frames=[]"
+    },
+    {
+      "name": "actor facing tracks controller facing outside turn",
+      "ok": true,
+      "detail": "bad_frames=[]"
+    },
+    {
+      "name": "direct W to S brakes and turns before resuming",
+      "ok": true,
+      "detail": "17 intermediate steps, peak 15.33 degrees/frame"
+    },
+    {
+      "name": "walk body ends facing input",
+      "ok": true,
+      "detail": "worst tail error 0.000 deg"
+    },
+    {
+      "name": "sprint body ends facing input",
+      "ok": true,
+      "detail": "worst tail error 0.000 deg"
+    },
+    {
+      "name": "strafe body ends facing input",
+      "ok": true,
+      "detail": "worst tail error 0.000 deg"
+    },
+    {
+      "name": "strafe is a gradual turn rather than a snap",
+      "ok": true,
+      "detail": "10 intermediate steps; peak 14.53 degrees/frame"
+    },
+    {
+      "name": "back body ends facing input",
+      "ok": true,
+      "detail": "worst tail error 0.000 deg"
+    },
+    {
+      "name": "back is a gradual turn rather than a snap",
+      "ok": true,
+      "detail": "10 intermediate steps; peak 14.53 degrees/frame"
+    },
+    {
+      "name": "walk_after_turn body ends facing input",
+      "ok": true,
+      "detail": "worst tail error 0.000 deg"
+    },
+    {
+      "name": "diag_forward_right body ends facing input",
+      "ok": true,
+      "detail": "worst tail error 0.000 deg"
+    },
+    {
+      "name": "diag_forward_right is a gradual turn rather than a snap",
+      "ok": true,
+      "detail": "7 intermediate steps; peak 10.19 degrees/frame"
+    },
+    {
+      "name": "free look leaves idle boots facing their last travel direction",
+      "ok": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "film frame index matches PNG count",
+      "ok": true,
+      "detail": "{\"index_rows\":423,\"frame_pngs\":423,\"stage_pngs\":14,\"missing_frames\":[],\"extra_frames\":[],\"missing_stage_keys\":[],\"stable_samples_only\":false}"
+    },
+    {
+      "name": "film has a stage key for every replay stage",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "film frame files are contiguous with index",
+      "ok": true,
+      "detail": "missing=[] extra=[]"
+    }
+  ],
+  "film": {
+    "index_rows": 423,
+    "frame_pngs": 423,
+    "stage_pngs": 14,
+    "missing_frames": [],
+    "extra_frames": [],
+    "missing_stage_keys": [],
+    "stable_samples_only": false
+  }
+}

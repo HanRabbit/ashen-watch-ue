@@ -1,0 +1,29 @@
+{
+  "input_dir": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/QuietWatchReview/iteration-01/reviewed-package-film",
+  "raw_views": 965,
+  "duration_s": 32.166666666666664,
+  "recording_fps": 30,
+  "viewport": [
+    1280,
+    720
+  ],
+  "distance_m": 51.45,
+  "door_open_frame": 404,
+  "final_player_m": [
+    27.6647,
+    0.45,
+    15.4884
+  ],
+  "engine": {
+    "vsm_queue_warnings": 0,
+    "full_mounts_checked": true
+  },
+  "lantern_input_checks": {
+    "moving_raised_frames": 82,
+    "chancel_unlit_frames": 44,
+    "chancel_relit_raised_frames": 45
+  },
+  "input_index_sha256": "78f49d5e5cbda8f9916fb510aeab7026efc80f6a0d25042176083df0a7637d24",
+  "mp4_sha256": "11944038b37030b6ed38e6ab62dfc503135d5513672ded9f0743725c015db18c",
+  "timings": "fixed-step recording; never a frame-rate benchmark"
+}

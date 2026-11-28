@@ -1,0 +1,52 @@
+{
+  "fps": 30,
+  "time_origin": "last sample immediately before the input stage",
+  "before": {
+    "diag_forward_right": {
+      "first_visible_3deg_ms": 67,
+      "within_10deg_and_stays_ms": 200,
+      "max_display_step_deg": 10.19
+    },
+    "strafe": {
+      "first_visible_3deg_ms": 67,
+      "within_10deg_and_stays_ms": 333,
+      "max_display_step_deg": 14.53
+    },
+    "back": {
+      "first_visible_3deg_ms": 67,
+      "within_10deg_and_stays_ms": 333,
+      "max_display_step_deg": 14.53
+    },
+    "reverse_on_move": {
+      "first_visible_3deg_ms": 67,
+      "within_10deg_and_stays_ms": 533,
+      "max_display_step_deg": 15.33,
+      "old_axis_positive_drift_cm": 10.1,
+      "new_direction_travel_ms": 333
+    }
+  },
+  "after": {
+    "diag_forward_right": {
+      "first_visible_3deg_ms": 33,
+      "within_10deg_and_stays_ms": 133,
+      "max_display_step_deg": 15.58
+    },
+    "strafe": {
+      "first_visible_3deg_ms": 33,
+      "within_10deg_and_stays_ms": 200,
+      "max_display_step_deg": 19.0
+    },
+    "back": {
+      "first_visible_3deg_ms": 33,
+      "within_10deg_and_stays_ms": 200,
+      "max_display_step_deg": 19.0
+    },
+    "reverse_on_move": {
+      "first_visible_3deg_ms": 33,
+      "within_10deg_and_stays_ms": 367,
+      "max_display_step_deg": 19.0,
+      "old_axis_positive_drift_cm": 6.3,
+      "new_direction_travel_ms": 100
+    }
+  }
+}

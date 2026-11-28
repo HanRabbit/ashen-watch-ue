@@ -1,0 +1,8 @@
+COLD first_call_us=316.5
+ORACLE cases=177020 bitwise_mismatches=0
+BENCH brute median_ms=34.353167 us_per_ray=2.29021 rays=15000
+BENCH bvh median_ms=2.862208 us_per_ray=0.190814 rays=15000
+BENCH speedup_x=12.0023
+BENCH fan_brute median_ms=11.362917 us_per_ray=2.27623 rays=4992
+BENCH fan_bvh median_ms=0.900958 us_per_ray=0.18048 rays=4992
+BENCH_FAN speedup_x=12.612

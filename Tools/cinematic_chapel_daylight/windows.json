@@ -1,0 +1,310 @@
+{
+  "source": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/SourceArt/three/landmarks.glb",
+  "material": 2,
+  "material_name": "landmarks_2",
+  "alpha_mode": "BLEND",
+  "material_texture": {
+    "present": true,
+    "texture_index": 6,
+    "image_index": 6,
+    "mime_type": "image/png",
+    "width": 256,
+    "height": 256,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_unique_values": [
+      255
+    ],
+    "alpha_unique_count": 1,
+    "alpha_all_255": true
+  },
+  "ue_material_audit": {
+    "material_package": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Content/ThreeOriginal/landmarks/landmarks/Materials/landmarks_2.uasset",
+    "material_package_exists": true,
+    "parent_candidates": [
+      "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Blend_DS",
+      "/Script/Engine.MaterialInstanceConstant'/InterchangeAssets/gltf/MaterialInstances/MI_Default_Blend_DS.MI_Default_Blend_DS'",
+      "MI_Default_Blend_DS"
+    ],
+    "blend_mode_candidates": [
+      "BLEND_Translucent"
+    ],
+    "nonopaque_mesh": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Content/ThreePlayable/Scene/Nanite/SM_AW_Scene_Landmarks_NonOpaque.uasset",
+    "material_slot_candidates": [
+      "__SlotMaterialDependency___Key_landmarks_1",
+      "__SlotMaterialDependency___Key_landmarks_2",
+      "landmarks_1,'/Game/ThreeOriginal/landmarks/landmarks/Materials/landmarks_1.landmarks_1'>landmarks_2,'/Game/ThreeOriginal/landmarks/landmarks/Materials/landmarks_2.landmarks_2'>"
+    ],
+    "audit_method": "offline uasset string scan; not a live UE material-graph inspection"
+  },
+  "sun_angles": [
+    {
+      "key": "morning",
+      "sun_direction_render": [
+        -0.75,
+        0.5,
+        -0.35
+      ],
+      "sun_direction_ue": [
+        -0.75,
+        -0.35,
+        0.5
+      ],
+      "sun_intensity": 8.8,
+      "star_intensity": 0.0,
+      "key_presence": 1.0,
+      "angle_from_west_outward_deg": 39.137675153569354,
+      "sun_elevation_deg": 31.13710146118295,
+      "west_outward_dot": 0.7756315349925287,
+      "west_facing": true,
+      "spot_amount": 1.1,
+      "spot_enabled": true
+    },
+    {
+      "key": "day",
+      "sun_direction_render": [
+        -0.58,
+        0.68,
+        -0.42
+      ],
+      "sun_direction_ue": [
+        -0.58,
+        -0.42,
+        0.68
+      ],
+      "sun_intensity": 7.2,
+      "star_intensity": 0.0,
+      "key_presence": 1.0,
+      "angle_from_west_outward_deg": 54.03233436395095,
+      "sun_elevation_deg": 43.518768280622766,
+      "west_outward_dot": 0.5873285971669019,
+      "west_facing": true,
+      "spot_amount": 0.9,
+      "spot_enabled": true
+    },
+    {
+      "key": "dusk",
+      "sun_direction_render": [
+        0.8,
+        0.2,
+        0.3
+      ],
+      "sun_direction_ue": [
+        0.8,
+        0.3,
+        0.2
+      ],
+      "sun_intensity": 16.0,
+      "star_intensity": 0.18,
+      "key_presence": 1.0,
+      "angle_from_west_outward_deg": 155.73920041513196,
+      "sun_elevation_deg": 13.174712159567619,
+      "west_outward_dot": -0.9116846116771036,
+      "west_facing": false,
+      "spot_amount": 0.0,
+      "spot_enabled": false
+    },
+    {
+      "key": "night",
+      "sun_direction_render": [
+        0.72,
+        0.42,
+        -0.35
+      ],
+      "sun_direction_ue": [
+        0.72,
+        -0.35,
+        0.42
+      ],
+      "sun_intensity": 12.0,
+      "star_intensity": 1.0,
+      "key_presence": 1.0,
+      "angle_from_west_outward_deg": 142.78951333958133,
+      "sun_elevation_deg": 27.682907496553618,
+      "west_outward_dot": -0.7964192468712579,
+      "west_facing": false,
+      "spot_amount": 0.0,
+      "spot_enabled": false
+    }
+  ],
+  "windows": {
+    "WestGreat": {
+      "glass_components": 12,
+      "triangles": 513,
+      "bounds_gltf": {
+        "min": [
+          13.385400772094727,
+          7.979300022125244,
+          -18.365999221801758
+        ],
+        "max": [
+          13.385400772094727,
+          13.798700332641602,
+          -14.634000778198242
+        ]
+      },
+      "center_gltf": [
+        13.385400772094727,
+        10.889000177383423,
+        -16.5
+      ],
+      "center_ue_cm": [
+        1338.5400772094727,
+        -1650.0,
+        1088.9000177383423
+      ],
+      "normal_gltf": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "outward_ue": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "stone": {
+        "sample_points": 23520,
+        "sample_x_range_gltf": [
+          12.886999130249023,
+          13.54800033569336
+        ],
+        "nave_face_x_gltf": 13.54800033569336,
+        "nave_face_x_ue_cm": 1354.800033569336
+      },
+      "glass_to_nave_face_cm": 16.25995635986328,
+      "interior_clearance_cm": 36.0,
+      "inward_ue": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "source_center_ue_cm": [
+        1374.5400772094727,
+        -1650.0,
+        1088.9000177383423
+      ],
+      "reference_views": [
+        {
+          "name": "chapel",
+          "eye_ue_cm": [
+            850.0,
+            -1540.0,
+            168.0
+          ],
+          "opening_distance_cm": 1048.2500892965936,
+          "camera_forward_to_opening_deg": 56.77395185297969,
+          "camera_forward_horizontal_deg": 0.34951250239267295,
+          "horizontal_half_fov_deg": 37.0,
+          "within_horizontal_fov": true,
+          "opening_outward_dot_to_eye": 0.466052979339403,
+          "camera_side": "exterior"
+        },
+        {
+          "name": "nave",
+          "eye_ue_cm": [
+            1850.0,
+            -1275.0,
+            210.0
+          ],
+          "opening_distance_cm": 1083.827243522394,
+          "camera_forward_to_opening_deg": 109.38724735566345,
+          "camera_forward_horizontal_deg": 124.56140564019216,
+          "horizontal_half_fov_deg": 40.5,
+          "within_horizontal_fov": false,
+          "opening_outward_dot_to_eye": -0.4719017037515164,
+          "camera_side": "nave"
+        }
+      ]
+    },
+    "WestLancet": {
+      "glass_components": 1,
+      "triangles": 37,
+      "bounds_gltf": {
+        "min": [
+          13.33329963684082,
+          7.971719741821289,
+          -13.211600303649902
+        ],
+        "max": [
+          13.33329963684082,
+          10.258000373840332,
+          -12.428400039672852
+        ]
+      },
+      "center_gltf": [
+        13.33329963684082,
+        9.11486005783081,
+        -12.820000171661377
+      ],
+      "center_ue_cm": [
+        1333.329963684082,
+        -1282.0000171661377,
+        911.486005783081
+      ],
+      "normal_gltf": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "outward_ue": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "stone": {
+        "sample_points": 5508,
+        "sample_x_range_gltf": [
+          12.886999130249023,
+          13.54800033569336
+        ],
+        "nave_face_x_gltf": 13.54800033569336,
+        "nave_face_x_ue_cm": 1354.800033569336
+      },
+      "glass_to_nave_face_cm": 21.470069885253906,
+      "interior_clearance_cm": 36.0,
+      "inward_ue": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "source_center_ue_cm": [
+        1369.329963684082,
+        -1282.0000171661377,
+        911.486005783081
+      ],
+      "reference_views": [
+        {
+          "name": "chapel",
+          "eye_ue_cm": [
+            850.0,
+            -1540.0,
+            168.0
+          ],
+          "opening_distance_cm": 923.549287115966,
+          "camera_forward_to_opening_deg": 59.25962566957109,
+          "camera_forward_horizontal_deg": 41.131813129266,
+          "horizontal_half_fov_deg": 37.0,
+          "within_horizontal_fov": false,
+          "opening_outward_dot_to_eye": 0.5233396532559853,
+          "camera_side": "exterior"
+        },
+        {
+          "name": "nave",
+          "eye_ue_cm": [
+            1850.0,
+            -1275.0,
+            210.0
+          ],
+          "opening_distance_cm": 871.2517104583033,
+          "camera_forward_to_opening_deg": 123.87810569198403,
+          "camera_forward_horizontal_deg": 160.0338844907542,
+          "horizontal_half_fov_deg": 40.5,
+          "within_horizontal_fov": false,
+          "opening_outward_dot_to_eye": -0.5930203982545237,
+          "camera_side": "nave"
+        }
+      ]
+    }
+  }
+}

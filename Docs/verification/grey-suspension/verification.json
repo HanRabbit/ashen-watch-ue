@@ -1,0 +1,39 @@
+{
+  "frames": 241,
+  "toe_bone_clearance_cm": {
+    "grey_L_toe_cm": [
+      49.17,
+      61.54
+    ],
+    "grey_R_toe_cm": [
+      41.02,
+      55.16
+    ]
+  },
+  "states": [
+    0,
+    2,
+    4,
+    5,
+    6,
+    7
+  ],
+  "editor_automation": {
+    "succeeded": 77,
+    "succeededWithWarnings": 1,
+    "failed": 0,
+    "notRun": 0,
+    "inProcess": 0
+  },
+  "grey_flight": "PASS staged live Tripo poses and bounded live particles",
+  "night_encounter": "PASS natural dusk-to-night, AI windup and real raised-lantern recoil",
+  "capture_and_delivery_sha256": {
+    "AshenWatch.app/Contents/MacOS/AshenWatch": "4d65fbefa702b5c9ddc93d4106ffc387bed1dfae7dec88521e47b9242bb5e52d",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.pak": "40f03c8eb2796e8028f6dcb302991a09c0aa4ef65a2c3cf12db2d54c6fd22447",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.ucas": "29d1b746c9de53170344426012b6b468cf9b92b0a2fdfb4b83b62a41c8a7ba24",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.utoc": "4ed15af6daeddc3d8a5d1e0408a7313ab8e70d9b96ec3f9a833ff8957a138b0b",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.ucas": "82733773e6f9c75c698832ebd0b4c5cfed0772cbe1c69f6762ee66bf3432bd4c",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.utoc": "22e94560f2fae40a5c91aa49047721c3aca709767f0eb5c8fbf2f98ccfc8d1a1",
+    "Play-ThreePlayable.command": "a6ce99b34646465a7f6c356dd6330e2bd4d8fae7dbc13c72f098809fc30243a3"
+  }
+}

@@ -1,0 +1,2134 @@
+{
+  "fit_to_reference": {
+    "bottom_delta_cm": -86.783317476511,
+    "delta_cm": [
+      -47.52131651774809,
+      -62.49767693742103,
+      0.0
+    ],
+    "height_fit": "accept",
+    "planar_fit": "accept",
+    "recommended_mount": "uniform_scale_by_legacy_height",
+    "reference_bottom_ue_cm": -8.508314937353134,
+    "reference_planar_center_from_pivot_ue_cm": [
+      299.91475343704224,
+      -1299.7861862182617
+    ],
+    "reference_planar_center_ue_cm": [
+      299.91475343704224,
+      -1299.7861862182617
+    ],
+    "reference_size_ue_cm": [
+      250.52878856658936,
+      250.59795379638672,
+      273.8485477864742
+    ],
+    "relative_delta": [
+      -0.18968405503272992,
+      -0.24939420290798148,
+      0.0
+    ],
+    "scaled_size_ue_cm": [
+      203.00747204884127,
+      188.10027685896569,
+      273.8485477864742
+    ],
+    "target_bottom_ue_cm": -95.29163241386414,
+    "target_planar_center_from_pivot_ue_cm": [
+      0.043332576751708984,
+      -0.1575469970703125
+    ],
+    "target_planar_center_ue_cm": [
+      0.043332576751708984,
+      -0.1575469970703125
+    ],
+    "uniform_scale_by_reference_height": 1.4392079139051979
+  },
+  "project": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue",
+  "reference": {
+    "bin_bytes": 28734424,
+    "bounds_gltf_m": {
+      "max": [
+        4.251791477203369,
+        2.653402328491211,
+        -11.744872093200684
+      ],
+      "min": [
+        1.7465035915374756,
+        -0.08508314937353134,
+        -14.25085163116455
+      ]
+    },
+    "bounds_ue_cm": {
+      "center": [
+        299.91475343704224,
+        -1299.7861862182617,
+        128.41595895588398
+      ],
+      "max": [
+        425.1791477203369,
+        -1174.4872093200684,
+        265.3402328491211
+      ],
+      "max_gltf_m": [
+        4.251791477203369,
+        2.653402328491211,
+        -11.744872093200684
+      ],
+      "min": [
+        174.65035915374756,
+        -1425.085163116455,
+        -8.508314937353134
+      ],
+      "min_gltf_m": [
+        1.7465035915374756,
+        -0.08508314937353134,
+        -14.25085163116455
+      ],
+      "size": [
+        250.52878856658936,
+        250.59795379638672,
+        273.8485477864742
+      ]
+    },
+    "bytes": 28748108,
+    "chunks": [
+      {
+        "bytes": 13656,
+        "kind": "JSON"
+      },
+      {
+        "bytes": 28734424,
+        "kind": "BIN"
+      }
+    ],
+    "composition": {
+      "contains_ground_plane_candidate": false,
+      "full_well_candidate": true,
+      "has_multiple_primitives": true,
+      "height_fraction_above_half": 0.0,
+      "height_to_planar_ratio": 1.0929312871837131,
+      "mesh_count": 1,
+      "node_count": 1,
+      "primitive_count": 8,
+      "single_static_mesh_candidate": true
+    },
+    "counts": {
+      "images": 23,
+      "indices": 40200,
+      "materials": 8,
+      "meshes": 1,
+      "nodes": 1,
+      "primitives": 8,
+      "textures": 23,
+      "triangles": 13400,
+      "uv0_max": [
+        1.0889999866485596,
+        1.9727694988250732
+      ],
+      "uv0_min": [
+        -1.0800000429153442,
+        -0.0661468654870987
+      ],
+      "vertices": 40200
+    },
+    "glb_version": 2,
+    "images": [
+      {
+        "bit_depth": 8,
+        "bytes": 933020,
+        "height": 1024,
+        "index": 0,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "7cf7991d8d0f5a039621f2fd955113e652f0aa15f8b79f0b9e6ba5ae2d96846e",
+        "source": "bufferView:35",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 2474608,
+        "height": 1024,
+        "index": 1,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "788902a4e4a3706e03e982baee2e2fdff716b8a29ce191ee3ebd445424111422",
+        "source": "bufferView:36",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 2498776,
+        "height": 1024,
+        "index": 2,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "8775dbd7b4789b53a70f55772535afeb785ac372e35485a0b84fee2b4d97944a",
+        "source": "bufferView:37",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 1326564,
+        "height": 1024,
+        "index": 3,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "712a7143868805580b4504cd1cc9e58bc406bf08a0ccd367712cf2a769f0a535",
+        "source": "bufferView:38",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 1082908,
+        "height": 1024,
+        "index": 4,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "adb040340c53162c3b28a3c1c3f87070f30786e35c0cc56d1cb6808655e9ad1e",
+        "source": "bufferView:39",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 2378060,
+        "height": 1024,
+        "index": 5,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "50e1a8db8350ee036358795b2c9cc6548d6987047fd9d3b7f3d9fa1c395a66a4",
+        "source": "bufferView:40",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 2976400,
+        "height": 1024,
+        "index": 6,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "9ed82cb5f007b3c0cb235341782283fb2abd2bd8b0bd1e5b38cc62b7539a04f7",
+        "source": "bufferView:45",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 1357648,
+        "height": 1024,
+        "index": 7,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "37928aaf31ef0e9fca0d135ac74866a4916cfd085895da97adbef1db5034fb54",
+        "source": "bufferView:41",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 581984,
+        "height": 1024,
+        "index": 8,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "8132e8dd33f13bb563690854ac76637f8d08685ae90e86c4fb58fa7ad7862c4d",
+        "source": "bufferView:42",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 1827100,
+        "height": 1024,
+        "index": 9,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "d6bc0c5db11efe1ee60098f52e65e31ad23449cf55054420b6afa6b157f1e6c7",
+        "source": "bufferView:43",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 2155836,
+        "height": 1024,
+        "index": 10,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "fde612fbd7129ab44cd47beff4798fe70606c3cd0a8159eaef23c1380dabd431",
+        "source": "bufferView:46",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 1231580,
+        "height": 1024,
+        "index": 11,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "fd261c951b7267db6a3cb1d9f4b7de6165db61541dd291bd4a3ab8a80222bbd4",
+        "source": "bufferView:44",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 17292,
+        "height": 128,
+        "index": 12,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "7fe3314c0723af7b4bf4fb138b2764b7ce4f698bdbcb1b93e4f8916e226cb4c1",
+        "source": "bufferView:28",
+        "width": 128
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 21320,
+        "height": 128,
+        "index": 13,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "d6eacebc253b74d4484e77d7b5de78abc0b15153c42d48e796e1c72b127fbfb6",
+        "source": "bufferView:29",
+        "width": 128
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 37788,
+        "height": 128,
+        "index": 14,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "6d557584ea530c2e90fed57e332ae27aab3738a6189b7e8cd8c88ef24b70d938",
+        "source": "bufferView:30",
+        "width": 128
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 981996,
+        "height": 1024,
+        "index": 15,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "38b3e8a55668d8e283d3bcffd512ae8bd1bf676e8d4d1f70da325db3edcf55aa",
+        "source": "bufferView:31",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 2406396,
+        "height": 1024,
+        "index": 16,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "a2544ebcb96ab3e6d09a9e75eb9beaab68688f68ac2b42e000c384a21848355d",
+        "source": "bufferView:32",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 2106264,
+        "height": 1024,
+        "index": 17,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "adb4e6eed8bf87985b38da0968af2208bb5dab36cc9fe153716fe74f4c1ca23f",
+        "source": "bufferView:33",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 960048,
+        "height": 1024,
+        "index": 18,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "58d070e7b158cfac669439eb5a7eea83b8e6c89e6d768e2aa17e8b9210a7dfe7",
+        "source": "bufferView:34",
+        "width": 1024
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 17292,
+        "height": 128,
+        "index": 19,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "7fe3314c0723af7b4bf4fb138b2764b7ce4f698bdbcb1b93e4f8916e226cb4c1",
+        "source": "bufferView:24",
+        "width": 128
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 14668,
+        "height": 128,
+        "index": 20,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "dcd746e1f007d94c22d7f1311e4e56fc44583ab3ade371e7b532e7c1eb678c54",
+        "source": "bufferView:25",
+        "width": 128
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 26840,
+        "height": 128,
+        "index": 21,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "44b962c643c0a99948a238a97406e9a68a9ffad31f49b33afe2ab12adb7d5a15",
+        "source": "bufferView:26",
+        "width": 128
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 33636,
+        "height": 128,
+        "index": 22,
+        "mime_type": "image/png",
+        "name": "",
+        "png_color_type": 6,
+        "sha256": "6d28e80d50e61a5a70c5368960df1593ffb0e8686b2d11e7de6f1ddc4afdd015",
+        "source": "bufferView:27",
+        "width": 128
+      }
+    ],
+    "inspected": true,
+    "json_bytes": 13656,
+    "material_health": [
+      {
+        "alpha_mode": "OPAQUE",
+        "double_sided": false,
+        "has_uv0": true,
+        "material_index": 0,
+        "material_name": "well_0",
+        "problems": [],
+        "roles_present": [
+          "base_color",
+          "metallic_roughness",
+          "normal",
+          "occlusion"
+        ]
+      },
+      {
+        "alpha_mode": "OPAQUE",
+        "double_sided": false,
+        "has_uv0": true,
+        "material_index": 1,
+        "material_name": "well_1",
+        "problems": [],
+        "roles_present": [
+          "base_color",
+          "metallic_roughness",
+          "normal",
+          "occlusion"
+        ]
+      },
+      {
+        "alpha_mode": "OPAQUE",
+        "double_sided": false,
+        "has_uv0": true,
+        "material_index": 2,
+        "material_name": "well_2",
+        "problems": [
+          "no texture roles; constant-only material",
+          "missing baseColorTexture",
+          "missing normalTexture",
+          "missing metallicRoughnessTexture"
+        ],
+        "roles_present": []
+      },
+      {
+        "alpha_mode": "OPAQUE",
+        "double_sided": false,
+        "has_uv0": true,
+        "material_index": 3,
+        "material_name": "well_3",
+        "problems": [],
+        "roles_present": [
+          "base_color",
+          "metallic_roughness",
+          "normal",
+          "occlusion"
+        ]
+      },
+      {
+        "alpha_mode": "OPAQUE",
+        "double_sided": false,
+        "has_uv0": true,
+        "material_index": 4,
+        "material_name": "well_4",
+        "problems": [
+          "base_color texture below 512px",
+          "normal texture below 512px"
+        ],
+        "roles_present": [
+          "base_color",
+          "metallic_roughness",
+          "normal"
+        ]
+      },
+      {
+        "alpha_mode": "OPAQUE",
+        "double_sided": false,
+        "has_uv0": true,
+        "material_index": 5,
+        "material_name": "well_5",
+        "problems": [],
+        "roles_present": [
+          "base_color",
+          "metallic_roughness",
+          "normal",
+          "occlusion"
+        ]
+      },
+      {
+        "alpha_mode": "OPAQUE",
+        "double_sided": false,
+        "has_uv0": true,
+        "material_index": 6,
+        "material_name": "well_6",
+        "problems": [
+          "base_color texture below 512px",
+          "normal texture below 512px"
+        ],
+        "roles_present": [
+          "base_color",
+          "metallic_roughness",
+          "normal"
+        ]
+      },
+      {
+        "alpha_mode": "OPAQUE",
+        "double_sided": false,
+        "has_uv0": true,
+        "material_index": 7,
+        "material_name": "well_7",
+        "problems": [
+          "base_color texture below 512px",
+          "normal texture below 512px"
+        ],
+        "roles_present": [
+          "base_color",
+          "metallic_roughness",
+          "normal"
+        ]
+      }
+    ],
+    "materials": [
+      {
+        "alpha_mode": "OPAQUE",
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "double_sided": false,
+        "extensions": [],
+        "has_uv0": true,
+        "index": 0,
+        "metallic_factor": 0.0,
+        "name": "well_0",
+        "roles": {
+          "base_color": {
+            "bit_depth": 8,
+            "bytes": 2474608,
+            "height": 1024,
+            "index": 1,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "788902a4e4a3706e03e982baee2e2fdff716b8a29ce191ee3ebd445424111422",
+            "source": "bufferView:36",
+            "tex_coord": 0,
+            "texture_index": 1,
+            "width": 1024
+          },
+          "emissive": null,
+          "metallic_roughness": {
+            "bit_depth": 8,
+            "bytes": 933020,
+            "height": 1024,
+            "index": 0,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "7cf7991d8d0f5a039621f2fd955113e652f0aa15f8b79f0b9e6ba5ae2d96846e",
+            "source": "bufferView:35",
+            "tex_coord": 0,
+            "texture_index": 0,
+            "width": 1024
+          },
+          "normal": {
+            "bit_depth": 8,
+            "bytes": 2498776,
+            "height": 1024,
+            "index": 2,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "scale": 0.56,
+            "sha256": "8775dbd7b4789b53a70f55772535afeb785ac372e35485a0b84fee2b4d97944a",
+            "source": "bufferView:37",
+            "tex_coord": 0,
+            "texture_index": 2,
+            "width": 1024
+          },
+          "occlusion": {
+            "bit_depth": 8,
+            "bytes": 1326564,
+            "height": 1024,
+            "index": 3,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "712a7143868805580b4504cd1cc9e58bc406bf08a0ccd367712cf2a769f0a535",
+            "source": "bufferView:38",
+            "tex_coord": 0,
+            "texture_index": 3,
+            "width": 1024
+          }
+        },
+        "roughness_factor": 0.87
+      },
+      {
+        "alpha_mode": "OPAQUE",
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "double_sided": false,
+        "extensions": [],
+        "has_uv0": true,
+        "index": 1,
+        "metallic_factor": 0.0,
+        "name": "well_1",
+        "roles": {
+          "base_color": {
+            "bit_depth": 8,
+            "bytes": 2378060,
+            "height": 1024,
+            "index": 5,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "50e1a8db8350ee036358795b2c9cc6548d6987047fd9d3b7f3d9fa1c395a66a4",
+            "source": "bufferView:40",
+            "tex_coord": 0,
+            "texture_index": 5,
+            "width": 1024
+          },
+          "emissive": null,
+          "metallic_roughness": {
+            "bit_depth": 8,
+            "bytes": 1082908,
+            "height": 1024,
+            "index": 4,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "adb040340c53162c3b28a3c1c3f87070f30786e35c0cc56d1cb6808655e9ad1e",
+            "source": "bufferView:39",
+            "tex_coord": 0,
+            "texture_index": 4,
+            "width": 1024
+          },
+          "normal": {
+            "bit_depth": 8,
+            "bytes": 2976400,
+            "height": 1024,
+            "index": 6,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "scale": 1.2,
+            "sha256": "9ed82cb5f007b3c0cb235341782283fb2abd2bd8b0bd1e5b38cc62b7539a04f7",
+            "source": "bufferView:45",
+            "tex_coord": 0,
+            "texture_index": 6,
+            "width": 1024
+          },
+          "occlusion": {
+            "bit_depth": 8,
+            "bytes": 1357648,
+            "height": 1024,
+            "index": 7,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "37928aaf31ef0e9fca0d135ac74866a4916cfd085895da97adbef1db5034fb54",
+            "source": "bufferView:41",
+            "tex_coord": 0,
+            "texture_index": 7,
+            "width": 1024
+          }
+        },
+        "roughness_factor": 0.9
+      },
+      {
+        "alpha_mode": "OPAQUE",
+        "base_color_factor": [
+          0.00972121731707524,
+          0.012286488353353374,
+          0.014443843592229466,
+          1
+        ],
+        "double_sided": false,
+        "extensions": [],
+        "has_uv0": true,
+        "index": 2,
+        "metallic_factor": 0.05,
+        "name": "well_2",
+        "roles": {
+          "base_color": null,
+          "emissive": null,
+          "metallic_roughness": null,
+          "normal": null,
+          "occlusion": null
+        },
+        "roughness_factor": 0.28
+      },
+      {
+        "alpha_mode": "OPAQUE",
+        "base_color_factor": [
+          0.3231432091022285,
+          0.22322795730611386,
+          0.12213877222015301,
+          1
+        ],
+        "double_sided": false,
+        "extensions": [],
+        "has_uv0": true,
+        "index": 3,
+        "metallic_factor": 0.0,
+        "name": "well_3",
+        "roles": {
+          "base_color": {
+            "bit_depth": 8,
+            "bytes": 1827100,
+            "height": 1024,
+            "index": 9,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "d6bc0c5db11efe1ee60098f52e65e31ad23449cf55054420b6afa6b157f1e6c7",
+            "source": "bufferView:43",
+            "tex_coord": 0,
+            "texture_index": 9,
+            "width": 1024
+          },
+          "emissive": null,
+          "metallic_roughness": {
+            "bit_depth": 8,
+            "bytes": 581984,
+            "height": 1024,
+            "index": 8,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "8132e8dd33f13bb563690854ac76637f8d08685ae90e86c4fb58fa7ad7862c4d",
+            "source": "bufferView:42",
+            "tex_coord": 0,
+            "texture_index": 8,
+            "width": 1024
+          },
+          "normal": {
+            "bit_depth": 8,
+            "bytes": 2155836,
+            "height": 1024,
+            "index": 10,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "scale": 0.7,
+            "sha256": "fde612fbd7129ab44cd47beff4798fe70606c3cd0a8159eaef23c1380dabd431",
+            "source": "bufferView:46",
+            "tex_coord": 0,
+            "texture_index": 10,
+            "width": 1024
+          },
+          "occlusion": {
+            "bit_depth": 8,
+            "bytes": 1231580,
+            "height": 1024,
+            "index": 11,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "fd261c951b7267db6a3cb1d9f4b7de6165db61541dd291bd4a3ab8a80222bbd4",
+            "source": "bufferView:44",
+            "tex_coord": 0,
+            "texture_index": 11,
+            "width": 1024
+          }
+        },
+        "roughness_factor": 0.8
+      },
+      {
+        "alpha_mode": "OPAQUE",
+        "base_color_factor": [
+          0.023153366173251363,
+          0.024157632443547246,
+          0.02732089163382382,
+          1
+        ],
+        "double_sided": false,
+        "extensions": [],
+        "has_uv0": true,
+        "index": 4,
+        "metallic_factor": 0.83,
+        "name": "well_4",
+        "roles": {
+          "base_color": {
+            "bit_depth": 8,
+            "bytes": 21320,
+            "height": 128,
+            "index": 13,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "d6eacebc253b74d4484e77d7b5de78abc0b15153c42d48e796e1c72b127fbfb6",
+            "source": "bufferView:29",
+            "tex_coord": 0,
+            "texture_index": 13,
+            "width": 128
+          },
+          "emissive": null,
+          "metallic_roughness": {
+            "bit_depth": 8,
+            "bytes": 17292,
+            "height": 128,
+            "index": 12,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "7fe3314c0723af7b4bf4fb138b2764b7ce4f698bdbcb1b93e4f8916e226cb4c1",
+            "source": "bufferView:28",
+            "tex_coord": 0,
+            "texture_index": 12,
+            "width": 128
+          },
+          "normal": {
+            "bit_depth": 8,
+            "bytes": 37788,
+            "height": 128,
+            "index": 14,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "scale": 0.22,
+            "sha256": "6d557584ea530c2e90fed57e332ae27aab3738a6189b7e8cd8c88ef24b70d938",
+            "source": "bufferView:30",
+            "tex_coord": 0,
+            "texture_index": 14,
+            "width": 128
+          },
+          "occlusion": null
+        },
+        "roughness_factor": 0.85
+      },
+      {
+        "alpha_mode": "OPAQUE",
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "double_sided": false,
+        "extensions": [],
+        "has_uv0": true,
+        "index": 5,
+        "metallic_factor": 0.0,
+        "name": "well_5",
+        "roles": {
+          "base_color": {
+            "bit_depth": 8,
+            "bytes": 2406396,
+            "height": 1024,
+            "index": 16,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "a2544ebcb96ab3e6d09a9e75eb9beaab68688f68ac2b42e000c384a21848355d",
+            "source": "bufferView:32",
+            "tex_coord": 0,
+            "texture_index": 16,
+            "width": 1024
+          },
+          "emissive": null,
+          "metallic_roughness": {
+            "bit_depth": 8,
+            "bytes": 981996,
+            "height": 1024,
+            "index": 15,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "38b3e8a55668d8e283d3bcffd512ae8bd1bf676e8d4d1f70da325db3edcf55aa",
+            "source": "bufferView:31",
+            "tex_coord": 0,
+            "texture_index": 15,
+            "width": 1024
+          },
+          "normal": {
+            "bit_depth": 8,
+            "bytes": 2106264,
+            "height": 1024,
+            "index": 17,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "scale": 0.9,
+            "sha256": "adb4e6eed8bf87985b38da0968af2208bb5dab36cc9fe153716fe74f4c1ca23f",
+            "source": "bufferView:33",
+            "tex_coord": 0,
+            "texture_index": 17,
+            "width": 1024
+          },
+          "occlusion": {
+            "bit_depth": 8,
+            "bytes": 960048,
+            "height": 1024,
+            "index": 18,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "58d070e7b158cfac669439eb5a7eea83b8e6c89e6d768e2aa17e8b9210a7dfe7",
+            "source": "bufferView:34",
+            "tex_coord": 0,
+            "texture_index": 18,
+            "width": 1024
+          }
+        },
+        "roughness_factor": 0.85
+      },
+      {
+        "alpha_mode": "OPAQUE",
+        "base_color_factor": [
+          0.023153366173251363,
+          0.024157632443547246,
+          0.02732089163382382,
+          1
+        ],
+        "double_sided": false,
+        "extensions": [],
+        "has_uv0": true,
+        "index": 6,
+        "metallic_factor": 0.83,
+        "name": "well_6",
+        "roles": {
+          "base_color": {
+            "bit_depth": 8,
+            "bytes": 21320,
+            "height": 128,
+            "index": 13,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "d6eacebc253b74d4484e77d7b5de78abc0b15153c42d48e796e1c72b127fbfb6",
+            "source": "bufferView:29",
+            "tex_coord": 0,
+            "texture_index": 13,
+            "width": 128
+          },
+          "emissive": null,
+          "metallic_roughness": {
+            "bit_depth": 8,
+            "bytes": 17292,
+            "height": 128,
+            "index": 19,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "7fe3314c0723af7b4bf4fb138b2764b7ce4f698bdbcb1b93e4f8916e226cb4c1",
+            "source": "bufferView:24",
+            "tex_coord": 0,
+            "texture_index": 19,
+            "width": 128
+          },
+          "normal": {
+            "bit_depth": 8,
+            "bytes": 37788,
+            "height": 128,
+            "index": 14,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "scale": 0.22,
+            "sha256": "6d557584ea530c2e90fed57e332ae27aab3738a6189b7e8cd8c88ef24b70d938",
+            "source": "bufferView:30",
+            "tex_coord": 0,
+            "texture_index": 14,
+            "width": 128
+          },
+          "occlusion": null
+        },
+        "roughness_factor": 0.85
+      },
+      {
+        "alpha_mode": "OPAQUE",
+        "base_color_factor": [
+          0.19461783043107173,
+          0.14412847084818123,
+          0.08437621153575764,
+          1
+        ],
+        "double_sided": false,
+        "extensions": [
+          "KHR_materials_sheen"
+        ],
+        "has_uv0": true,
+        "index": 7,
+        "metallic_factor": 0.0,
+        "name": "well_7",
+        "roles": {
+          "base_color": {
+            "bit_depth": 8,
+            "bytes": 26840,
+            "height": 128,
+            "index": 21,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "44b962c643c0a99948a238a97406e9a68a9ffad31f49b33afe2ab12adb7d5a15",
+            "source": "bufferView:26",
+            "tex_coord": 0,
+            "texture_index": 21,
+            "width": 128
+          },
+          "emissive": null,
+          "metallic_roughness": {
+            "bit_depth": 8,
+            "bytes": 14668,
+            "height": 128,
+            "index": 20,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "sha256": "dcd746e1f007d94c22d7f1311e4e56fc44583ab3ade371e7b532e7c1eb678c54",
+            "source": "bufferView:25",
+            "tex_coord": 0,
+            "texture_index": 20,
+            "width": 128
+          },
+          "normal": {
+            "bit_depth": 8,
+            "bytes": 33636,
+            "height": 128,
+            "index": 22,
+            "mime_type": "image/png",
+            "name": "",
+            "png_color_type": 6,
+            "scale": 0.4,
+            "sha256": "6d28e80d50e61a5a70c5368960df1593ffb0e8686b2d11e7de6f1ddc4afdd015",
+            "source": "bufferView:27",
+            "tex_coord": 0,
+            "texture_index": 22,
+            "width": 128
+          },
+          "occlusion": null
+        },
+        "roughness_factor": 0.95
+      }
+    ],
+    "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/SourceArt/three/well.glb",
+    "pivot": [
+      {
+        "node_index": 0,
+        "node_name": "SM_well",
+        "pivot_gltf_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pivot_to_bounds_center_ue_cm": [
+          299.91475343704224,
+          -1299.7861862182617,
+          128.41595895588398
+        ],
+        "pivot_ue_cm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "primitives": [
+      {
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_indices": false,
+        "has_normals": true,
+        "has_tangents": false,
+        "has_uv0": true,
+        "has_uv1": false,
+        "has_vertex_colors": false,
+        "indices": null,
+        "local_box_gltf_m": [
+          [
+            1.7465035915374756,
+            -0.08508314937353134,
+            -14.25085163116455
+          ],
+          [
+            4.251791477203369,
+            0.871475338935852,
+            -11.744872093200684
+          ]
+        ],
+        "material_index": 0,
+        "material_name": "well_0",
+        "mesh_index": 0,
+        "mesh_name": "SM_well",
+        "mode": 4,
+        "node_index": 0,
+        "node_name": "SM_well",
+        "node_pivot_gltf_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "node_pivot_ue_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "primitive_index": 0,
+        "triangles": 3480,
+        "vertices": 10440,
+        "world_box_gltf_m": [
+          [
+            1.7465035915374756,
+            -0.08508314937353134,
+            -14.25085163116455
+          ],
+          [
+            4.251791477203369,
+            0.871475338935852,
+            -11.744872093200684
+          ]
+        ],
+        "world_box_ue_cm": {
+          "center": [
+            299.91475343704224,
+            -1299.7861862182617,
+            39.319609478116035
+          ],
+          "max": [
+            425.1791477203369,
+            -1174.4872093200684,
+            87.1475338935852
+          ],
+          "max_gltf_m": [
+            4.251791477203369,
+            0.871475338935852,
+            -11.744872093200684
+          ],
+          "min": [
+            174.65035915374756,
+            -1425.085163116455,
+            -8.508314937353134
+          ],
+          "min_gltf_m": [
+            1.7465035915374756,
+            -0.08508314937353134,
+            -14.25085163116455
+          ],
+          "size": [
+            250.52878856658936,
+            250.59795379638672,
+            95.65584883093834
+          ]
+        }
+      },
+      {
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_indices": false,
+        "has_normals": true,
+        "has_tangents": false,
+        "has_uv0": true,
+        "has_uv1": false,
+        "has_vertex_colors": false,
+        "indices": null,
+        "local_box_gltf_m": [
+          [
+            2.1079227924346924,
+            -0.015000009909272194,
+            -13.892077445983887
+          ],
+          [
+            3.8920772075653076,
+            0.7150000333786011,
+            -12.107922554016113
+          ]
+        ],
+        "material_index": 1,
+        "material_name": "well_1",
+        "mesh_index": 0,
+        "mesh_name": "SM_well",
+        "mode": 4,
+        "node_index": 0,
+        "node_name": "SM_well",
+        "node_pivot_gltf_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "node_pivot_ue_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "primitive_index": 1,
+        "triangles": 144,
+        "vertices": 432,
+        "world_box_gltf_m": [
+          [
+            2.1079227924346924,
+            -0.015000009909272194,
+            -13.892077445983887
+          ],
+          [
+            3.8920772075653076,
+            0.7150000333786011,
+            -12.107922554016113
+          ]
+        ],
+        "world_box_ue_cm": {
+          "center": [
+            300.0,
+            -1300.0,
+            35.000001173466444
+          ],
+          "max": [
+            389.20772075653076,
+            -1210.7922554016113,
+            71.50000333786011
+          ],
+          "max_gltf_m": [
+            3.8920772075653076,
+            0.7150000333786011,
+            -12.107922554016113
+          ],
+          "min": [
+            210.79227924346924,
+            -1389.2077445983887,
+            -1.5000009909272194
+          ],
+          "min_gltf_m": [
+            2.1079227924346924,
+            -0.015000009909272194,
+            -13.892077445983887
+          ],
+          "size": [
+            178.41544151306152,
+            178.41548919677734,
+            73.00000432878733
+          ]
+        }
+      },
+      {
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_indices": false,
+        "has_normals": true,
+        "has_tangents": false,
+        "has_uv0": true,
+        "has_uv1": false,
+        "has_vertex_colors": false,
+        "indices": null,
+        "local_box_gltf_m": [
+          [
+            2.335186004638672,
+            0.027000000700354576,
+            -13.664813995361328
+          ],
+          [
+            3.664813995361328,
+            0.027000000700354576,
+            -12.335186004638672
+          ]
+        ],
+        "material_index": 2,
+        "material_name": "well_2",
+        "mesh_index": 0,
+        "mesh_name": "SM_well",
+        "mode": 4,
+        "node_index": 0,
+        "node_name": "SM_well",
+        "node_pivot_gltf_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "node_pivot_ue_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "primitive_index": 2,
+        "triangles": 32,
+        "vertices": 96,
+        "world_box_gltf_m": [
+          [
+            2.335186004638672,
+            0.027000000700354576,
+            -13.664813995361328
+          ],
+          [
+            3.664813995361328,
+            0.027000000700354576,
+            -12.335186004638672
+          ]
+        ],
+        "world_box_ue_cm": {
+          "center": [
+            300.0,
+            -1300.0,
+            2.7000000700354576
+          ],
+          "max": [
+            366.4813995361328,
+            -1233.5186004638672,
+            2.7000000700354576
+          ],
+          "max_gltf_m": [
+            3.664813995361328,
+            0.027000000700354576,
+            -12.335186004638672
+          ],
+          "min": [
+            233.5186004638672,
+            -1366.4813995361328,
+            2.7000000700354576
+          ],
+          "min_gltf_m": [
+            2.335186004638672,
+            0.027000000700354576,
+            -13.664813995361328
+          ],
+          "size": [
+            132.96279907226562,
+            132.96279907226562,
+            0.0
+          ]
+        }
+      },
+      {
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_indices": false,
+        "has_normals": true,
+        "has_tangents": false,
+        "has_uv0": true,
+        "has_uv1": false,
+        "has_vertex_colors": false,
+        "indices": null,
+        "local_box_gltf_m": [
+          [
+            1.8505792617797852,
+            0.7795846462249756,
+            -13.88726806640625
+          ],
+          [
+            4.149420738220215,
+            2.5190212726593018,
+            -12.11273193359375
+          ]
+        ],
+        "material_index": 3,
+        "material_name": "well_3",
+        "mesh_index": 0,
+        "mesh_name": "SM_well",
+        "mode": 4,
+        "node_index": 0,
+        "node_name": "SM_well",
+        "node_pivot_gltf_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "node_pivot_ue_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "primitive_index": 3,
+        "triangles": 1588,
+        "vertices": 4764,
+        "world_box_gltf_m": [
+          [
+            1.8505792617797852,
+            0.7795846462249756,
+            -13.88726806640625
+          ],
+          [
+            4.149420738220215,
+            2.5190212726593018,
+            -12.11273193359375
+          ]
+        ],
+        "world_box_ue_cm": {
+          "center": [
+            300.0,
+            -1300.0,
+            164.93029594421387
+          ],
+          "max": [
+            414.9420738220215,
+            -1211.273193359375,
+            251.90212726593018
+          ],
+          "max_gltf_m": [
+            4.149420738220215,
+            2.5190212726593018,
+            -12.11273193359375
+          ],
+          "min": [
+            185.05792617797852,
+            -1388.726806640625,
+            77.95846462249756
+          ],
+          "min_gltf_m": [
+            1.8505792617797852,
+            0.7795846462249756,
+            -13.88726806640625
+          ],
+          "size": [
+            229.88414764404297,
+            177.45361328125,
+            173.94366264343262
+          ]
+        }
+      },
+      {
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_indices": false,
+        "has_normals": true,
+        "has_tangents": false,
+        "has_uv0": true,
+        "has_uv1": false,
+        "has_vertex_colors": false,
+        "indices": null,
+        "local_box_gltf_m": [
+          [
+            1.9521390199661255,
+            0.8859999775886536,
+            -13.573413848876953
+          ],
+          [
+            3.968078374862671,
+            1.8364545106887817,
+            -12.42287826538086
+          ]
+        ],
+        "material_index": 4,
+        "material_name": "well_4",
+        "mesh_index": 0,
+        "mesh_name": "SM_well",
+        "mode": 4,
+        "node_index": 0,
+        "node_name": "SM_well",
+        "node_pivot_gltf_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "node_pivot_ue_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "primitive_index": 4,
+        "triangles": 736,
+        "vertices": 2208,
+        "world_box_gltf_m": [
+          [
+            1.9521390199661255,
+            0.8859999775886536,
+            -13.573413848876953
+          ],
+          [
+            3.968078374862671,
+            1.8364545106887817,
+            -12.42287826538086
+          ]
+        ],
+        "world_box_ue_cm": {
+          "center": [
+            296.0108697414398,
+            -1299.8146057128906,
+            136.12272441387177
+          ],
+          "max": [
+            396.8078374862671,
+            -1242.287826538086,
+            183.64545106887817
+          ],
+          "max_gltf_m": [
+            3.968078374862671,
+            1.8364545106887817,
+            -12.42287826538086
+          ],
+          "min": [
+            195.21390199661255,
+            -1357.3413848876953,
+            88.59999775886536
+          ],
+          "min_gltf_m": [
+            1.9521390199661255,
+            0.8859999775886536,
+            -13.573413848876953
+          ],
+          "size": [
+            201.59393548965454,
+            115.05355834960938,
+            95.04545331001282
+          ]
+        }
+      },
+      {
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_indices": false,
+        "has_normals": true,
+        "has_tangents": false,
+        "has_uv0": true,
+        "has_uv1": false,
+        "has_vertex_colors": false,
+        "indices": null,
+        "local_box_gltf_m": [
+          [
+            1.8064930438995361,
+            1.7998998165130615,
+            -13.892324447631836
+          ],
+          [
+            4.19018030166626,
+            2.653402328491211,
+            -12.129859924316406
+          ]
+        ],
+        "material_index": 5,
+        "material_name": "well_5",
+        "mesh_index": 0,
+        "mesh_name": "SM_well",
+        "mode": 4,
+        "node_index": 0,
+        "node_name": "SM_well",
+        "node_pivot_gltf_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "node_pivot_ue_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "primitive_index": 5,
+        "triangles": 4088,
+        "vertices": 12264,
+        "world_box_gltf_m": [
+          [
+            1.8064930438995361,
+            1.7998998165130615,
+            -13.892324447631836
+          ],
+          [
+            4.19018030166626,
+            2.653402328491211,
+            -12.129859924316406
+          ]
+        ],
+        "world_box_ue_cm": {
+          "center": [
+            299.8336672782898,
+            -1301.109218597412,
+            222.66510725021362
+          ],
+          "max": [
+            419.018030166626,
+            -1212.9859924316406,
+            265.3402328491211
+          ],
+          "max_gltf_m": [
+            4.19018030166626,
+            2.653402328491211,
+            -12.129859924316406
+          ],
+          "min": [
+            180.6493043899536,
+            -1389.2324447631836,
+            179.98998165130615
+          ],
+          "min_gltf_m": [
+            1.8064930438995361,
+            1.7998998165130615,
+            -13.892324447631836
+          ],
+          "size": [
+            238.36872577667236,
+            176.24645233154297,
+            85.35025119781494
+          ]
+        }
+      },
+      {
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_indices": false,
+        "has_normals": true,
+        "has_tangents": false,
+        "has_uv0": true,
+        "has_uv1": false,
+        "has_vertex_colors": false,
+        "indices": null,
+        "local_box_gltf_m": [
+          [
+            1.8078380823135376,
+            1.059000015258789,
+            -13.086651802062988
+          ],
+          [
+            3.282348155975342,
+            1.3029999732971191,
+            -12.840799331665039
+          ]
+        ],
+        "material_index": 6,
+        "material_name": "well_6",
+        "mesh_index": 0,
+        "mesh_name": "SM_well",
+        "mode": 4,
+        "node_index": 0,
+        "node_name": "SM_well",
+        "node_pivot_gltf_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "node_pivot_ue_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "primitive_index": 6,
+        "triangles": 332,
+        "vertices": 996,
+        "world_box_gltf_m": [
+          [
+            1.8078380823135376,
+            1.059000015258789,
+            -13.086651802062988
+          ],
+          [
+            3.282348155975342,
+            1.3029999732971191,
+            -12.840799331665039
+          ]
+        ],
+        "world_box_ue_cm": {
+          "center": [
+            254.50931191444397,
+            -1296.3725566864014,
+            118.09999942779541
+          ],
+          "max": [
+            328.2348155975342,
+            -1284.079933166504,
+            130.2999973297119
+          ],
+          "max_gltf_m": [
+            3.282348155975342,
+            1.3029999732971191,
+            -12.840799331665039
+          ],
+          "min": [
+            180.78380823135376,
+            -1308.6651802062988,
+            105.9000015258789
+          ],
+          "min_gltf_m": [
+            1.8078380823135376,
+            1.059000015258789,
+            -13.086651802062988
+          ],
+          "size": [
+            147.45100736618042,
+            24.585247039794922,
+            24.399995803833008
+          ]
+        }
+      },
+      {
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_indices": false,
+        "has_normals": true,
+        "has_tangents": false,
+        "has_uv0": true,
+        "has_uv1": false,
+        "has_vertex_colors": false,
+        "indices": null,
+        "local_box_gltf_m": [
+          [
+            2.7683963775634766,
+            1.1949231624603271,
+            -13.138853073120117
+          ],
+          [
+            3.1855452060699463,
+            1.5658183097839355,
+            -12.861387252807617
+          ]
+        ],
+        "material_index": 7,
+        "material_name": "well_7",
+        "mesh_index": 0,
+        "mesh_name": "SM_well",
+        "mode": 4,
+        "node_index": 0,
+        "node_name": "SM_well",
+        "node_pivot_gltf_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "node_pivot_ue_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "primitive_index": 7,
+        "triangles": 3000,
+        "vertices": 9000,
+        "world_box_gltf_m": [
+          [
+            2.7683963775634766,
+            1.1949231624603271,
+            -13.138853073120117
+          ],
+          [
+            3.1855452060699463,
+            1.5658183097839355,
+            -12.861387252807617
+          ]
+        ],
+        "world_box_ue_cm": {
+          "center": [
+            297.69707918167114,
+            -1300.0120162963867,
+            138.03707361221313
+          ],
+          "max": [
+            318.55452060699463,
+            -1286.1387252807617,
+            156.58183097839355
+          ],
+          "max_gltf_m": [
+            3.1855452060699463,
+            1.5658183097839355,
+            -12.861387252807617
+          ],
+          "min": [
+            276.83963775634766,
+            -1313.8853073120117,
+            119.49231624603271
+          ],
+          "min_gltf_m": [
+            2.7683963775634766,
+            1.1949231624603271,
+            -13.138853073120117
+          ],
+          "size": [
+            41.71488285064697,
+            27.74658203125,
+            37.08951473236084
+          ]
+        }
+      }
+    ],
+    "sha256": "cbe391c14534fe30d45573d86f3bac1e782f74110f22ab273aa1aa869a47d6f8",
+    "status": "ok",
+    "warnings": [
+      "No TANGENT attribute; Unreal must derive tangents from UV0",
+      "One or more PBR material roles are missing or undersized"
+    ]
+  },
+  "reference_path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/SourceArt/three/well.glb",
+  "reference_present": true,
+  "schema": 1,
+  "status": "target_ready",
+  "target": {
+    "bin_bytes": 27808180,
+    "bounds_gltf_m": {
+      "max": [
+        0.7057083249092102,
+        0.9498563408851624,
+        0.6519099473953247
+      ],
+      "min": [
+        -0.704841673374176,
+        -0.9529163241386414,
+        -0.655060887336731
+      ]
+    },
+    "bounds_ue_cm": {
+      "center": [
+        0.043332576751708984,
+        -0.1575469970703125,
+        -0.1529991626739502
+      ],
+      "max": [
+        70.57083249092102,
+        65.19099473953247,
+        94.98563408851624
+      ],
+      "max_gltf_m": [
+        0.7057083249092102,
+        0.9498563408851624,
+        0.6519099473953247
+      ],
+      "min": [
+        -70.4841673374176,
+        -65.5060887336731,
+        -95.29163241386414
+      ],
+      "min_gltf_m": [
+        -0.704841673374176,
+        -0.9529163241386414,
+        -0.655060887336731
+      ],
+      "size": [
+        141.05499982833862,
+        130.69708347320557,
+        190.27726650238037
+      ]
+    },
+    "bytes": 27809936,
+    "chunks": [
+      {
+        "bytes": 1728,
+        "kind": "JSON"
+      },
+      {
+        "bytes": 27808180,
+        "kind": "BIN"
+      }
+    ],
+    "composition": {
+      "contains_ground_plane_candidate": false,
+      "full_well_candidate": true,
+      "has_multiple_primitives": false,
+      "height_fraction_above_half": 0.0,
+      "height_to_planar_ratio": 1.4003739304639888,
+      "mesh_count": 1,
+      "node_count": 1,
+      "primitive_count": 1,
+      "single_static_mesh_candidate": true
+    },
+    "counts": {
+      "images": 3,
+      "indices": 900000,
+      "materials": 1,
+      "meshes": 1,
+      "nodes": 1,
+      "primitives": 1,
+      "textures": 3,
+      "triangles": 300000,
+      "uv0_max": null,
+      "uv0_min": null,
+      "vertices": 290883
+    },
+    "glb_version": 2,
+    "images": [
+      {
+        "bit_depth": 8,
+        "bytes": 5565568,
+        "height": 2048,
+        "index": 0,
+        "mime_type": "image/png",
+        "name": "texture_normal",
+        "png_color_type": 2,
+        "sha256": "289320ecb5ef5f3f4678ba53840d00e7129fbffe0672ae9bd8a59d8ee2b2d9da",
+        "source": "bufferView:4",
+        "width": 2048
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 6230686,
+        "height": 2048,
+        "index": 1,
+        "mime_type": "image/png",
+        "name": "texture_diffuse",
+        "png_color_type": 2,
+        "sha256": "bb89d4b5972837401b83965253b1578615b8e4a6350d578720035078782e4406",
+        "source": "bufferView:5",
+        "width": 2048
+      },
+      {
+        "bit_depth": 8,
+        "bytes": 3103665,
+        "height": 2048,
+        "index": 2,
+        "mime_type": "image/png",
+        "name": "texture_metallic-texture_roughness",
+        "png_color_type": 2,
+        "sha256": "08e0a09a517aabdd69c1b3e52985d66cc1bb33021096ba1c8c2c0e7050241021",
+        "source": "bufferView:6",
+        "width": 2048
+      }
+    ],
+    "inspected": true,
+    "json_bytes": 1728,
+    "material_health": [
+      {
+        "alpha_mode": "OPAQUE",
+        "double_sided": true,
+        "has_uv0": true,
+        "material_index": 0,
+        "material_name": "model",
+        "problems": [],
+        "roles_present": [
+          "base_color",
+          "metallic_roughness",
+          "normal"
+        ]
+      }
+    ],
+    "materials": [
+      {
+        "alpha_mode": "OPAQUE",
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "double_sided": true,
+        "extensions": [],
+        "has_uv0": true,
+        "index": 0,
+        "metallic_factor": 1.0,
+        "name": "model",
+        "roles": {
+          "base_color": {
+            "bit_depth": 8,
+            "bytes": 6230686,
+            "height": 2048,
+            "index": 1,
+            "mime_type": "image/png",
+            "name": "texture_diffuse",
+            "png_color_type": 2,
+            "sha256": "bb89d4b5972837401b83965253b1578615b8e4a6350d578720035078782e4406",
+            "source": "bufferView:5",
+            "tex_coord": 0,
+            "texture_index": 1,
+            "width": 2048
+          },
+          "emissive": null,
+          "metallic_roughness": {
+            "bit_depth": 8,
+            "bytes": 3103665,
+            "height": 2048,
+            "index": 2,
+            "mime_type": "image/png",
+            "name": "texture_metallic-texture_roughness",
+            "png_color_type": 2,
+            "sha256": "08e0a09a517aabdd69c1b3e52985d66cc1bb33021096ba1c8c2c0e7050241021",
+            "source": "bufferView:6",
+            "tex_coord": 0,
+            "texture_index": 2,
+            "width": 2048
+          },
+          "normal": {
+            "bit_depth": 8,
+            "bytes": 5565568,
+            "height": 2048,
+            "index": 0,
+            "mime_type": "image/png",
+            "name": "texture_normal",
+            "png_color_type": 2,
+            "sha256": "289320ecb5ef5f3f4678ba53840d00e7129fbffe0672ae9bd8a59d8ee2b2d9da",
+            "source": "bufferView:4",
+            "tex_coord": 0,
+            "texture_index": 0,
+            "width": 2048
+          },
+          "occlusion": null
+        },
+        "roughness_factor": 1.0
+      }
+    ],
+    "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/SourceArt/cinematic_hero/Well.glb",
+    "pivot": [
+      {
+        "node_index": 0,
+        "node_name": "model",
+        "pivot_gltf_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pivot_to_bounds_center_ue_cm": [
+          0.043332576751708984,
+          -0.1575469970703125,
+          -0.1529991626739502
+        ],
+        "pivot_ue_cm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "primitives": [
+      {
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_indices": true,
+        "has_normals": true,
+        "has_tangents": false,
+        "has_uv0": true,
+        "has_uv1": false,
+        "has_vertex_colors": false,
+        "indices": 900000,
+        "local_box_gltf_m": [
+          [
+            -0.704841673374176,
+            -0.9529163241386414,
+            -0.655060887336731
+          ],
+          [
+            0.7057083249092102,
+            0.9498563408851624,
+            0.6519099473953247
+          ]
+        ],
+        "material_index": 0,
+        "material_name": "model",
+        "mesh_index": 0,
+        "mesh_name": "model",
+        "mode": 4,
+        "node_index": 0,
+        "node_name": "model",
+        "node_pivot_gltf_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "node_pivot_ue_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "primitive_index": 0,
+        "triangles": 300000,
+        "vertices": 290883,
+        "world_box_gltf_m": [
+          [
+            -0.704841673374176,
+            -0.9529163241386414,
+            -0.655060887336731
+          ],
+          [
+            0.7057083249092102,
+            0.9498563408851624,
+            0.6519099473953247
+          ]
+        ],
+        "world_box_ue_cm": {
+          "center": [
+            0.043332576751708984,
+            -0.1575469970703125,
+            -0.1529991626739502
+          ],
+          "max": [
+            70.57083249092102,
+            65.19099473953247,
+            94.98563408851624
+          ],
+          "max_gltf_m": [
+            0.7057083249092102,
+            0.9498563408851624,
+            0.6519099473953247
+          ],
+          "min": [
+            -70.4841673374176,
+            -65.5060887336731,
+            -95.29163241386414
+          ],
+          "min_gltf_m": [
+            -0.704841673374176,
+            -0.9529163241386414,
+            -0.655060887336731
+          ],
+          "size": [
+            141.05499982833862,
+            130.69708347320557,
+            190.27726650238037
+          ]
+        }
+      }
+    ],
+    "sha256": "c2642b3c5d446892338c07575bba417ef2206b932a3a7e6645f33c52ca57a401",
+    "status": "ok",
+    "warnings": [
+      "No TANGENT attribute; Unreal must derive tangents from UV0"
+    ]
+  },
+  "target_path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/SourceArt/cinematic_hero/Well.glb",
+  "target_present": true
+}

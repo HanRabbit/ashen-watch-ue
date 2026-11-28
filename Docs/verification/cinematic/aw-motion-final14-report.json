@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "generated_utc": "2026-11-27T03:50:51.224709+00:00",
+  "status": "validated_with_residual",
+  "source_replay": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/MotionReview/replay-UfUljylN",
+  "baseline_replay": "/private/tmp/aw-cinema-baseline.Ohp09nd7/Saved/MotionReview/replay-YxVVYjH0",
+  "frozen_input": "/private/tmp/aw-cinema-baseline.Ohp09nd7/Saved/MotionReview/replay-YxVVYjH0",
+  "source_change": {
+    "file": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Source/AshenWatch/Private/AshCharactersGait.cpp",
+    "sha256": "25beba7b7c08fbc797c0a98d4dd43dc8aa6750e7d5e1d357168957db5651a1ce",
+    "policy": "steady straight walk uses legacy contact-window foot phase; transition launch/recovery logic only for stop and direction/side/reverse transitions"
+  },
+  "automation": {
+    "state": "Success",
+    "checks": 45,
+    "failed_checks": 0,
+    "csv_rows": 336,
+    "film_frames": 333,
+    "stage_keys": 11,
+    "sprint_average_mps": 3.1
+  },
+  "compare": {
+    "walk": {
+      "before_quiet_proxy_cm": 0.0818,
+      "after_quiet_proxy_cm": 0.0174,
+      "after_sides": {
+        "left": {
+          "n": 24,
+          "med3d": 0.0175,
+          "p953d": 3.5716,
+          "max3d": 3.7292,
+          "medh": 0.0135,
+          "medv": 0.0112
+        },
+        "right": {
+          "n": 27,
+          "med3d": 0.281,
+          "p953d": 3.2832,
+          "max3d": 3.5405,
+          "medh": 0.0851,
+          "medv": 0.2678
+        }
+      }
+    },
+    "diag_forward_right": {
+      "before_quiet_proxy_cm": 0.0571,
+      "after_quiet_proxy_cm": 0.0227,
+      "after_sides": {
+        "left": {
+          "n": 15,
+          "med3d": 0.0225,
+          "p953d": 2.4846,
+          "max3d": 3.3487,
+          "medh": 0.0157,
+          "medv": 0.0203
+        },
+        "right": {
+          "n": 14,
+          "med3d": 0.9173,
+          "p953d": 3.4021,
+          "max3d": 5.7158,
+          "medh": 0.3093,
+          "medv": 0.686
+        }
+      }
+    },
+    "sprint": {
+      "before_quiet_proxy_cm": 0.2507,
+      "after_quiet_proxy_cm": 0.0499,
+      "after_sides": {
+        "left": {
+          "n": 12,
+          "med3d": 0.7245,
+          "p953d": 4.4165,
+          "max3d": 4.4237,
+          "medh": 0.3181,
+          "medv": 0.5643
+        },
+        "right": {
+          "n": 16,
+          "med3d": 0.0498,
+          "p953d": 5.8007,
+          "max3d": 5.8728,
+          "medh": 0.0379,
+          "medv": 0.0326
+        }
+      }
+    },
+    "walk_after_turn": {
+      "before_quiet_proxy_cm": 0.4436,
+      "after_quiet_proxy_cm": 0.0174,
+      "after_sides": {
+        "left": {
+          "n": 17,
+          "med3d": 1.4758,
+          "p953d": 4.4742,
+          "max3d": 6.0853,
+          "medh": 0.4702,
+          "medv": 1.1349
+        },
+        "right": {
+          "n": 12,
+          "med3d": 0.2376,
+          "p953d": 3.5152,
+          "max3d": 3.968,
+          "medh": 0.0768,
+          "medv": 0.2235
+        }
+      }
+    },
+    "strafe": {
+      "before_quiet_proxy_cm": 0.0744,
+      "after_quiet_proxy_cm": 0.0733,
+      "after_sides": {
+        "left": {
+          "n": 11,
+          "med3d": 0.0871,
+          "p953d": 4.2842,
+          "max3d": 4.3504,
+          "medh": 0.0434,
+          "medv": 0.0812
+        },
+        "right": {
+          "n": 10,
+          "med3d": 0.0603,
+          "p953d": 5.0607,
+          "max3d": 7.1448,
+          "medh": 0.0429,
+          "medv": 0.0493
+        }
+      }
+    },
+    "back": {
+      "before_quiet_proxy_cm": 0.0358,
+      "after_quiet_proxy_cm": 0.0375,
+      "after_sides": {
+        "left": {
+          "n": 10,
+          "med3d": 0.0452,
+          "p953d": 2.2791,
+          "max3d": 2.9784,
+          "medh": 0.0342,
+          "medv": 0.031
+        },
+        "right": {
+          "n": 8,
+          "med3d": 0.0354,
+          "p953d": 5.697,
+          "max3d": 6.6985,
+          "medh": 0.0326,
+          "medv": 0.0137
+        }
+      }
+    }
+  },
+  "stop": {
+    "first_time_s": 4.13333,
+    "last_time_s": 4.76667,
+    "first_feet_distance_cm": 45.77,
+    "last_feet_distance_cm": 28.33,
+    "first_speed_mps": 1.55,
+    "last_speed_mps": 0.0,
+    "last_both_planted": true,
+    "dual_airborne_quiet_frames": 0
+  },
+  "diag_stop": {
+    "first_time_s": 10.56667,
+    "last_time_s": 11.2,
+    "first_feet_distance_cm": 23.11,
+    "last_feet_distance_cm": 24.51,
+    "first_speed_mps": 0.9,
+    "last_speed_mps": 0.0,
+    "last_both_planted": true,
+    "dual_airborne_quiet_frames": 0
+  },
+  "ab": {
+    "video": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Docs/verification/cinematic/aw-motion-final14-ab.mp4",
+    "width": 1920,
+    "height": 540,
+    "duration_s": 11.2,
+    "frames": "336",
+    "before_holds": 101,
+    "after_holds": 0,
+    "action_filtering": "none; turn180, reversals and stop/settle frames remain on the timeline"
+  },
+  "artifacts": {
+    "video": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Docs/verification/cinematic/aw-motion-final14-ab.mp4",
+    "manifest": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Docs/verification/cinematic/aw-motion-final14-ab-manifest.json",
+    "timeline": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Docs/verification/cinematic/aw-motion-final14-ab-timeline.csv",
+    "walk_jpeg": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Docs/verification/cinematic/aw-motion-final14-walk-planted.jpg",
+    "stop_jpeg": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Docs/verification/cinematic/aw-motion-final14-stop-closed.jpg",
+    "diag_stop_jpeg": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Docs/verification/cinematic/aw-motion-final14-diag-stop-closed.jpg",
+    "csv": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Docs/verification/cinematic/aw-motion-final14.csv",
+    "analysis_json": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Docs/verification/cinematic/aw-motion-final14-analysis.json",
+    "compare_txt": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Docs/verification/cinematic/aw-motion-final14-compare.txt"
+  },
+  "residual": "Sprint left-side median planted displacement is 0.7245 cm/frame versus old 0.2507; the quieter-foot proxy improved to 0.0499 cm. Visual review of the sprint section remains required.",
+  "walk_medians": {
+    "old_left_cm": 0.3376,
+    "new_left_cm": 0.0175,
+    "old_right_cm": 0.6594,
+    "new_right_cm": 0.281
+  }
+}

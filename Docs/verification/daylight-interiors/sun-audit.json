@@ -1,0 +1,22 @@
+{
+  "court/morning": {
+    "samples": 221,
+    "faces_sun": true,
+    "clear_to_sun_75m": 0
+  },
+  "court/day": {
+    "samples": 221,
+    "faces_sun": true,
+    "clear_to_sun_75m": 7
+  },
+  "rear/morning": {
+    "samples": 225,
+    "faces_sun": false,
+    "clear_to_sun_75m": 0
+  },
+  "rear/day": {
+    "samples": 225,
+    "faces_sun": false,
+    "clear_to_sun_75m": 0
+  }
+}

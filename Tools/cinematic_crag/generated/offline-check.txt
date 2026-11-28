@@ -1,0 +1,42 @@
+PASS real RidgeCrag.glb is present
+PASS crag SHA-256 matches the fitted source
+PASS fitted source is the real 340k-triangle crag
+PASS reviewed asset path is exact
+PASS reviewed yaw is 120 degrees
+PASS review camera rationale is recorded
+PASS crag plateau supports every keep-footprint direction
+PASS all 72 terrain rays reach a crag/ground crossing
+PASS crag extends at least 3 m below the lowest sampled ring terrain
+PASS crag inside full keep footprint stays <= 1.50 m above base
+PASS no crag vertex inside the keep footprint exceeds +1.50 m
+PASS crag inside the inner 90% footprint stays <= 1.50 m above base
+PASS safe foundation is visible when crag is absent
+PASS safe foundation is hidden only once crag registers
+PASS crag is optional for the keep transaction
+PASS existing keep placement remains the placement authority (84-triangle fallback intact)
+PASS runtime loads SM_RidgeCrag from the reviewed path
+PASS runtime constant RidgeCragYawDegrees exists
+PASS runtime yaw matches offline placement
+PASS runtime constant RidgeCragUniformScale exists
+PASS runtime uniform scale matches offline placement
+PASS runtime crag location exists
+PASS runtime crag location matches offline placement
+PASS RidgeCrag is not allowed to veto bKeepCutReady
+PASS safe foundation + authored keep remain the keep transaction prerequisites
+PASS missing crag logs and documents safe-footing fallback
+PASS crag registers independently after keep/footing
+PASS foundation visibility is conditioned only on successful crag registration
+PASS hidden foundation is explicitly gated by crag success
+PASS header owns optional crag load/component
+PASS optional crag mesh member is present
+PASS crag configure block exists
+PASS crag imported PBR material is not replaced by StoneMID
+PASS transaction rollback destroys the optional crag layer
+PASS transaction comment documents optional crag
+PASS review artifact exists: Tools/cinematic_crag/generated/anatomy/anatomy-sheet.jpg
+PASS review artifact exists: Tools/cinematic_crag/generated/review/keep-clean.png
+PASS review artifact exists: Tools/cinematic_crag/generated/review/ridge-clean.png
+PASS review artifact exists: Tools/cinematic_crag/generated/review/keep-foundation.png
+PASS review artifact exists: Tools/cinematic_crag/generated/review/ridge-foundation.png
+
+40/40 checks passed

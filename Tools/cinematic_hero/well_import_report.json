@@ -1,0 +1,132 @@
+{
+  "assets": {
+    "bounds_ue_cm": {
+      "max": [
+        70.57083129882812,
+        65.19099426269531,
+        94.98563385009766
+      ],
+      "min": [
+        -70.48416900634766,
+        -65.50608825683594,
+        -95.29163360595703
+      ],
+      "size": [
+        141.05500030517578,
+        130.69708251953125,
+        190.2772674560547
+      ]
+    },
+    "material": "/Game/ThreePlayable/CinematicHero/Materials/M_AW_CinematicHero_Well",
+    "mesh": "/Game/ThreePlayable/CinematicHero/StaticMeshes/SM_AW_CinematicHero_Well",
+    "nanite": true,
+    "single_material_slot": true,
+    "texture_sizes": {
+      "base_color": [
+        2048,
+        2048
+      ],
+      "metallic_roughness": [
+        2048,
+        2048
+      ],
+      "normal": [
+        2048,
+        2048
+      ]
+    },
+    "textures": {
+      "base_color": "/Game/ThreePlayable/CinematicHero/Textures/T_AW_CinematicHero_Well_BaseColor",
+      "metallic_roughness": "/Game/ThreePlayable/CinematicHero/Textures/T_AW_CinematicHero_Well_MetallicRoughness",
+      "normal": "/Game/ThreePlayable/CinematicHero/Textures/T_AW_CinematicHero_Well_Normal"
+    },
+    "triangle_count": 300000
+  },
+  "schema": 1,
+  "source": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/SourceArt/cinematic_hero/Well.glb",
+  "source_bytes": 27809936,
+  "source_report": {
+    "bounds_ue_cm": {
+      "center": [
+        0.043332576751708984,
+        -0.1575469970703125,
+        -0.1529991626739502
+      ],
+      "max": [
+        70.57083249092102,
+        65.19099473953247,
+        94.98563408851624
+      ],
+      "max_gltf_m": [
+        0.7057083249092102,
+        0.9498563408851624,
+        0.6519099473953247
+      ],
+      "min": [
+        -70.4841673374176,
+        -65.5060887336731,
+        -95.29163241386414
+      ],
+      "min_gltf_m": [
+        -0.704841673374176,
+        -0.9529163241386414,
+        -0.655060887336731
+      ],
+      "size": [
+        141.05499982833862,
+        130.69708347320557,
+        190.27726650238037
+      ]
+    },
+    "counts": {
+      "images": 3,
+      "indices": 900000,
+      "materials": 1,
+      "meshes": 1,
+      "nodes": 1,
+      "primitives": 1,
+      "textures": 3,
+      "triangles": 300000,
+      "uv0_max": null,
+      "uv0_min": null,
+      "vertices": 290883
+    },
+    "material_health": [
+      {
+        "alpha_mode": "OPAQUE",
+        "double_sided": true,
+        "has_uv0": true,
+        "material_index": 0,
+        "material_name": "model",
+        "problems": [],
+        "roles_present": [
+          "base_color",
+          "metallic_roughness",
+          "normal"
+        ]
+      }
+    ],
+    "pivot": [
+      {
+        "node_index": 0,
+        "node_name": "model",
+        "pivot_gltf_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pivot_to_bounds_center_ue_cm": [
+          0.043332576751708984,
+          -0.1575469970703125,
+          -0.1529991626739502
+        ],
+        "pivot_ue_cm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "source_sha256": "c2642b3c5d446892338c07575bba417ef2206b932a3a7e6645f33c52ca57a401"
+}

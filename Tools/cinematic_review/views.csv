@@ -1,0 +1,14 @@
+# name,eye_xyz,look_xyz,horizontal_fov_degrees (Unreal world centimetres)
+# Fixed art views; the ridge parapet camera is above the east F2 walk slab at sim (9.2, 9).
+keep,5800,1800,4600,14400,9500,6900,54
+ridge-from-walkway,920,-900,563,14400,9500,7300,78
+court-wide,-720,-2310,166,795,-1370,270,82
+well,36,-1010,168,300,-1300,118,73
+relief,1085,-1420,185,1280,-1475,215,45
+chapel,850,-1540,168,1325,-1650,208,74
+nave,1850,-1275,210,2870,-1630,210,81
+bench,-700,-2450,160,-872,-2796,80,52
+lectern,2645,-1295,176,2978,-1475,163,52
+votive,2910,-1392,210,3035,-1452,210,46
+west-window,2200,-1495,625,1342,-1650,1090,58
+west-exterior,-430,-1830,380,1339,-1650,1089,63

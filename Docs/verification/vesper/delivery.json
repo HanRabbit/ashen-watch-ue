@@ -1,0 +1,13 @@
+{
+  "archive_bytes": 1212503317,
+  "zip_sha256": "874a11d645be63e0f48cb79fc08780d5fd4c9e8ced3cc3b53e902f55d5075de0",
+  "verified_runtime_payloads": {
+    "AshenWatch.app/Contents/MacOS/AshenWatch": "f43d9f68b6bd16b647b53e057d3901e2b2b5007c01c421ac1822c3492c05ad2b",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.pak": "b9cdcc378a2bce6cf8d78a9fe25e17a0a0f4ca50e2dc5744d96530693bddec09",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.ucas": "cc9bffe39422ca1730cd09ba1fcc7d9cf1013a2a5af99721660a66896d98ebec",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.utoc": "e17951baf1b3e6c3fbaed5578978a609ea5cc68cc5ce9ebfec9e559b1b50247d",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.ucas": "82733773e6f9c75c698832ebd0b4c5cfed0772cbe1c69f6762ee66bf3432bd4c",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.utoc": "22e94560f2fae40a5c91aa49047721c3aca709767f0eb5c8fbf2f98ccfc8d1a1",
+    "Play-ThreePlayable.command": "a6ce99b34646465a7f6c356dd6330e2bd4d8fae7dbc13c72f098809fc30243a3"
+  }
+}

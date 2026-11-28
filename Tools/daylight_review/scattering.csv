@@ -1,0 +1,7 @@
+# Compare the SAME cook with/without local participating media, all lights unchanged.
+gate-raking,195,192,168,-199,33,178,73
+gate-backlit,-108,305,143,-192,0,218,63
+gate-rear-air,190,467,159,51,782,197,70
+west-air,2195,-1934,501,1460,-1580,949,75
+west-grazing,1840,-2162,573,1657,-1545,845,79
+court-control,-720,-2310,166,795,-1370,270,82

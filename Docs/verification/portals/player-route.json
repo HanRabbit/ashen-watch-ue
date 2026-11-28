@@ -1,0 +1,29 @@
+{
+  "input_dir": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/PortalReview/final-run/route",
+  "raw_views": 969,
+  "duration_s": 32.3,
+  "recording_fps": 30,
+  "viewport": [
+    1280,
+    720
+  ],
+  "distance_m": 51.52,
+  "door_open_frame": 408,
+  "final_player_m": [
+    27.6647,
+    0.45,
+    15.4884
+  ],
+  "engine": {
+    "vsm_queue_warnings": 0,
+    "full_mounts_checked": true
+  },
+  "lantern_input_checks": {
+    "moving_raised_frames": 88,
+    "chancel_unlit_frames": 44,
+    "chancel_relit_raised_frames": 45
+  },
+  "input_index_sha256": "a39bb398e20ec6c3c0674a7d79ee4fb84e5970adf0f8791ec57efade49e5d5dd",
+  "mp4_sha256": "6e4240dd7d68ea0f659c64ff179819e0cfbcb588e07aa2cdea0c309f4d565a9e",
+  "timings": "fixed-step recording; never a frame-rate benchmark"
+}

@@ -1,0 +1,55 @@
+{
+  "fresh_720": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/FullMigration/folio-final-q8MyNAPm/fresh720",
+  "dusk_540": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/FullMigration/compact-check-fgnCfDVG/resume540",
+  "regression": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/FullMigration/report-jr40s2pr/index.json",
+  "passed": 69,
+  "metal_editor": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/FullMigration/gpu-QPIEE5NO",
+  "metal_tests": [
+    [
+      "Ashen.Playable.DuskDiskToLiveNight",
+      "Success"
+    ],
+    [
+      "Ashen.Playable.RealInput",
+      "Success"
+    ]
+  ],
+  "archive": {
+    "AshenWatch.app/Contents/MacOS/AshenWatch": {
+      "inode": 98284936,
+      "mtime_ns": 1795772883308554389,
+      "size": 440498640
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.pak": {
+      "inode": 98284958,
+      "mtime_ns": 1795772867426034022,
+      "size": 11188039
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.ucas": {
+      "inode": 98284962,
+      "mtime_ns": 1795772873501897969,
+      "size": 1076954576
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.utoc": {
+      "inode": 98284961,
+      "mtime_ns": 1795772873518286085,
+      "size": 630705
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.ucas": {
+      "inode": 98284959,
+      "mtime_ns": 1795772870021025082,
+      "size": 3355200
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.utoc": {
+      "inode": 98284960,
+      "mtime_ns": 1795772873502387553,
+      "size": 818
+    },
+    "Play-ThreePlayable.command": {
+      "inode": 97873596,
+      "mtime_ns": 1795709503543855233,
+      "size": 762
+    }
+  },
+  "launch_note": "One separate 960x540 process exited before game.log, in Apple QuartzCore -> FMallocAnsi -> UE LLM PopTag; subsequent launch of the identical archive completed. This is not a startup stability fix."
+}

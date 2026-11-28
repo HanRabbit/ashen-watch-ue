@@ -1,0 +1,104 @@
+{
+  "rail": {
+    "before": {
+      "x_m": 9.24859,
+      "z_m": 8.9113,
+      "y_m": 4.0,
+      "eye_z_cm": 449.162,
+      "eye_pitch": 21.0,
+      "eye_yaw": 37.8,
+      "boom_m": 3.1487
+    },
+    "after": {
+      "x_m": 9.22569,
+      "z_m": 8.89436,
+      "y_m": 4.0,
+      "eye_z_cm": 553.666,
+      "eye_pitch": 21.001,
+      "eye_yaw": 37.8,
+      "boom_m": 2.9406
+    }
+  },
+  "choir": {
+    "on": {
+      "gpu_profile": [
+        {
+          "ms": 1.624,
+          "label": "RayTracedShadow (INLINE) (spp=1) 1280x720"
+        }
+      ],
+      "streaming": [
+        {
+          "shot": "0",
+          "frames_since_cut": "121",
+          "pool_mib": "1000.000",
+          "over_budget_mib": "0.000",
+          "wanting_resources": "0"
+        },
+        {
+          "shot": "1",
+          "frames_since_cut": "121",
+          "pool_mib": "1000.000",
+          "over_budget_mib": "0.000",
+          "wanting_resources": "0"
+        },
+        {
+          "shot": "2",
+          "frames_since_cut": "120",
+          "pool_mib": "1000.000",
+          "over_budget_mib": "0.000",
+          "wanting_resources": "0"
+        }
+      ],
+      "mean_display_luma": {
+        "nave": 20.533,
+        "lectern": 43.142,
+        "votive": 84.632
+      }
+    },
+    "off": {
+      "gpu_profile": [],
+      "streaming": [
+        {
+          "shot": "0",
+          "frames_since_cut": "122",
+          "pool_mib": "1000.000",
+          "over_budget_mib": "0.000",
+          "wanting_resources": "0"
+        },
+        {
+          "shot": "1",
+          "frames_since_cut": "132",
+          "pool_mib": "1000.000",
+          "over_budget_mib": "0.000",
+          "wanting_resources": "0"
+        },
+        {
+          "shot": "2",
+          "frames_since_cut": "133",
+          "pool_mib": "1000.000",
+          "over_budget_mib": "0.000",
+          "wanting_resources": "0"
+        }
+      ],
+      "mean_display_luma": {
+        "nave": 24.382,
+        "lectern": 45.756,
+        "votive": 79.601
+      }
+    }
+  },
+  "forest": {
+    "total_instances": 3200,
+    "mature_replacements": 398,
+    "source_paths": [
+      "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/fir-legacy",
+      "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/fir-current"
+    ],
+    "view": [
+      "fir-rampart",
+      "fir-northwalk",
+      "fir-stand-detail"
+    ]
+  }
+}

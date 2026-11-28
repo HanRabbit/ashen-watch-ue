@@ -1,0 +1,7 @@
+# Fixed UE centimetres: outer rampart, yard, gatehouse, chapel. Same lenses and profile on both builds.
+fir-rampart,920,-900,564,4780,2400,890,71
+ridge-walk,920,-900,563,14400,9500,7300,78
+court-wide,-720,-2310,166,795,-1370,270,82
+gate-room,205,650,165,-170,85,155,83
+west-window,2200,-1495,625,1342,-1650,1090,58
+nave,1850,-1275,210,2870,-1630,210,81

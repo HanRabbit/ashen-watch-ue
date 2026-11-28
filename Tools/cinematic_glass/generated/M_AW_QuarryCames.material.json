@@ -1,0 +1,52 @@
+{
+  "asset": "/Game/ThreePlayable/CinematicChapel/M_AW_QuarryCames",
+  "mask_texture": "/Game/ThreePlayable/CinematicChapel/Textures/T_AW_QuarryCames_Mask",
+  "mask_png": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Tools/cinematic_glass/generated/T_AW_QuarryCames_Mask.png",
+  "mask_channel": "G",
+  "blend_mode": "BLEND_MASKED",
+  "two_sided": true,
+  "opacity_mask_clip": 0.42,
+  "base_color_factor": [
+    0.035601314869097636,
+    0.038204371589236,
+    0.038204371589236,
+    1
+  ],
+  "metallic": 0.44,
+  "roughness": 0.69,
+  "normal_texture": "/Game/ThreeOriginal/landmarks/landmarks/Textures/landmarks_texture_4",
+  "normal_scale": 1.0,
+  "mip_policy": {
+    "mode": "coverage_preserving_simple_average",
+    "mip_gen_settings": "TMGS_SIMPLE_AVERAGE",
+    "mip_gen_settings_cpp": "TMGS_SimpleAverage",
+    "coverage_channel": "G",
+    "coverage_threshold": 0.42,
+    "sampler_filter": "TF_TRILINEAR",
+    "quality_goal": "preserve apparent cames coverage and avoid subpixel flicker"
+  },
+  "texture_import": {
+    "srgb": false,
+    "compression": "TC_MASKS",
+    "mip_gen_settings": "TMGS_SIMPLE_AVERAGE",
+    "filter": "TF_TRILINEAR",
+    "address_x": "TA_WRAP",
+    "address_y": "TA_WRAP",
+    "reason": "simple-average mips with green >= 0.42 coverage preservation; trilinear sampling for quality-first minification",
+    "mip_policy": {
+      "mode": "coverage_preserving_simple_average",
+      "mip_gen_settings": "TMGS_SIMPLE_AVERAGE",
+      "mip_gen_settings_cpp": "TMGS_SimpleAverage",
+      "coverage_channel": "G",
+      "coverage_threshold": 0.42,
+      "sampler_filter": "TF_TRILINEAR",
+      "quality_goal": "preserve apparent cames coverage and avoid subpixel flicker"
+    }
+  },
+  "source_material": "landmarks_1",
+  "source_alpha_mode": "MASK",
+  "source_alpha_cutoff": 0.42,
+  "source_has_base_color_texture": false,
+  "source_has_metallic_roughness_texture": false,
+  "source_normal_texture_index": 4
+}

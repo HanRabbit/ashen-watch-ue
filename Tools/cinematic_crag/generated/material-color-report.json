@@ -1,0 +1,53 @@
+{
+  "material": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Materials/model.model",
+  "before": {
+    "BaseColorFactor": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "MetallicFactor": 1.0,
+    "RoughnessFactor": 1.0,
+    "SpecularFactor": 1.0,
+    "NormalScale": 1.0
+  },
+  "after": {
+    "BaseColorFactor": [
+      0.66,
+      0.7,
+      0.68,
+      1.0
+    ],
+    "MetallicFactor": 0.0,
+    "RoughnessFactor": 0.82,
+    "SpecularFactor": 0.42,
+    "NormalScale": 1.1,
+    "BaseColorTexture": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Textures/texture_diffuse.texture_diffuse",
+    "NormalTexture": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Textures/texture_normal.texture_normal",
+    "MetallicRoughnessTexture": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness"
+  },
+  "policy": "multiplicative crag-only wet stone; authored textures retained",
+  "intent": "multiplicative wet-stone darkening, approx 30-34% linear albedo reduction; authored moss/crack textures retained",
+  "ab_next_step": {
+    "if_still_too_bright": {
+      "BaseColorFactor": [
+        0.58,
+        0.62,
+        0.6,
+        1.0
+      ],
+      "RoughnessFactor": 0.78
+    },
+    "if_too_dark": {
+      "BaseColorFactor": [
+        0.72,
+        0.75,
+        0.73,
+        1.0
+      ],
+      "RoughnessFactor": 0.86
+    }
+  },
+  "reimport_note": "Re-run Tools/cinematic_crag/fix_ridge_crag_material.py then tune_ridge_crag_material.py after any reimport of RidgeCrag.glb"
+}

@@ -1,0 +1,56 @@
+{
+  "generation_id": "fe2412cb-eeac-459c-9d81-ec7986f10668",
+  "input": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Tools/cinematic_forest/generated/StormFir.raw.glb",
+  "output": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/SourceArt/cinematic_dressing/StormFir.glb",
+  "raw_glb_sha256": "e72527fd29491b644ff82fabaf91c0cb816d4893f21fc7a0092050566f6c0dae",
+  "normalized_glb_sha256": "25619e3e77b265db5aa6858df12fff2d18a9b2a3c0734ff2944de173417b4110",
+  "axis": "glTF Y-up; UE +Z up",
+  "pivot": "trunk base center at (0,0,0)",
+  "uniform_scale": 6.620443305837387,
+  "requested_height_m": 12.5,
+  "requested_crown_m": 6.2,
+  "raw_bounds_m": {
+    "min": [
+      -0.6834370493888855,
+      -0.9539103507995605,
+      -0.6756932735443115
+    ],
+    "max": [
+      0.6843149065971375,
+      0.934180736541748,
+      0.6622114181518555
+    ],
+    "size": [
+      1.367751955986023,
+      1.8880910873413086,
+      1.337904691696167
+    ]
+  },
+  "normalized_bounds_m": {
+    "min": [
+      -4.527562141418457,
+      0.0,
+      -4.428761005401611
+    ],
+    "max": [
+      4.527562141418457,
+      12.5,
+      4.428761005401611
+    ],
+    "size": [
+      9.055124282836914,
+      12.5,
+      8.857522010803223
+    ]
+  },
+  "actual_crown_width_m": 9.055124282836914,
+  "height_for_requested_crown_m": 8.558689817973402,
+  "geometry_baked": true,
+  "materials_unchanged": true,
+  "images_unchanged": true,
+  "pbr_embedded": true,
+  "root_node": {
+    "mesh": 0,
+    "name": "model"
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "morning": {
+    "samples": 72,
+    "opening_area_m2": 14.7,
+    "sun_ue_unit": [
+      -0.7756,
+      -0.362,
+      0.5171
+    ],
+    "clear_to_sky_75m": 50,
+    "interior_hits": 50,
+    "examples": [
+      {
+        "pane_m": [
+          13.385,
+          -16.478,
+          10.914
+        ],
+        "receiver_m": [
+          25.125,
+          -11.0,
+          3.088
+        ],
+        "receiver": "architecture_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -14.938,
+          10.179
+        ],
+        "receiver_m": [
+          21.823,
+          -11.0,
+          4.553
+        ],
+        "receiver": "architecture_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -16.502,
+          9.362
+        ],
+        "receiver_m": [
+          25.175,
+          -11.0,
+          1.503
+        ],
+        "receiver": "architecture_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -15.544,
+          9.677
+        ],
+        "receiver_m": [
+          23.122,
+          -11.0,
+          3.186
+        ],
+        "receiver": "architecture_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -16.536,
+          8.987
+        ],
+        "receiver_m": [
+          25.247,
+          -11.0,
+          1.079
+        ],
+        "receiver": "architecture_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -15.723,
+          9.463
+        ],
+        "receiver_m": [
+          23.507,
+          -11.0,
+          2.716
+        ],
+        "receiver": "architecture_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -17.351,
+          12.188
+        ],
+        "receiver_m": [
+          26.994,
+          -11.0,
+          3.116
+        ],
+        "receiver": "architecture_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -17.453,
+          10.397
+        ],
+        "receiver_m": [
+          15.03,
+          -16.686,
+          9.3
+        ],
+        "receiver": "landmarks_8"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -17.023,
+          9.062
+        ],
+        "receiver_m": [
+          26.291,
+          -11.0,
+          0.458
+        ],
+        "receiver": "architecture_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -15.795,
+          8.449
+        ],
+        "receiver_m": [
+          23.66,
+          -11.0,
+          1.599
+        ],
+        "receiver": "architecture_6"
+      }
+    ]
+  },
+  "day": {
+    "samples": 72,
+    "opening_area_m2": 14.7,
+    "sun_ue_unit": [
+      -0.5873,
+      -0.4253,
+      0.6886
+    ],
+    "clear_to_sky_75m": 41,
+    "interior_hits": 41,
+    "examples": [
+      {
+        "pane_m": [
+          13.385,
+          -16.478,
+          10.914
+        ],
+        "receiver_m": [
+          20.951,
+          -11.0,
+          2.044
+        ],
+        "receiver": "architecture_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -14.938,
+          10.179
+        ],
+        "receiver_m": [
+          18.823,
+          -11.0,
+          3.803
+        ],
+        "receiver": "architecture_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -16.502,
+          9.362
+        ],
+        "receiver_m": [
+          20.983,
+          -11.0,
+          0.455
+        ],
+        "receiver": "architecture_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -15.544,
+          9.677
+        ],
+        "receiver_m": [
+          19.66,
+          -11.0,
+          2.32
+        ],
+        "receiver": "architecture_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -16.536,
+          8.987
+        ],
+        "receiver_m": [
+          20.667,
+          -11.263,
+          0.45
+        ],
+        "receiver": "floors_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -15.723,
+          9.463
+        ],
+        "receiver_m": [
+          19.908,
+          -11.0,
+          1.816
+        ],
+        "receiver": "architecture_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -17.351,
+          12.188
+        ],
+        "receiver_m": [
+          22.155,
+          -11.0,
+          1.906
+        ],
+        "receiver": "architecture_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -17.453,
+          10.397
+        ],
+        "receiver_m": [
+          21.869,
+          -11.31,
+          0.45
+        ],
+        "receiver": "floors_6"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -17.023,
+          9.062
+        ],
+        "receiver_m": [
+          17.5,
+          -14.043,
+          4.238
+        ],
+        "receiver": "architecture_7"
+      },
+      {
+        "pane_m": [
+          13.385,
+          -15.795,
+          8.449
+        ],
+        "receiver_m": [
+          20.007,
+          -11.0,
+          0.686
+        ],
+        "receiver": "architecture_6"
+      }
+    ]
+  }
+}

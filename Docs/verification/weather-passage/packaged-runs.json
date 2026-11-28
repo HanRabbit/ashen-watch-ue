@@ -1,0 +1,152 @@
+{
+  "platform": "Apple M3 Max / macOS / packaged Development / Metal",
+  "graphics": "1280x720, cinematic quality, scene sampling 100%, no frame limit; low2 uses low preset.",
+  "runs": {
+    "before2": {
+      "vsm_queue_warnings": 0,
+      "full_mounts_checked": true,
+      "acceptance": "PASS captured gallery in new game",
+      "weather_states": []
+    },
+    "after2": {
+      "vsm_queue_warnings": 0,
+      "full_mounts_checked": true,
+      "acceptance": "PASS captured gallery in new game",
+      "weather_states": [
+        "valleys=3 direct_cloud=1 meter=camera",
+        "valleys=3 direct_cloud=0 meter=camera",
+        "valleys=3 direct_cloud=1 meter=camera"
+      ]
+    },
+    "low2": {
+      "vsm_queue_warnings": 0,
+      "full_mounts_checked": true,
+      "acceptance": "PASS captured gallery in new game",
+      "weather_states": [
+        "valleys=3 direct_cloud=1 meter=camera",
+        "valleys=0 direct_cloud=0 meter=camera"
+      ]
+    },
+    "encounter2": {
+      "vsm_queue_warnings": 0,
+      "full_mounts_checked": true,
+      "acceptance": "PASS natural dusk-to-night, AI windup and real raised-lantern recoil",
+      "weather_states": [
+        "valleys=3 direct_cloud=1 meter=camera",
+        "valleys=3 direct_cloud=0 meter=camera",
+        "valleys=3 direct_cloud=1 meter=camera",
+        "valleys=3 direct_cloud=0 meter=camera"
+      ]
+    },
+    "walk-before": {
+      "vsm_queue_warnings": 0,
+      "full_mounts_checked": true,
+      "acceptance": "PASS opened chapel door and crossed threshold on foot",
+      "weather_states": [],
+      "samples": 787,
+      "timing_ms": {
+        "wall_ms": {
+          "p50": 19.384,
+          "p95": 21.534,
+          "p99": 22.44,
+          "mean": 19.517
+        },
+        "gpu_ms": {
+          "p50": 17.573,
+          "p95": 19.293,
+          "p99": 20.111,
+          "mean": 17.642
+        }
+      }
+    },
+    "walk-after": {
+      "vsm_queue_warnings": 0,
+      "full_mounts_checked": true,
+      "acceptance": "PASS opened chapel door and crossed threshold on foot",
+      "weather_states": [
+        "valleys=3 direct_cloud=1 meter=camera",
+        "valleys=3 direct_cloud=0 meter=camera",
+        "valleys=3 direct_cloud=1 meter=camera"
+      ],
+      "samples": 766,
+      "timing_ms": {
+        "wall_ms": {
+          "p50": 19.953,
+          "p95": 22.13,
+          "p99": 23.382,
+          "mean": 20.092
+        },
+        "gpu_ms": {
+          "p50": 18.021,
+          "p95": 19.894,
+          "p99": 20.529,
+          "mean": 18.116
+        }
+      }
+    },
+    "walk-after-b": {
+      "vsm_queue_warnings": 0,
+      "full_mounts_checked": true,
+      "acceptance": "PASS opened chapel door and crossed threshold on foot",
+      "weather_states": [
+        "valleys=0 direct_cloud=0 meter=camera",
+        "valleys=3 direct_cloud=1 meter=camera",
+        "valleys=3 direct_cloud=0 meter=camera",
+        "valleys=3 direct_cloud=1 meter=camera"
+      ],
+      "samples": 766,
+      "timing_ms": {
+        "wall_ms": {
+          "p50": 19.941,
+          "p95": 21.955,
+          "p99": 23.188,
+          "mean": 20.044
+        },
+        "gpu_ms": {
+          "p50": 18.397,
+          "p95": 20.218,
+          "p99": 20.867,
+          "mean": 18.497
+        }
+      }
+    },
+    "walk-before-b": {
+      "vsm_queue_warnings": 0,
+      "full_mounts_checked": true,
+      "acceptance": "PASS opened chapel door and crossed threshold on foot",
+      "weather_states": [],
+      "samples": 782,
+      "timing_ms": {
+        "wall_ms": {
+          "p50": 19.526,
+          "p95": 21.576,
+          "p99": 22.726,
+          "mean": 19.619
+        },
+        "gpu_ms": {
+          "p50": 17.879,
+          "p95": 19.894,
+          "p99": 20.664,
+          "mean": 18.008
+        }
+      }
+    }
+  },
+  "payload_sha256": {
+    "AshenWatch.app/Contents/MacOS/AshenWatch": "4a31f3fe2d2ea3b6fffa59a9c9543e97c672f097601dd46790fa6d280b983111",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.pak": "e959764c0db0ef2fcf1856affe32b20810d929b3ec4f5bfb23cfce15fd1d6699",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.ucas": "fe8553a700f4dced1e155340265a3c542d9341d7d7c6990234fbff46fc2205ca",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.utoc": "1bc6dc3d0e1173b0bd215f21fc9ac202743c4f4f1a62517adeabe27f1755f83d",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.ucas": "82733773e6f9c75c698832ebd0b4c5cfed0772cbe1c69f6762ee66bf3432bd4c",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.utoc": "22e94560f2fae40a5c91aa49047721c3aca709767f0eb5c8fbf2f98ccfc8d1a1",
+    "Play-ThreePlayable.command": "a6ce99b34646465a7f6c356dd6330e2bd4d8fae7dbc13c72f098809fc30243a3"
+  },
+  "zip_sha256": "d6331b904f9ceb67ac03edcd548f2f42e41f75810936057867fc9326c37e13ab",
+  "verified_on_delivery_copy": {
+    "wall": "PASS captured gallery in new game",
+    "board": "PASS read and closed in the packaged HUD",
+    "encounter": "PASS natural dusk-to-night, AI windup and real raised-lantern recoil",
+    "stage": "PASS staged live Tripo poses and bounded live particles",
+    "board-540": "PASS read and closed in the packaged HUD"
+  }
+}

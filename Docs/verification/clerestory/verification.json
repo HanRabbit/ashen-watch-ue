@@ -1,0 +1,90 @@
+{
+  "automation": {
+    "succeeded": 79,
+    "succeededWithWarnings": 0,
+    "failed": 0,
+    "notRun": 0
+  },
+  "archive": "67e765d79e461835dab020ded3520a81d217d311c82ab7f1206cd41108675d2f",
+  "walk": "PASS opened chapel door, crossed threshold on foot, captured 8 game viewports",
+  "mean_luma_before_after": {
+    "morning": {
+      "nave": [
+        58.41,
+        30.21
+      ],
+      "west-window": [
+        69.04,
+        41.53
+      ],
+      "votive": [
+        110.38,
+        104.5
+      ],
+      "court": [
+        91.06,
+        78.43
+      ],
+      "fir-rampart": [
+        104.11,
+        94.7
+      ],
+      "ridge-walk": [
+        96.96,
+        97.47
+      ],
+      "home": [
+        35.04,
+        34.8
+      ]
+    },
+    "midday": {
+      "nave": [
+        59.45,
+        36.55
+      ],
+      "west-window": [
+        56.2,
+        39.41
+      ],
+      "votive": [
+        106.07,
+        100.28
+      ],
+      "court": [
+        101.67,
+        92.2
+      ],
+      "fir-rampart": [
+        105.13,
+        103.5
+      ],
+      "ridge-walk": [
+        97.6,
+        98.91
+      ],
+      "home": [
+        38.32,
+        38.15
+      ]
+    },
+    "night": {
+      "court": [
+        16.03,
+        15.75
+      ],
+      "home": [
+        14.46,
+        14.49
+      ],
+      "nave": [
+        17.92,
+        17.51
+      ],
+      "votive": [
+        72.64,
+        72.65
+      ]
+    }
+  }
+}

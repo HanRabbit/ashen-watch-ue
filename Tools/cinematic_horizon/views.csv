@@ -1,0 +1,5 @@
+# name,eye_xyz,look_xyz,horizontal_fov_degrees (Unreal world centimetres)
+# GreywackeCrest A/B views; court-wide and court-east are normal 1F player stations.
+crest-court-wide,-720,-2310,166,795,-1370,270,82
+crest-ridge-walkway,920,-900,563,14400,9500,7300,78
+crest-court-east,-750,-1650,170,1900,-1650,460,85.56559

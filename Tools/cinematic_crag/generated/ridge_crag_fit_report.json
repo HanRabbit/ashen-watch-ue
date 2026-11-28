@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "plateau": {
+    "y_min_m": -0.5806586742401123,
+    "y_max_m": 0.5790836811065674,
+    "height_m": 1.1597423553466797,
+    "seat_reference_y_m": 0.5578706419360122,
+    "seat_face_count": 7982,
+    "seat_triangle_area_m2": 0.6389718425148355,
+    "plateau_center_gltf_xz_m": [
+      0.04112264397097569,
+      -0.07298768676963507
+    ],
+    "plateau_bounds_gltf_xz_m": [
+      [
+        -0.4905257821083069,
+        -0.4861837327480316
+      ],
+      [
+        0.4180958867073059,
+        0.45774513483047485
+      ]
+    ]
+  },
+  "chosen": {
+    "selected_yaw_deg": 120.0,
+    "auto_best_yaw_deg": 190.0,
+    "auto_best_score": -52.608983210174586,
+    "selection_reason": "fixed contact-sheet review from keep/ridge cameras; smallest credible support scale with weathered corner facing southwest",
+    "best_score": -73.44447405692976,
+    "foundation_coverage_min": 0.4260515603799186,
+    "keep_occlusion_max": 0.1623156136932925,
+    "keep_lower_occlusion_max": 0.6833064949006978,
+    "silhouette_complexity_mean": 4.671836332179527,
+    "contact_crossed_ray_ratio": 1.0,
+    "support": {
+      "max_keep_radius_m": 25.048301629412975,
+      "min_plateau_radius_at_yaw_m": 19.30326290400739,
+      "support_ratio_max": 2.535452681732681,
+      "scale": 53.79596727466315
+    },
+    "cameras": {
+      "keep": {
+        "foundation_visible_samples": 737,
+        "foundation_covered_ratio": 0.4260515603799186,
+        "keep_face_samples": 35135,
+        "keep_occlusion_ratio": 0.015170058346378256,
+        "keep_lower_occlusion_ratio": 0.1015625,
+        "visible_crag_area_px": 22245,
+        "silhouette_complexity": 5.142557530509167
+      },
+      "ridge": {
+        "foundation_visible_samples": 800,
+        "foundation_covered_ratio": 0.745,
+        "keep_face_samples": 35930,
+        "keep_occlusion_ratio": 0.1623156136932925,
+        "keep_lower_occlusion_ratio": 0.6833064949006978,
+        "visible_crag_area_px": 19790,
+        "silhouette_complexity": 4.201115133849887
+      }
+    },
+    "contact": {
+      "ray_count": 72,
+      "outer_crossing_radius_m_min": 46.0,
+      "outer_crossing_radius_m_median": 51.0,
+      "outer_crossing_radius_m_max": 55.0,
+      "crossed_ray_ratio": 1.0,
+      "terrain_above_crag_at_crossing_m_min": 15.625418742992176
+    },
+    "intrusion_full_footprint": {
+      "shrink": 1.0,
+      "samples": 16542,
+      "top_surface_samples": 13744,
+      "top_surface_min_m": -1.9979271320316556,
+      "above_base_p10_m": -1.3750793687773566,
+      "above_base_p50_m": 0.0873363713924249,
+      "above_base_p90_m": 0.6207551419407622,
+      "above_base_p99_m": 1.1905453796308305,
+      "above_base_max_m": 1.4911759610153297,
+      "fraction_above_1_5_m": 0.0,
+      "fraction_below_minus_0_5_m": 0.2607683352735739
+    },
+    "intrusion_inner_90pct_footprint": {
+      "shrink": 0.9,
+      "samples": 11962,
+      "top_surface_samples": 10532,
+      "top_surface_min_m": -1.9979271320316556,
+      "above_base_p10_m": -1.3434505561544938,
+      "above_base_p50_m": 0.12072234027210982,
+      "above_base_p90_m": 0.667810375643161,
+      "above_base_p99_m": 1.232662362953647,
+      "above_base_max_m": 1.4911759610153297,
+      "fraction_above_1_5_m": 0.0,
+      "fraction_below_minus_0_5_m": 0.23803646031143183
+    },
+    "ranking": [
+      {
+        "rank": 1,
+        "yaw_deg": 190.0,
+        "scale": 62.43380205026081,
+        "score": -52.608983210174586,
+        "coverage_min": 0.2672998643147897,
+        "keep_occlusion_max": 0.10857222376843863,
+        "lower_occlusion_max": 0.4387189121488638,
+        "roughness": 4.593156694546858,
+        "crossed_ray_ratio": 1.0
+      },
+      {
+        "rank": 2,
+        "yaw_deg": 300.0,
+        "scale": 55.685536576319066,
+        "score": -53.33934626900297,
+        "coverage_min": 0.2876526458616011,
+        "keep_occlusion_max": 0.1095463401057612,
+        "lower_occlusion_max": 0.4796922526391125,
+        "roughness": 4.586141359403511,
+        "crossed_ray_ratio": 1.0
+      },
+      {
+        "rank": 3,
+        "yaw_deg": 210.0,
+        "scale": 54.678829521351894,
+        "score": -53.51761816921465,
+        "coverage_min": 0.18860244233378562,
+        "keep_occlusion_max": 0.10603952129139994,
+        "lower_occlusion_max": 0.48040794417606014,
+        "roughness": 4.685446784819029,
+        "crossed_ray_ratio": 1.0
+      },
+      {
+        "rank": 4,
+        "yaw_deg": 200.0,
+        "scale": 58.659599509886405,
+        "score": -53.610347471330094,
+        "coverage_min": 0.23744911804613297,
+        "keep_occlusion_max": 0.10648483161703312,
+        "lower_occlusion_max": 0.4666308820898193,
+        "roughness": 4.62908047037791,
+        "crossed_ray_ratio": 1.0
+      },
+      {
+        "rank": 5,
+        "yaw_deg": 205.0,
+        "scale": 56.74707367995074,
+        "score": -54.409833646363204,
+        "coverage_min": 0.24423337856173677,
+        "keep_occlusion_max": 0.11054828833843584,
+        "lower_occlusion_max": 0.48201825013419214,
+        "roughness": 4.697999277569874,
+        "crossed_ray_ratio": 1.0
+      },
+      {
+        "rank": 6,
+        "yaw_deg": 305.0,
+        "scale": 55.9843856302612,
+        "score": -55.610862267705336,
+        "coverage_min": 0.2564450474898236,
+        "keep_occlusion_max": 0.11363762872251601,
+        "lower_occlusion_max": 0.4975845410628019,
+        "roughness": 4.613322748135706,
+        "crossed_ray_ratio": 1.0
+      },
+      {
+        "rank": 7,
+        "yaw_deg": 295.0,
+        "scale": 58.689854706674836,
+        "score": -56.713482120022555,
+        "coverage_min": 0.2930800542740841,
+        "keep_occlusion_max": 0.11764542165321458,
+        "lower_occlusion_max": 0.49722669529432817,
+        "roughness": 4.621054568947171,
+        "crossed_ray_ratio": 1.0
+      },
+      {
+        "rank": 8,
+        "yaw_deg": 195.0,
+        "scale": 60.77797934083914,
+        "score": -57.153693368613894,
+        "coverage_min": 0.18453188602442333,
+        "keep_occlusion_max": 0.11174505983857501,
+        "lower_occlusion_max": 0.4872070137770621,
+        "roughness": 4.609168351914914,
+        "crossed_ray_ratio": 1.0
+      },
+      {
+        "rank": 9,
+        "yaw_deg": 215.0,
+        "scale": 57.78794174772957,
+        "score": -57.287283646556126,
+        "coverage_min": 0.24559023066485752,
+        "keep_occlusion_max": 0.11118842193153354,
+        "lower_occlusion_max": 0.5086777598854894,
+        "roughness": 4.655664510552598,
+        "crossed_ray_ratio": 1.0
+      },
+      {
+        "rank": 10,
+        "yaw_deg": 230.0,
+        "scale": 66.78665134392556,
+        "score": -59.098874877602114,
+        "coverage_min": 0.1723202170963365,
+        "keep_occlusion_max": 0.11191205121068745,
+        "lower_occlusion_max": 0.4793344068706388,
+        "roughness": 4.691010155181188,
+        "crossed_ray_ratio": 1.0
+      },
+      {
+        "rank": 11,
+        "yaw_deg": 310.0,
+        "scale": 58.02900227293755,
+        "score": -59.09934619297668,
+        "coverage_min": 0.2862957937584803,
+        "keep_occlusion_max": 0.1214027275257445,
+        "lower_occlusion_max": 0.5233494363929146,
+        "roughness": 4.655960400014154,
+        "crossed_ray_ratio": 1.0
+      },
+      {
+        "rank": 12,
+        "yaw_deg": 285.0,
+        "scale": 63.36687521749209,
+        "score": -59.52374463327047,
+        "coverage_min": 0.20759837177747625,
+        "keep_occlusion_max": 0.12265516281658781,
+        "lower_occlusion_max": 0.4949006977992485,
+        "roughness": 4.6078785614991515,
+        "crossed_ray_ratio": 1.0
+      }
+    ]
+  },
+  "auto_best": {
+    "yaw_deg": 190.0,
+    "scale": 62.43380205026081,
+    "score": -52.608983210174586
+  },
+  "top_candidates": [
+    {
+      "rank": 1,
+      "yaw_deg": 190.0,
+      "scale": 62.43380205026081,
+      "score": -52.608983210174586,
+      "coverage_min": 0.2672998643147897,
+      "keep_occlusion_max": 0.10857222376843863,
+      "lower_occlusion_max": 0.4387189121488638,
+      "roughness": 4.593156694546858,
+      "crossed_ray_ratio": 1.0
+    },
+    {
+      "rank": 2,
+      "yaw_deg": 300.0,
+      "scale": 55.685536576319066,
+      "score": -53.33934626900297,
+      "coverage_min": 0.2876526458616011,
+      "keep_occlusion_max": 0.1095463401057612,
+      "lower_occlusion_max": 0.4796922526391125,
+      "roughness": 4.586141359403511,
+      "crossed_ray_ratio": 1.0
+    },
+    {
+      "rank": 3,
+      "yaw_deg": 210.0,
+      "scale": 54.678829521351894,
+      "score": -53.51761816921465,
+      "coverage_min": 0.18860244233378562,
+      "keep_occlusion_max": 0.10603952129139994,
+      "lower_occlusion_max": 0.48040794417606014,
+      "roughness": 4.685446784819029,
+      "crossed_ray_ratio": 1.0
+    },
+    {
+      "rank": 4,
+      "yaw_deg": 200.0,
+      "scale": 58.659599509886405,
+      "score": -53.610347471330094,
+      "coverage_min": 0.23744911804613297,
+      "keep_occlusion_max": 0.10648483161703312,
+      "lower_occlusion_max": 0.4666308820898193,
+      "roughness": 4.62908047037791,
+      "crossed_ray_ratio": 1.0
+    },
+    {
+      "rank": 5,
+      "yaw_deg": 205.0,
+      "scale": 56.74707367995074,
+      "score": -54.409833646363204,
+      "coverage_min": 0.24423337856173677,
+      "keep_occlusion_max": 0.11054828833843584,
+      "lower_occlusion_max": 0.48201825013419214,
+      "roughness": 4.697999277569874,
+      "crossed_ray_ratio": 1.0
+    },
+    {
+      "rank": 6,
+      "yaw_deg": 305.0,
+      "scale": 55.9843856302612,
+      "score": -55.610862267705336,
+      "coverage_min": 0.2564450474898236,
+      "keep_occlusion_max": 0.11363762872251601,
+      "lower_occlusion_max": 0.4975845410628019,
+      "roughness": 4.613322748135706,
+      "crossed_ray_ratio": 1.0
+    },
+    {
+      "rank": 7,
+      "yaw_deg": 295.0,
+      "scale": 58.689854706674836,
+      "score": -56.713482120022555,
+      "coverage_min": 0.2930800542740841,
+      "keep_occlusion_max": 0.11764542165321458,
+      "lower_occlusion_max": 0.49722669529432817,
+      "roughness": 4.621054568947171,
+      "crossed_ray_ratio": 1.0
+    },
+    {
+      "rank": 8,
+      "yaw_deg": 195.0,
+      "scale": 60.77797934083914,
+      "score": -57.153693368613894,
+      "coverage_min": 0.18453188602442333,
+      "keep_occlusion_max": 0.11174505983857501,
+      "lower_occlusion_max": 0.4872070137770621,
+      "roughness": 4.609168351914914,
+      "crossed_ray_ratio": 1.0
+    },
+    {
+      "rank": 9,
+      "yaw_deg": 215.0,
+      "scale": 57.78794174772957,
+      "score": -57.287283646556126,
+      "coverage_min": 0.24559023066485752,
+      "keep_occlusion_max": 0.11118842193153354,
+      "lower_occlusion_max": 0.5086777598854894,
+      "roughness": 4.655664510552598,
+      "crossed_ray_ratio": 1.0
+    },
+    {
+      "rank": 10,
+      "yaw_deg": 230.0,
+      "scale": 66.78665134392556,
+      "score": -59.098874877602114,
+      "coverage_min": 0.1723202170963365,
+      "keep_occlusion_max": 0.11191205121068745,
+      "lower_occlusion_max": 0.4793344068706388,
+      "roughness": 4.691010155181188,
+      "crossed_ray_ratio": 1.0
+    },
+    {
+      "rank": 11,
+      "yaw_deg": 310.0,
+      "scale": 58.02900227293755,
+      "score": -59.09934619297668,
+      "coverage_min": 0.2862957937584803,
+      "keep_occlusion_max": 0.1214027275257445,
+      "lower_occlusion_max": 0.5233494363929146,
+      "roughness": 4.655960400014154,
+      "crossed_ray_ratio": 1.0
+    },
+    {
+      "rank": 12,
+      "yaw_deg": 285.0,
+      "scale": 63.36687521749209,
+      "score": -59.52374463327047,
+      "coverage_min": 0.20759837177747625,
+      "keep_occlusion_max": 0.12265516281658781,
+      "lower_occlusion_max": 0.4949006977992485,
+      "roughness": 4.6078785614991515,
+      "crossed_ray_ratio": 1.0
+    }
+  ],
+  "crag_triangles": 340000,
+  "keep_triangles": 400000
+}

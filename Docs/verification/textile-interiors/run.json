@@ -1,0 +1,172 @@
+{
+  "scene": "ThreePlayable",
+  "raw_capture_directories": [
+    "Saved/SurfaceReview/cloth-air-HTLC94Ur/before",
+    "Saved/SurfaceReview/cloth-air-HTLC94Ur/after"
+  ],
+  "archive_identity": {
+    "before": {
+      "AshenWatch.app/Contents/MacOS/AshenWatch": {
+        "inode": 98223153,
+        "mtime_ns": 1795764469198201946,
+        "size": 440472416
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.pak": {
+        "inode": 98223178,
+        "mtime_ns": 1795764454415261660,
+        "size": 11187059
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.ucas": {
+        "inode": 98223182,
+        "mtime_ns": 1795764460307010038,
+        "size": 1043464880
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.utoc": {
+        "inode": 98223181,
+        "mtime_ns": 1795764460313937674,
+        "size": 611343
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.ucas": {
+        "inode": 98223179,
+        "mtime_ns": 1795764457062343932,
+        "size": 3355200
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.utoc": {
+        "inode": 98223180,
+        "mtime_ns": 1795764460307417539,
+        "size": 818
+      },
+      "Play-ThreePlayable.command": {
+        "inode": 97873596,
+        "mtime_ns": 1795709503543855233,
+        "size": 762
+      }
+    },
+    "after": {
+      "AshenWatch.app/Contents/MacOS/AshenWatch": {
+        "inode": 98246765,
+        "mtime_ns": 1795767103305115092,
+        "size": 440476304
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.pak": {
+        "inode": 98246786,
+        "mtime_ns": 1795767088274894038,
+        "size": 11187608
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.ucas": {
+        "inode": 98246790,
+        "mtime_ns": 1795767094184139222,
+        "size": 1051526336
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.utoc": {
+        "inode": 98246789,
+        "mtime_ns": 1795767094198246330,
+        "size": 616687
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.ucas": {
+        "inode": 98246787,
+        "mtime_ns": 1795767090908831549,
+        "size": 3355200
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.utoc": {
+        "inode": 98246788,
+        "mtime_ns": 1795767094184602306,
+        "size": 818
+      },
+      "Play-ThreePlayable.command": {
+        "inode": 97873596,
+        "mtime_ns": 1795709503543855233,
+        "size": 762
+      }
+    }
+  },
+  "shots": [
+    "warden-hood",
+    "warden-profile",
+    "warden-robe",
+    "warden-back",
+    "hearth",
+    "hearth-stone",
+    "chapel-candle",
+    "nave",
+    "spawn-approach",
+    "spawn-flags",
+    "gate-room",
+    "gate-entry",
+    "west-window",
+    "chapel-entry",
+    "court-control",
+    "relief",
+    "lectern"
+  ],
+  "renderer": [
+    "viewport=1280x720",
+    "GI=1",
+    "reflections=1",
+    "HWRTCapable=1",
+    "projectRayTracing=1",
+    "lumenHWRTSetting=0",
+    "LumenGIAllow=1",
+    "LumenReflectionsAllow=1",
+    "VolumetricFog=1",
+    "ShadowQuality=3",
+    "AAQuality=3",
+    "ScreenPercentage=100.0",
+    "VSync=0",
+    "AntiAliasingMethod=4"
+  ],
+  "runtime_mounts": [
+    "ASH_SHELTERED_STONE active_slots=2 floor_untouched=1",
+    "ASH_WARDEN_SURFACE M_UmberWatchcloth",
+    "ASH_SOFT_PRACTICALS lantern=15.0/19.0 hearth=37.0/43.0",
+    "ASH_CHIMNEY_GLASS_PROFILE held=1 wall=1 absolute_ies_power=0",
+    "ASH_INTERIOR_HISTORY masonry_decals=4 no_emissive=1",
+    "ASH_FUEL_BED mounted=1 burn_tracks_hearth=1"
+  ],
+  "gallery_log_check": {
+    "vsm_queue_warnings": 0,
+    "full_mounts_checked": true
+  },
+  "packaged_walk": {
+    "directory": "Saved/FullMigration/packed-5uUXoBoe/route",
+    "result": "PASS opened chapel door, crossed threshold on foot, captured 8 game viewports",
+    "log_check": {
+      "vsm_queue_warnings": 0,
+      "full_mounts_checked": true
+    }
+  },
+  "automation": {
+    "report": "Saved/FullMigration/report-9wbPeNnD/index.json",
+    "passed": 69
+  },
+  "dusk_input_fixture": {
+    "directories": [
+      "Saved/LanternReview/lantern-nmEpbFCv",
+      "Saved/LanternReview/lantern-cZqk9c2D"
+    ],
+    "checks_passed": [
+      21,
+      21
+    ],
+    "view": "04_rmb_raised",
+    "crop": [
+      1470,
+      985,
+      1620,
+      1180
+    ],
+    "display_luma_8bit_before_after": [
+      {
+        "p10": 66.98,
+        "p50": 170.82,
+        "p95": 196.34
+      },
+      {
+        "p10": 51.71,
+        "p50": 137.6,
+        "p95": 167.25
+      }
+    ],
+    "note": "Same screenshot crop, ungraded display values; not scene luminance or a penumbra measurement."
+  }
+}

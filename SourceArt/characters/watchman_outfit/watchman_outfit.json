@@ -1,0 +1,728 @@
+{
+  "schema": 1,
+  "generatedAtUtc": "2026-11-26T03:38:45.862Z",
+  "source": {
+    "repo": "/private/tmp/aw-outfit-runtime-01a212ec",
+    "commit": "a7de377916c5c39f15acfefe524a07599197eacd",
+    "subject": "docs: add UE5 full-migration implementation plan (draft v0.1)",
+    "cleanForOutfit": true,
+    "runtimeUrl": "http://127.0.0.1:4181/?preset=dev&probe=1",
+    "files": {
+      "src/render/characters.ts": {
+        "sha256": "f50d3bb2b0a3c7a84e92ecd6046785b980120315e2aca926f4a7e1218a4a314a"
+      },
+      "src/render/characterAssets.ts": {
+        "sha256": "c10825f460f0125dbe2e73258cc5af633bc7d49cd5747e0eef677ddb6466b0a6"
+      },
+      "public/models/characters/fabric_color.jpg": {
+        "sha256": "aa67b1aada3ef439a815c4d135b6052d430f38a707755b0ef341d80a6db096d4"
+      },
+      "public/models/characters/fabric_normal.jpg": {
+        "sha256": "c6dd0438f7a27d97aaa2a072d45985a3cac6cc0a5c4e7aef4be6e308cb938db1"
+      },
+      "public/models/characters/fabric_rough.jpg": {
+        "sha256": "0d489d0cd07396a7fdfe7ce9ffb418e884b8de1bc3fff1c37b629195c4a88768"
+      },
+      "public/models/characters/leather_color.jpg": {
+        "sha256": "ea8e3828deb11a99f82e5c52407bce4d7f9f3c7cfe324111557a69a3cede7969"
+      },
+      "public/models/characters/leather_normal.jpg": {
+        "sha256": "8fd1190d91100c442e05546c24a0c0d4c9cee41b494493270859fd593e34b469"
+      },
+      "public/models/characters/leather_rough.jpg": {
+        "sha256": "c9f652ce3b25149da54e520efc142113d08083fbb518fcc2c4e92fb13c67a85d"
+      }
+    }
+  },
+  "runtime": {
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+    "note": "Captured from the live a7de377 watchman model, not a hand-rebuilt silhouette."
+  },
+  "coordinateContract": {
+    "webActor": {
+      "axes": "+X right, +Y up, -Z forward; units metres."
+    },
+    "exportedAndUeActor": {
+      "axes": "+X forward, +Y right, +Z up; geometry units metres in GLB, centimetres after UE import.",
+      "transformFromWeb": "G = (-Wz, Wy, -Wx)",
+      "pivotOffsetFromWebToUe": "UEcm = (-Wz*100, Wx*100, Wy*100)"
+    }
+  },
+  "anchors": {
+    "head": {
+      "webBone": "mixamorigHead_06",
+      "webLocalPositionMeters": [
+        0,
+        0,
+        0
+      ],
+      "webWorldPositionMeters": [
+        0.015916717859847208,
+        1.5026656031501777,
+        5.373864004478061
+      ],
+      "webWorldScale": [
+        0.9999997164237568,
+        0.999999696316248,
+        0.9999997125322199
+      ]
+    },
+    "chest": {
+      "webBone": "mixamorigSpine2_04",
+      "webLocalPositionMeters": [
+        0,
+        0,
+        0
+      ],
+      "webWorldPositionMeters": [
+        0.014030140937112065,
+        1.3180984126595388,
+        5.475676951707339
+      ],
+      "webWorldScale": [
+        0.9999999447043398,
+        0.9999999805293511,
+        0.9999999466072559
+      ]
+    },
+    "cloakPivot": {
+      "webLocalOffsetMeters": [
+        0,
+        0.025,
+        0.021
+      ],
+      "webWorldPositionMeters": [
+        0.013949062468853374,
+        1.3430297285822592,
+        5.496758288824683
+      ],
+      "ueActorLocalOffsetCm": [
+        -2.1,
+        0,
+        2.5
+      ]
+    }
+  },
+  "assets": {
+    "hood": {
+      "name": "SM_AW_WatchmanHoodRuntime",
+      "file": "SM_AW_WatchmanHoodRuntime.glb",
+      "vertices": 838,
+      "triangles": 1400,
+      "sourceMeshes": 4,
+      "sourceVertices": 838,
+      "materialSlots": [
+        "cloth",
+        "void"
+      ],
+      "webBoundsMeters": {
+        "min": [
+          -0.22319667041301727,
+          -0.19998586177825928,
+          -0.242539644241333
+        ],
+        "max": [
+          0.2206403613090515,
+          0.3093550205230713,
+          0.3200719654560089
+        ],
+        "size": [
+          0.4438370317220688,
+          0.5093408823013306,
+          0.5626116096973419
+        ]
+      },
+      "exportedBoundsMeters": {
+        "min": [
+          -0.3200719654560089,
+          -0.19998586177825928,
+          -0.2206403613090515
+        ],
+        "max": [
+          0.242539644241333,
+          0.3093550205230713,
+          0.22319667041301727
+        ],
+        "size": [
+          0.5626116096973419,
+          0.5093408823013306,
+          0.4438370317220688
+        ],
+        "center": [
+          -0.03876616060733795,
+          0.054684579372406006,
+          0.0012781545519828796
+        ]
+      },
+      "sourceMeshesDetail": [
+        {
+          "geometry": "SphereGeometry",
+          "parameters": {
+            "radius": 0.2,
+            "widthSegments": 28,
+            "heightSegments": 18,
+            "phiStart": 0,
+            "phiLength": 6.283185307179586,
+            "thetaStart": 0,
+            "thetaLength": 2.35
+          },
+          "material": "cloth",
+          "materialRuntime": {
+            "type": "MeshStandardMaterial",
+            "colorSrgb": "#8a8074",
+            "colorLinear": [
+              0.2541520943200296,
+              0.21586050010324417,
+              0.174647403645279
+            ],
+            "roughness": 0.98,
+            "metalness": 0,
+            "doubleSided": true,
+            "normalScale": [
+              0.48,
+              0.48
+            ]
+          },
+          "localPosition": [
+            0,
+            0.045,
+            0.045
+          ],
+          "localRotationXyz": [
+            0.38,
+            0,
+            0
+          ],
+          "localScale": [
+            1,
+            1.32,
+            1.25
+          ]
+        },
+        {
+          "geometry": "CylinderGeometry",
+          "parameters": {
+            "radiusTop": 0.16,
+            "radiusBottom": 0.21,
+            "height": 0.2,
+            "radialSegments": 18,
+            "heightSegments": 1,
+            "openEnded": true,
+            "thetaStart": -2.35,
+            "thetaLength": 4.7
+          },
+          "material": "cloth",
+          "materialRuntime": {
+            "type": "MeshStandardMaterial",
+            "colorSrgb": "#8a8074",
+            "colorLinear": [
+              0.2541520943200296,
+              0.21586050010324417,
+              0.174647403645279
+            ],
+            "roughness": 0.98,
+            "metalness": 0,
+            "doubleSided": true,
+            "normalScale": [
+              0.48,
+              0.48
+            ]
+          },
+          "localPosition": [
+            0,
+            -0.07,
+            0.03
+          ],
+          "localRotationXyz": [
+            0.12,
+            0,
+            0
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "geometry": "TorusGeometry",
+          "parameters": {
+            "radius": 0.15,
+            "tube": 0.026,
+            "radialSegments": 6,
+            "tubularSegments": 16,
+            "arc": 3.9269908169872414,
+            "thetaStart": 0,
+            "thetaLength": 6.283185307179586
+          },
+          "material": "cloth",
+          "materialRuntime": {
+            "type": "MeshStandardMaterial",
+            "colorSrgb": "#8a8074",
+            "colorLinear": [
+              0.2541520943200296,
+              0.21586050010324417,
+              0.174647403645279
+            ],
+            "roughness": 0.98,
+            "metalness": 0,
+            "doubleSided": true,
+            "normalScale": [
+              0.48,
+              0.48
+            ]
+          },
+          "localPosition": [
+            0,
+            0.06,
+            -0.15
+          ],
+          "localRotationXyz": [
+            -0.46,
+            0,
+            -0.39269908169872414
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "geometry": "SphereGeometry",
+          "parameters": {
+            "radius": 0.125,
+            "widthSegments": 12,
+            "heightSegments": 9,
+            "phiStart": 0,
+            "phiLength": 6.283185307179586,
+            "thetaStart": 0,
+            "thetaLength": 3.141592653589793
+          },
+          "material": "void",
+          "materialRuntime": {
+            "type": "MeshStandardMaterial",
+            "colorSrgb": "#0d0b09",
+            "colorLinear": [
+              0.004024717016506897,
+              0.0033465357620980074,
+              0.0027317428517647058
+            ],
+            "roughness": 1,
+            "metalness": 0,
+            "doubleSided": false,
+            "normalScale": [
+              1,
+              1
+            ]
+          },
+          "localPosition": [
+            0,
+            0.04,
+            -0.075
+          ],
+          "localRotationXyz": [
+            0,
+            0,
+            0
+          ],
+          "localScale": [
+            0.95,
+            1.15,
+            0.9
+          ]
+        }
+      ],
+      "sha256": "c94d2a2b3d76a16b8b5346993a7ad2440944a8d38b8804bfec79ffe5f4c22d8c",
+      "bytes": 37072
+    },
+    "mantle": {
+      "name": "SM_AW_WatchmanMantleRuntime",
+      "file": "SM_AW_WatchmanMantleRuntime.glb",
+      "vertices": 351,
+      "triangles": 576,
+      "sourceMeshes": 2,
+      "sourceVertices": 351,
+      "materialSlots": [
+        "cloth",
+        "leather"
+      ],
+      "webBoundsMeters": {
+        "min": [
+          -0.30000001192092896,
+          -0.28799867630004883,
+          -0.30000001192092896
+        ],
+        "max": [
+          0.30000001192092896,
+          0.15199999511241913,
+          0.30000001192092896
+        ],
+        "size": [
+          0.6000000238418579,
+          0.43999867141246796,
+          0.6000000238418579
+        ]
+      },
+      "exportedBoundsMeters": {
+        "min": [
+          -0.30000001192092896,
+          -0.28799867630004883,
+          -0.30000001192092896
+        ],
+        "max": [
+          0.30000001192092896,
+          0.15199999511241913,
+          0.30000001192092896
+        ],
+        "size": [
+          0.6000000238418579,
+          0.43999867141246796,
+          0.6000000238418579
+        ],
+        "center": [
+          0,
+          -0.06799934059381485,
+          0
+        ]
+      },
+      "sourceMeshesDetail": [
+        {
+          "geometry": "LatheGeometry",
+          "parameters": {
+            "points": [
+              {
+                "x": 0.12,
+                "y": 0.14
+              },
+              {
+                "x": 0.18,
+                "y": 0.07
+              },
+              {
+                "x": 0.25,
+                "y": -0.02
+              },
+              {
+                "x": 0.29,
+                "y": -0.11
+              },
+              {
+                "x": 0.3,
+                "y": -0.18
+              },
+              {
+                "x": 0.285,
+                "y": -0.22
+              }
+            ],
+            "segments": 32,
+            "phiStart": 0,
+            "phiLength": 6.283185307179586
+          },
+          "material": "cloth",
+          "materialRuntime": {
+            "type": "MeshStandardMaterial",
+            "colorSrgb": "#8a8074",
+            "colorLinear": [
+              0.2541520943200296,
+              0.21586050010324417,
+              0.174647403645279
+            ],
+            "roughness": 0.98,
+            "metalness": 0,
+            "doubleSided": true,
+            "normalScale": [
+              0.48,
+              0.48
+            ]
+          },
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "localRotationXyz": [
+            0,
+            0,
+            0
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "geometry": "TorusGeometry",
+          "parameters": {
+            "radius": 0.13,
+            "tube": 0.022,
+            "radialSegments": 8,
+            "tubularSegments": 16,
+            "arc": 6.283185307179586,
+            "thetaStart": 0,
+            "thetaLength": 6.283185307179586
+          },
+          "material": "leather",
+          "materialRuntime": {
+            "type": "MeshStandardMaterial",
+            "colorSrgb": "#ffffff",
+            "colorLinear": [
+              1,
+              1,
+              1
+            ],
+            "roughness": 0.82,
+            "metalness": 0,
+            "doubleSided": false,
+            "normalScale": [
+              0.7,
+              0.7
+            ]
+          },
+          "localPosition": [
+            0,
+            0.13,
+            0
+          ],
+          "localRotationXyz": [
+            1.5707963267948966,
+            0,
+            0
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "sha256": "41976b0c77141a68c6a2f3be5edb0df74fef5d77f5981ef7e78aa5d85145a1bd",
+      "bytes": 16464
+    },
+    "cloak": {
+      "name": "SM_AW_WatchmanCloakRuntime",
+      "file": "SM_AW_WatchmanCloakRuntime.glb",
+      "vertices": 765,
+      "triangles": 1408,
+      "sourceMeshes": 1,
+      "sourceVertices": 765,
+      "materialSlots": [
+        "cloth"
+      ],
+      "webBoundsMeters": {
+        "min": [
+          -0.2938897907733917,
+          -0.5985652804374695,
+          0.01676896959543228
+        ],
+        "max": [
+          0.2812051773071289,
+          5.9604645663569045e-9,
+          0.3735223114490509
+        ],
+        "size": [
+          0.5750949680805206,
+          0.598565286397934,
+          0.3567533418536186
+        ]
+      },
+      "exportedBoundsMeters": {
+        "min": [
+          -0.3735223114490509,
+          -0.5985652804374695,
+          -0.2812051773071289
+        ],
+        "max": [
+          -0.01676896959543228,
+          5.9604645663569045e-9,
+          0.2938897907733917
+        ],
+        "size": [
+          0.3567533418536186,
+          0.598565286397934,
+          0.5750949680805206
+        ],
+        "center": [
+          -0.1951456405222416,
+          -0.29928263723850246,
+          0.006342306733131409
+        ]
+      },
+      "sourceMeshesDetail": [
+        {
+          "geometry": "CylinderGeometry",
+          "parameters": {
+            "radiusTop": 0.215,
+            "radiusBottom": 0.255,
+            "height": 0.55,
+            "radialSegments": 44,
+            "heightSegments": 16,
+            "openEnded": true,
+            "thetaStart": -1.49,
+            "thetaLength": 2.98
+          },
+          "material": "cloth",
+          "materialRuntime": {
+            "type": "MeshStandardMaterial",
+            "colorSrgb": "#8a8074",
+            "colorLinear": [
+              0.2541520943200296,
+              0.21586050010324417,
+              0.174647403645279
+            ],
+            "roughness": 0.98,
+            "metalness": 0,
+            "doubleSided": true,
+            "normalScale": [
+              0.48,
+              0.48
+            ]
+          },
+          "localPosition": [
+            0,
+            -0.275,
+            0
+          ],
+          "localRotationXyz": [
+            0,
+            0,
+            0
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "sha256": "d041d49485877e7a48518b5fb796a448a04e653dcab40b8fff85bde8e66326d4",
+      "bytes": 34380
+    }
+  },
+  "materials": {
+    "cloth": {
+      "type": "MeshStandardMaterial",
+      "colorSrgb": "#8a8074",
+      "colorLinear": [
+        0.2541520943200296,
+        0.21586050010324417,
+        0.174647403645279
+      ],
+      "roughness": 0.98,
+      "metalness": 0,
+      "doubleSided": true,
+      "normalScale": [
+        0.48,
+        0.48
+      ],
+      "uvRepeat": [
+        2.5,
+        2.5
+      ],
+      "effectiveTargetSrgb": "#2f2a26",
+      "mudLinear": [
+        0.023,
+        0.019,
+        0.014
+      ],
+      "frayLinear": [
+        0.16,
+        0.12,
+        0.08
+      ]
+    },
+    "leather": {
+      "type": "MeshStandardMaterial",
+      "colorSrgb": "#ffffff",
+      "colorLinear": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.82,
+      "metalness": 0,
+      "doubleSided": false,
+      "normalScale": [
+        0.7,
+        0.7
+      ],
+      "shaderTintTargetSrgb": "#4a3a2c",
+      "shaderTintTargetLinear": [
+        0.06847816983662762,
+        0.04231141061442144,
+        0.025186859622305935
+      ]
+    },
+    "voidFace": {
+      "type": "MeshStandardMaterial",
+      "colorSrgb": "#0d0b09",
+      "colorLinear": [
+        0.004024717016506897,
+        0.0033465357620980074,
+        0.0027317428517647058
+      ],
+      "roughness": 1,
+      "metalness": 0,
+      "doubleSided": false,
+      "normalScale": [
+        1,
+        1
+      ]
+    }
+  },
+  "motion": {
+    "cloakPivotTargetPitchRadians": "0.02 - max(0, forwardMps)*0.063 - runBlend*0.12 - forwardAccelMps2*0.009",
+    "cloakPivotTargetRollRadians": "-lateralMps*0.055 - lateralAccelMps2*0.009 + turnRateRadPerSec*0.023",
+    "hangingAngle": {
+      "omega": 10,
+      "decay": 6
+    },
+    "shaderSwayTarget": "activity01*0.44 + abs(turnRateRadPerSec)*0.055",
+    "shaderSwaySmoothing": "1 - exp(-5*dt)",
+    "vertexFlutterWeb": {
+      "hem": "h = 1 - smoothstep(-0.31, -0.08, Wy); h *= h",
+      "dx": "sin(time*3.1 + Wy*6 + Wz*3) * 0.019 * (0.12 + sway) * h",
+      "dz": "cos(time*2.4 + Wx*5) * 0.023 * (0.12 + sway) * h"
+    },
+    "vertexFlutterUe": {
+      "inverse": "Wx=Uy, Wy=Uz, Wz=-Ux (metres)",
+      "offsetCm": "(-dz, dx, 0) with dx/dz evaluated in metres, then converted from metres to centimetres"
+    }
+  },
+  "provenance": {
+    "geometry": [
+      "src/render/characters.ts:buildHood",
+      "src/render/characters.ts:makeCloakOutfit"
+    ],
+    "anchors": [
+      "src/render/characterAssets.ts:meterAnchor",
+      "src/render/characterAssets.ts:prepHunter"
+    ],
+    "material": [
+      "src/render/characters.ts:makeCloakOutfit cloakMat/leatherMat/voidMat"
+    ],
+    "swing": [
+      "src/render/characters.ts:PlayerModel.update",
+      "src/render/locomotionRig.ts:HangingAngle"
+    ]
+  },
+  "files": {
+    "hood": {
+      "file": "SM_AW_WatchmanHoodRuntime.glb",
+      "sha256": "c94d2a2b3d76a16b8b5346993a7ad2440944a8d38b8804bfec79ffe5f4c22d8c",
+      "bytes": 37072
+    },
+    "mantle": {
+      "file": "SM_AW_WatchmanMantleRuntime.glb",
+      "sha256": "41976b0c77141a68c6a2f3be5edb0df74fef5d77f5981ef7e78aa5d85145a1bd",
+      "bytes": 16464
+    },
+    "cloak": {
+      "file": "SM_AW_WatchmanCloakRuntime.glb",
+      "sha256": "d041d49485877e7a48518b5fb796a448a04e653dcab40b8fff85bde8e66326d4",
+      "bytes": 34380
+    }
+  }
+}

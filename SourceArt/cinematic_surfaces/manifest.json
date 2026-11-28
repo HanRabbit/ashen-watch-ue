@@ -1,0 +1,548 @@
+{
+  "arm_channels": {
+    "B": "metallic (zero)",
+    "G": "roughness",
+    "R": "ambient occlusion"
+  },
+  "license": "CC0-1.0",
+  "provenance": "Poly Haven scans staged from ashen-watch/public/textures",
+  "scans": {
+    "cobblestone_large_01": {
+      "files": {
+        "arm": {
+          "bytes": 1646232,
+          "format": "PNG",
+          "height": 1024,
+          "name": "cobblestone_large_01_arm.png",
+          "sha256": "d6f9c5fde18fba754a4c88e784fdbd728b67dc7f4fa9148c79bafd157c4ae41f",
+          "width": 1024
+        },
+        "diff": {
+          "bytes": 679356,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "cobblestone_large_01_diff.jpg",
+          "sha256": "135e067ac9943b1c3782eae5242bac317725d0885398c94656f4e3b7c21eccf2",
+          "width": 1024
+        },
+        "nor": {
+          "bytes": 1050104,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "cobblestone_large_01_nor.jpg",
+          "sha256": "6205740a0dc8307216c949ad7ce25d09e4b8bc9eb3561e947dd69b45e2931740",
+          "width": 1024
+        }
+      },
+      "normal_convention": "OpenGL (+Y); preserve authored green channel on import",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "source_files": {
+        "ao": {
+          "bytes": 418048,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "cobblestone_large_01_ao.jpg",
+          "sha256": "5f6feb5285038e5f45ad20527bb3d4fa5c10b2d0ee12d8a15f8dbf4f94d4588c",
+          "width": 1024
+        },
+        "diff": {
+          "bytes": 679356,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "cobblestone_large_01_diff.jpg",
+          "sha256": "135e067ac9943b1c3782eae5242bac317725d0885398c94656f4e3b7c21eccf2",
+          "width": 1024
+        },
+        "nor": {
+          "bytes": 1050104,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "cobblestone_large_01_nor.jpg",
+          "sha256": "6205740a0dc8307216c949ad7ce25d09e4b8bc9eb3561e947dd69b45e2931740",
+          "width": 1024
+        },
+        "rough": {
+          "bytes": 479884,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "cobblestone_large_01_rough.jpg",
+          "sha256": "c0b0ab889001bb682ba7a87e617050527a30cec61737c671e0b176e05ea9afce",
+          "width": 1024
+        }
+      }
+    },
+    "grey_roof_tiles": {
+      "files": {
+        "arm": {
+          "bytes": 1111374,
+          "format": "PNG",
+          "height": 1024,
+          "name": "grey_roof_tiles_arm.png",
+          "sha256": "cfa0cd3b562eb30dc8f68559ef73605b55be61141ea53ea33832c11bd4cbcbf3",
+          "width": 1024
+        },
+        "diff": {
+          "bytes": 596156,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "grey_roof_tiles_diff.jpg",
+          "sha256": "f61107b70cf56074c9db09384a332620c94c678ed2baabfae78029a8242e49a3",
+          "width": 1024
+        },
+        "nor": {
+          "bytes": 522186,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "grey_roof_tiles_nor.jpg",
+          "sha256": "99546fdc2978d0950a2c61fe94dbd4230bb7825944bb4e4e7ad586839fdc721d",
+          "width": 1024
+        }
+      },
+      "normal_convention": "OpenGL (+Y); preserve authored green channel on import",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "source_files": {
+        "ao": {
+          "bytes": 251878,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "grey_roof_tiles_ao.jpg",
+          "sha256": "41b2c8e7f8120082725923e8262852ce44aee90f568acc6bf08616588e9edebb",
+          "width": 1024
+        },
+        "diff": {
+          "bytes": 596156,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "grey_roof_tiles_diff.jpg",
+          "sha256": "f61107b70cf56074c9db09384a332620c94c678ed2baabfae78029a8242e49a3",
+          "width": 1024
+        },
+        "nor": {
+          "bytes": 522186,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "grey_roof_tiles_nor.jpg",
+          "sha256": "99546fdc2978d0950a2c61fe94dbd4230bb7825944bb4e4e7ad586839fdc721d",
+          "width": 1024
+        },
+        "rough": {
+          "bytes": 260780,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "grey_roof_tiles_rough.jpg",
+          "sha256": "edc3185b560a71b2b5f5f568710b8674da41becb39ca374f5e8efeca15b5794f",
+          "width": 1024
+        }
+      }
+    },
+    "medieval_blocks_03": {
+      "files": {
+        "arm": {
+          "bytes": 1181539,
+          "format": "PNG",
+          "height": 1024,
+          "name": "medieval_blocks_03_arm.png",
+          "sha256": "7fa7d38ee47ea46b339e451372319a352c7377fc577bfd88cfbe6c68a2ceffcc",
+          "width": 1024
+        },
+        "diff": {
+          "bytes": 954113,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "medieval_blocks_03_diff.jpg",
+          "sha256": "3852b4a60e0f62d2914c895f884df8d58d8d12d788851d814859dae05b7620cf",
+          "width": 1024
+        },
+        "nor": {
+          "bytes": 1352681,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "medieval_blocks_03_nor.jpg",
+          "sha256": "52350ed4b577c9fd6b03effda069181ca0ed39ee99d88b912685266f6270c943",
+          "width": 1024
+        }
+      },
+      "normal_convention": "OpenGL (+Y); preserve authored green channel on import",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "source_files": {
+        "ao": {
+          "bytes": 507517,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "medieval_blocks_03_ao.jpg",
+          "sha256": "2d1ca5693fcc8a9ce51aa1325cd6f3de90c48dd59cd19dd5d33b619799cab8f1",
+          "width": 1024
+        },
+        "diff": {
+          "bytes": 954113,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "medieval_blocks_03_diff.jpg",
+          "sha256": "3852b4a60e0f62d2914c895f884df8d58d8d12d788851d814859dae05b7620cf",
+          "width": 1024
+        },
+        "nor": {
+          "bytes": 1352681,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "medieval_blocks_03_nor.jpg",
+          "sha256": "52350ed4b577c9fd6b03effda069181ca0ed39ee99d88b912685266f6270c943",
+          "width": 1024
+        },
+        "rough": {
+          "bytes": 460951,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "medieval_blocks_03_rough.jpg",
+          "sha256": "9eba5fed68b8a705c5280a274a9d8238be89bf82fa783154b25325211d67373b",
+          "width": 1024
+        }
+      }
+    },
+    "rustic_stone_wall_02": {
+      "files": {
+        "arm": {
+          "bytes": 1382150,
+          "format": "PNG",
+          "height": 1024,
+          "name": "rustic_stone_wall_02_arm.png",
+          "sha256": "e9175e8483893a02ce0a82f6d32ae80c637aa46c6b68078f417b2202700bb568",
+          "width": 1024
+        },
+        "diff": {
+          "bytes": 794327,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "rustic_stone_wall_02_diff.jpg",
+          "sha256": "a091e04d73ddf7485d1b99a66d6cfe270e9ba36cdc26f98dbc17934427e43bc9",
+          "width": 1024
+        },
+        "nor": {
+          "bytes": 1191033,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "rustic_stone_wall_02_nor.jpg",
+          "sha256": "a7e5c96b8ba3ab3d066c673c4da9b1b7735f176ed6b6b2b9f74216fc151225f7",
+          "width": 1024
+        }
+      },
+      "normal_convention": "OpenGL (+Y); preserve authored green channel on import",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "source_files": {
+        "ao": {
+          "bytes": 688437,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "rustic_stone_wall_02_ao.jpg",
+          "sha256": "4e939ce3091d9f4ca4e1cf793d8b7f9708900622d360a20e647aae756f03b0e2",
+          "width": 1024
+        },
+        "diff": {
+          "bytes": 794327,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "rustic_stone_wall_02_diff.jpg",
+          "sha256": "a091e04d73ddf7485d1b99a66d6cfe270e9ba36cdc26f98dbc17934427e43bc9",
+          "width": 1024
+        },
+        "nor": {
+          "bytes": 1191033,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "rustic_stone_wall_02_nor.jpg",
+          "sha256": "a7e5c96b8ba3ab3d066c673c4da9b1b7735f176ed6b6b2b9f74216fc151225f7",
+          "width": 1024
+        },
+        "rough": {
+          "bytes": 517126,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "rustic_stone_wall_02_rough.jpg",
+          "sha256": "7a8fb2fd4870fc599eeed319b52382c546c3e481f7bf39c2f3d4476b9fb6a54c",
+          "width": 1024
+        }
+      }
+    },
+    "stone_pavers": {
+      "files": {
+        "arm": {
+          "bytes": 5139207,
+          "format": "PNG",
+          "height": 2048,
+          "name": "stone_pavers_arm.png",
+          "sha256": "2414641a6b451ea21217edfd0f5edc1b4e7c1bbb031575b07c89cdbcf0ecc72c",
+          "width": 2048
+        },
+        "diff": {
+          "bytes": 3202551,
+          "format": "JPEG",
+          "height": 2048,
+          "name": "stone_pavers_diff.jpg",
+          "sha256": "5f8c4ce8fcce17bc69bf82b6054c169f798a4e7820575acfc032ddb0eab19721",
+          "width": 2048
+        },
+        "nor": {
+          "bytes": 3401048,
+          "format": "JPEG",
+          "height": 2048,
+          "name": "stone_pavers_nor.jpg",
+          "sha256": "027efb1d8bac5f4116bcddcb99014c0c78432fde66f9d13aeb934e572850c244",
+          "width": 2048
+        }
+      },
+      "normal_convention": "OpenGL (+Y); preserve authored green channel on import",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "source_files": {
+        "ao": {
+          "bytes": 2470579,
+          "format": "JPEG",
+          "height": 2048,
+          "name": "stone_pavers_ao.jpg",
+          "sha256": "84ae5cf6b4dcd81a66542bfd811efec715841edddeb25b56c1fdc5ed34e11199",
+          "width": 2048
+        },
+        "diff": {
+          "bytes": 3202551,
+          "format": "JPEG",
+          "height": 2048,
+          "name": "stone_pavers_diff.jpg",
+          "sha256": "5f8c4ce8fcce17bc69bf82b6054c169f798a4e7820575acfc032ddb0eab19721",
+          "width": 2048
+        },
+        "nor": {
+          "bytes": 3401048,
+          "format": "JPEG",
+          "height": 2048,
+          "name": "stone_pavers_nor.jpg",
+          "sha256": "027efb1d8bac5f4116bcddcb99014c0c78432fde66f9d13aeb934e572850c244",
+          "width": 2048
+        },
+        "rough": {
+          "bytes": 1709287,
+          "format": "JPEG",
+          "height": 2048,
+          "name": "stone_pavers_rough.jpg",
+          "sha256": "cdb985c89cacb071ada5f5c50e9ba754c344e1bc24f484a40b6a2984c25e410e",
+          "width": 2048
+        }
+      }
+    },
+    "weathered_planks": {
+      "files": {
+        "arm": {
+          "bytes": 1069795,
+          "format": "PNG",
+          "height": 1024,
+          "name": "weathered_planks_arm.png",
+          "sha256": "d75d57c985c91bfb9b431cf86f6daaf0fe3382653511664ec4c1b0c5feb3537c",
+          "width": 1024
+        },
+        "diff": {
+          "bytes": 599581,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "weathered_planks_diff.jpg",
+          "sha256": "01c9a372cfd7a7bf471b59c2458ed3ccecc93448aebf7ba0cc5b3b5b6ed24349",
+          "width": 1024
+        },
+        "nor": {
+          "bytes": 681552,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "weathered_planks_nor.jpg",
+          "sha256": "381d298f3194ec4961b04b4912b9b6efea4b2ff7b914dac57e24c8b6b0be6a25",
+          "width": 1024
+        }
+      },
+      "normal_convention": "OpenGL (+Y); preserve authored green channel on import",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "source_files": {
+        "ao": {
+          "bytes": 594177,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "weathered_planks_ao.jpg",
+          "sha256": "a4ff0df66640229e315f75637a135622504094cf4d6d57c6cca4dacf619b1a5b",
+          "width": 1024
+        },
+        "diff": {
+          "bytes": 599581,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "weathered_planks_diff.jpg",
+          "sha256": "01c9a372cfd7a7bf471b59c2458ed3ccecc93448aebf7ba0cc5b3b5b6ed24349",
+          "width": 1024
+        },
+        "nor": {
+          "bytes": 681552,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "weathered_planks_nor.jpg",
+          "sha256": "381d298f3194ec4961b04b4912b9b6efea4b2ff7b914dac57e24c8b6b0be6a25",
+          "width": 1024
+        },
+        "rough": {
+          "bytes": 218802,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "weathered_planks_rough.jpg",
+          "sha256": "a017728183597417a350d1846a5a46db9702ee6d472a21c5da2f23015d606aa3",
+          "width": 1024
+        }
+      }
+    },
+    "wood_planks_dirt": {
+      "files": {
+        "arm": {
+          "bytes": 994438,
+          "format": "PNG",
+          "height": 1024,
+          "name": "wood_planks_dirt_arm.png",
+          "sha256": "3b4f13ee7f919b164925f41ad4ee570602d588db6dbbb521140b338b3f09a81f",
+          "width": 1024
+        },
+        "diff": {
+          "bytes": 918123,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "wood_planks_dirt_diff.jpg",
+          "sha256": "230bb4aabaebde24ead3ae593a48f8f45e93705aaf3cfdc438589bb49c2a7af3",
+          "width": 1024
+        },
+        "nor": {
+          "bytes": 515002,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "wood_planks_dirt_nor.jpg",
+          "sha256": "877bf561c0bc83a583238c5133c221026ff25052f8f567174c6b285af4b74f0e",
+          "width": 1024
+        }
+      },
+      "normal_convention": "OpenGL (+Y); preserve authored green channel on import",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "source_files": {
+        "ao": {
+          "bytes": 265900,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "wood_planks_dirt_ao.jpg",
+          "sha256": "15cafd408f6d20dd752af720c670de06831794511c4f9af7119ce41476c6ebe3",
+          "width": 1024
+        },
+        "diff": {
+          "bytes": 918123,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "wood_planks_dirt_diff.jpg",
+          "sha256": "230bb4aabaebde24ead3ae593a48f8f45e93705aaf3cfdc438589bb49c2a7af3",
+          "width": 1024
+        },
+        "nor": {
+          "bytes": 515002,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "wood_planks_dirt_nor.jpg",
+          "sha256": "877bf561c0bc83a583238c5133c221026ff25052f8f567174c6b285af4b74f0e",
+          "width": 1024
+        },
+        "rough": {
+          "bytes": 523014,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "wood_planks_dirt_rough.jpg",
+          "sha256": "f9b706729bb727d3eeab4794f18d3c4df43760d580342bf28fe8f3f09a68c5e9",
+          "width": 1024
+        }
+      }
+    },
+    "worn_tile_floor": {
+      "files": {
+        "arm": {
+          "bytes": 1607551,
+          "format": "PNG",
+          "height": 1024,
+          "name": "worn_tile_floor_arm.png",
+          "sha256": "8a2f23762754ea352136c70a2442cce397af4b8344c53830b248cac709d8f5b5",
+          "width": 1024
+        },
+        "diff": {
+          "bytes": 847890,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "worn_tile_floor_diff.jpg",
+          "sha256": "37ae54f7dc6801cff9024ef8cf5d1b9eb91055743cd3438a45dd01b4cdc9d267",
+          "width": 1024
+        },
+        "nor": {
+          "bytes": 555083,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "worn_tile_floor_nor.jpg",
+          "sha256": "8cd189cff118420e03ef841d2241de786212aa16caeba12b552eff927e06327d",
+          "width": 1024
+        }
+      },
+      "normal_convention": "OpenGL (+Y); preserve authored green channel on import",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "source_files": {
+        "ao": {
+          "bytes": 650458,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "worn_tile_floor_ao.jpg",
+          "sha256": "045058d65ffc544c038b068f565c707493066e30df3f8c511ad8d3e0677a99f7",
+          "width": 1024
+        },
+        "diff": {
+          "bytes": 847890,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "worn_tile_floor_diff.jpg",
+          "sha256": "37ae54f7dc6801cff9024ef8cf5d1b9eb91055743cd3438a45dd01b4cdc9d267",
+          "width": 1024
+        },
+        "nor": {
+          "bytes": 555083,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "worn_tile_floor_nor.jpg",
+          "sha256": "8cd189cff118420e03ef841d2241de786212aa16caeba12b552eff927e06327d",
+          "width": 1024
+        },
+        "rough": {
+          "bytes": 735655,
+          "format": "JPEG",
+          "height": 1024,
+          "name": "worn_tile_floor_rough.jpg",
+          "sha256": "92a3cfb1683507f421a699aa0a6c00a2b20ad62c1cd198486ab36555e27ec294",
+          "width": 1024
+        }
+      }
+    }
+  },
+  "schema": 1
+}

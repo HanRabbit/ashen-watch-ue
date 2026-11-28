@@ -1,0 +1,241 @@
+{
+  "before": {
+    "raw_path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/before-222117",
+    "result": "PASS opened chapel door, crossed threshold on foot, captured 8 game viewports",
+    "renderer": {
+      "viewport": "1280x720",
+      "GI": "1",
+      "reflections": "1",
+      "HWRTCapable": "1",
+      "projectRayTracing": "0",
+      "lumenHWRTSetting": "1",
+      "LumenGIAllow": "1",
+      "LumenReflectionsAllow": "1",
+      "VolumetricFog": "1",
+      "ShadowQuality": "3",
+      "AAQuality": "3",
+      "ScreenPercentage": "100.0",
+      "VSync": "0"
+    },
+    "raytracing": {
+      "runtimeHWRT": "0",
+      "basis": "project compiled without ray tracing"
+    },
+    "wall": {
+      "frames": 734,
+      "mean_ms": 20.784,
+      "p50_ms": 20.778,
+      "p95_ms": 22.79,
+      "p99_ms": 23.504,
+      "mean_fps": 48.11,
+      "one_percent_low_fps": 41.98,
+      "over_33ms": 0
+    },
+    "gpu": {
+      "frames": 734,
+      "mean_ms": 18.81,
+      "p50_ms": 18.95,
+      "p95_ms": 20.729,
+      "p99_ms": 21.55,
+      "mean_fps": 53.16,
+      "one_percent_low_fps": 45.4,
+      "over_33ms": 0
+    },
+    "per_leg_wall": {
+      "0": {
+        "frames": 251,
+        "mean_ms": 20.791,
+        "p50_ms": 20.713,
+        "p95_ms": 22.735,
+        "p99_ms": 23.753,
+        "mean_fps": 48.1,
+        "one_percent_low_fps": 41.28,
+        "over_33ms": 0
+      },
+      "1": {
+        "frames": 77,
+        "mean_ms": 21.706,
+        "p50_ms": 21.833,
+        "p95_ms": 23.082,
+        "p99_ms": 23.504,
+        "mean_fps": 46.07,
+        "one_percent_low_fps": 42.55,
+        "over_33ms": 0
+      },
+      "2": {
+        "frames": 49,
+        "mean_ms": 20.992,
+        "p50_ms": 21.002,
+        "p95_ms": 22.979,
+        "p99_ms": 23.607,
+        "mean_fps": 47.64,
+        "one_percent_low_fps": 42.36,
+        "over_33ms": 0
+      },
+      "3": {
+        "frames": 139,
+        "mean_ms": 19.579,
+        "p50_ms": 19.547,
+        "p95_ms": 20.949,
+        "p99_ms": 21.951,
+        "mean_fps": 51.07,
+        "one_percent_low_fps": 45.2,
+        "over_33ms": 0
+      },
+      "4": {
+        "frames": 139,
+        "mean_ms": 21.369,
+        "p50_ms": 21.631,
+        "p95_ms": 22.866,
+        "p99_ms": 23.165,
+        "mean_fps": 46.8,
+        "one_percent_low_fps": 42.93,
+        "over_33ms": 0
+      },
+      "5": {
+        "frames": 79,
+        "mean_ms": 20.82,
+        "p50_ms": 20.937,
+        "p95_ms": 22.965,
+        "p99_ms": 23.73,
+        "mean_fps": 48.03,
+        "one_percent_low_fps": 42.14,
+        "over_33ms": 0
+      }
+    },
+    "vsm_queue_warnings": 1,
+    "capture_sha256": {
+      "follow": "bcde5f949da6cd57cd77979a400eefa5f49060ef9e4cfe2caefb194a188bcdfe",
+      "well": "8da566322268720ff496df6a9f4dbe1cf4d041ed8a492b3a0edc43f45e442dbf",
+      "coping": "3c6aacfcc1e3bf3b265dd131f167ad57c92df12cabf767f3f5abe8c465312239",
+      "chapel": "248edc0e45aead022f9873e40b09990de1d31c86dc42e1fde48e9bcfcc630a9c",
+      "relief": "6a5fd35afd1c0bcb6726a8c596d60be68b751ae34f356464e413ea42964357aa",
+      "court": "b97dfdb847f780a4a670c081b608ab2c78eb429470a6248c7a8ae7c4095f8571"
+    }
+  },
+  "after": {
+    "raw_path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/match-software",
+    "result": "PASS opened chapel door, crossed threshold on foot, captured 8 game viewports",
+    "renderer": {
+      "viewport": "1280x720",
+      "GI": "1",
+      "reflections": "1",
+      "HWRTCapable": "1",
+      "projectRayTracing": "1",
+      "lumenHWRTSetting": "0",
+      "LumenGIAllow": "1",
+      "LumenReflectionsAllow": "1",
+      "VolumetricFog": "1",
+      "ShadowQuality": "3",
+      "AAQuality": "3",
+      "ScreenPercentage": "100.0",
+      "VSync": "0",
+      "AntiAliasingMethod": "4"
+    },
+    "raytracing": {
+      "runtimeHWRT": "0",
+      "HWRTReflections": "0",
+      "HWRTScreenProbes": "0",
+      "HWRTRadianceCache": "0",
+      "HWRTDirect": "0",
+      "HWRTShadows": "0",
+      "pinnedLODs": "0",
+      "poolMB": "400",
+      "lumenGlobalHardware": "0",
+      "shadowedChoirPolicy": "per-light; validate GPU pass",
+      "supportsInline": "1",
+      "supportsRaygen": "0"
+    },
+    "wall": {
+      "frames": 783,
+      "mean_ms": 19.501,
+      "p50_ms": 19.382,
+      "p95_ms": 21.374,
+      "p99_ms": 22.435,
+      "mean_fps": 51.28,
+      "one_percent_low_fps": 42.9,
+      "over_33ms": 0
+    },
+    "gpu": {
+      "frames": 783,
+      "mean_ms": 17.743,
+      "p50_ms": 17.681,
+      "p95_ms": 19.293,
+      "p99_ms": 19.831,
+      "mean_fps": 56.36,
+      "one_percent_low_fps": 48.58,
+      "over_33ms": 0
+    },
+    "per_leg_wall": {
+      "0": {
+        "frames": 266,
+        "mean_ms": 19.582,
+        "p50_ms": 19.443,
+        "p95_ms": 21.365,
+        "p99_ms": 22.158,
+        "mean_fps": 51.07,
+        "one_percent_low_fps": 45.06,
+        "over_33ms": 0
+      },
+      "1": {
+        "frames": 83,
+        "mean_ms": 20.277,
+        "p50_ms": 20.166,
+        "p95_ms": 22.169,
+        "p99_ms": 23.301,
+        "mean_fps": 49.32,
+        "one_percent_low_fps": 42.92,
+        "over_33ms": 0
+      },
+      "2": {
+        "frames": 51,
+        "mean_ms": 19.842,
+        "p50_ms": 19.574,
+        "p95_ms": 21.911,
+        "p99_ms": 23.93,
+        "mean_fps": 50.4,
+        "one_percent_low_fps": 41.79,
+        "over_33ms": 0
+      },
+      "3": {
+        "frames": 145,
+        "mean_ms": 18.79,
+        "p50_ms": 18.694,
+        "p95_ms": 20.391,
+        "p99_ms": 20.956,
+        "mean_fps": 53.22,
+        "one_percent_low_fps": 42.4,
+        "over_33ms": 0
+      },
+      "4": {
+        "frames": 150,
+        "mean_ms": 19.793,
+        "p50_ms": 19.826,
+        "p95_ms": 21.435,
+        "p99_ms": 22.66,
+        "mean_fps": 50.52,
+        "one_percent_low_fps": 43.82,
+        "over_33ms": 0
+      },
+      "5": {
+        "frames": 88,
+        "mean_ms": 19.004,
+        "p50_ms": 19.004,
+        "p95_ms": 20.371,
+        "p99_ms": 21.242,
+        "mean_fps": 52.62,
+        "one_percent_low_fps": 47.08,
+        "over_33ms": 0
+      }
+    },
+    "vsm_queue_warnings": 0,
+    "capture_sha256": {
+      "follow": "07d4d1f67f88b576d9dfa59f2335f9295f810838ba710d4a4b408242a0df1f4c",
+      "well": "b9ae40b949e5bc0c8a2dc333ca8220372b06ac6cb2f4882f891c1d301ebd5e8c",
+      "coping": "21349facdbbb88972a4f792545b7c4457f90f3fddcc7073363d09f227bedde47",
+      "chapel": "820e375e5a035c479a63f92574d883aecf46c808e41736d9d851a7529eeb3490",
+      "relief": "f14ac2a7d3d454c2a6dcf07c2d380b7100b95f88435846a3fab28eab839e3253",
+      "court": "4f1e545715436dde16de5c1d7074f53daa750096593f647a1873b538e52d280e"
+    }
+  }
+}

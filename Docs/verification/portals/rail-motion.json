@@ -1,0 +1,21 @@
+{
+  "frame_pairs": "688->689 through 699->700",
+  "roi_xyxy": [
+    766,
+    438,
+    1216,
+    645
+  ],
+  "before": {
+    "samples": 1084851,
+    "mean_abs_luma_8bit": 0.972,
+    "p99_abs_luma_8bit": 13.0,
+    "fraction_gt_8": 0.01894
+  },
+  "after": {
+    "samples": 1086184,
+    "mean_abs_luma_8bit": 0.399,
+    "p99_abs_luma_8bit": 2.0,
+    "fraction_gt_8": 3e-05
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "review_start": "2026-11-26T20:57:00+08:00",
+  "accepted": "2026-11-27T12:38:02+08:00",
+  "wall_seconds": 56462,
+  "sleep_seconds": 35308,
+  "awake_span_seconds": 21154,
+  "basis": "elapsed interval minus OS-recorded clamshell and low-power sleep, no sub-agent hour summation"
+}

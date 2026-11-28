@@ -1,0 +1,10 @@
+{
+  "Walk": {
+    "max_local_position_error_cm": 0.004498769279017044,
+    "max_local_rotation_error_deg": 0.03878782632967631
+  },
+  "Run": {
+    "max_local_position_error_cm": 0.0024060193628403746,
+    "max_local_rotation_error_deg": 0.055226533118997875
+  }
+}

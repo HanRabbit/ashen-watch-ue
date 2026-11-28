@@ -1,0 +1,64 @@
+{
+  "status": "ready-for-rebake",
+  "warning_fixed": "RidgeCrag ISM material usage flag",
+  "draw_slot": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Materials/model.model",
+  "draw_slot_parent": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Materials/MI_RidgeCrag_Default.MI_RidgeCrag_Default",
+  "crag_only_parent_material": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Materials/M_RidgeCrag_Default.M_RidgeCrag_Default",
+  "parent_flags": {
+    "used_with_instanced_static_meshes": true,
+    "used_with_nanite": true
+  },
+  "nanite": true,
+  "lod0_triangles": 340000,
+  "textures": {
+    "BaseColorTexture": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Textures/texture_diffuse.texture_diffuse",
+    "NormalTexture": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Textures/texture_normal.texture_normal",
+    "MetallicRoughnessTexture": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness"
+  },
+  "color_initial": {
+    "BaseColorFactor": [
+      0.66,
+      0.7,
+      0.68,
+      1.0
+    ],
+    "MetallicFactor": 0.0,
+    "RoughnessFactor": 0.82,
+    "SpecularFactor": 0.42,
+    "NormalScale": 1.1,
+    "BaseColorTexture": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Textures/texture_diffuse.texture_diffuse",
+    "NormalTexture": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Textures/texture_normal.texture_normal",
+    "MetallicRoughnessTexture": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness"
+  },
+  "intent": "multiplicative wet-stone darkening, approx 30-34% linear albedo reduction; authored moss/crack textures retained",
+  "ab_if_needed": {
+    "if_still_too_bright": {
+      "BaseColorFactor": [
+        0.58,
+        0.62,
+        0.6,
+        1.0
+      ],
+      "RoughnessFactor": 0.78
+    },
+    "if_too_dark": {
+      "BaseColorFactor": [
+        0.72,
+        0.75,
+        0.73,
+        1.0
+      ],
+      "RoughnessFactor": 0.86
+    }
+  },
+  "shared_engine_default_untouched": true,
+  "post_restart_verified": true,
+  "build_or_cook_run": false,
+  "reports": {
+    "material_fix": "Tools/cinematic_crag/generated/material-fix-report.json",
+    "material_color": "Tools/cinematic_crag/generated/material-color-report.json",
+    "post_restart_verify": "Tools/cinematic_crag/generated/material-verify-after-restart.json",
+    "albedo_preview": "Tools/cinematic_crag/generated/material-color-preview.jpg"
+  },
+  "reimport_note": "Re-run Tools/cinematic_crag/fix_ridge_crag_material.py then tune_ridge_crag_material.py after any reimport of RidgeCrag.glb"
+}

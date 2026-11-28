@@ -1,0 +1,9 @@
+# UE centimetres. New game, unmodified daylight, stationary live pawn, same camera and optics per pair.
+gate-room,205,650,165,-170,85,155,83
+gate-entry,-225,205,159,15,670,136,80
+gate-floor,125,602,135,-184,241,72,74
+gate-south,-173,300,151,67,801,196,67
+nave,1850,-1275,210,2870,-1630,210,81
+west-window,2200,-1495,625,1342,-1650,1090,58
+chapel-entry,2110,-1660,189,1400,-1620,277,82
+court-control,-720,-2310,166,795,-1370,270,82

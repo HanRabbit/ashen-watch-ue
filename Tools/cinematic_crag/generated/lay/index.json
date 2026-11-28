@@ -1,0 +1,80 @@
+[
+  {
+    "label": "p70-s22-y120-d0-o04",
+    "pitch_deg": 70.0,
+    "yaw_deg": 120.0,
+    "scale": 22.0,
+    "top_drop_m": 0.0,
+    "offset_toward_sw_m": 4.0,
+    "ue_component_location_cm": [
+      14102.556215347033,
+      9229.744597666844,
+      2603.9661079181205
+    ]
+  },
+  {
+    "label": "p80-s24-y120-d0-o04",
+    "pitch_deg": 80.0,
+    "yaw_deg": 120.0,
+    "scale": 24.0,
+    "top_drop_m": 0.0,
+    "offset_toward_sw_m": 4.0,
+    "ue_component_location_cm": [
+      14102.348981918078,
+      9229.283019297704,
+      2516.686215950347
+    ]
+  },
+  {
+    "label": "p90-s26-y120-d0-o04",
+    "pitch_deg": 90.0,
+    "yaw_deg": 120.0,
+    "scale": 26.0,
+    "top_drop_m": 0.0,
+    "offset_toward_sw_m": 4.0,
+    "ue_component_location_cm": [
+      14102.145372451525,
+      9228.82363437949,
+      2533.170476509429
+    ]
+  },
+  {
+    "label": "p90-s30-y120-d1-o06",
+    "pitch_deg": 90.0,
+    "yaw_deg": 120.0,
+    "scale": 30.0,
+    "top_drop_m": 1.0,
+    "offset_toward_sw_m": 6.0,
+    "ue_component_location_cm": [
+      13953.16579732475,
+      9094.743782868063,
+      2052.808919502593
+    ]
+  },
+  {
+    "label": "p80-s30-y240-d0-o04",
+    "pitch_deg": 80.0,
+    "yaw_deg": 240.0,
+    "scale": 30.0,
+    "top_drop_m": 0.0,
+    "offset_toward_sw_m": 4.0,
+    "ue_component_location_cm": [
+      14105.991731704455,
+      9236.000987284764,
+      1894.477429939605
+    ]
+  },
+  {
+    "label": "p80-s30-y300-d0-o04",
+    "pitch_deg": 80.0,
+    "yaw_deg": 300.0,
+    "scale": 30.0,
+    "top_drop_m": 0.0,
+    "offset_toward_sw_m": 4.0,
+    "ue_component_location_cm": [
+      14101.550661147814,
+      9238.052912943944,
+      1894.477429939605
+    ]
+  }
+]

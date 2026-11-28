@@ -1,0 +1,107 @@
+{
+  "webRevision": "a7de377916c5c39f15acfefe524a07599197eacd",
+  "build": "UE 5.8.4 / macOS arm64 Development",
+  "automation": [
+    {
+      "test": "Ashen.Playable.RealInput",
+      "state": "Success",
+      "warnings": 1,
+      "errors": 0
+    },
+    {
+      "test": "Ashen.Walk.OriginalReplay",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "test": "AshenSim.Collision.Data",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "test": "AshenSim.Collision.Movement",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "test": "AshenSim.Collision.Primitives",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "test": "AshenSim.Collision.Visibility",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "test": "AshenSim.Day.AllOriginalInteractionPoints",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "test": "AshenSim.Day.BeginEndSameFrameOrder",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "test": "AshenSim.Day.DoorsBodyBlockAndLineOfSight",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "test": "AshenSim.Day.DuskBoundaryAndSameFrameActions",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "test": "AshenSim.Day.LanternRefuelAndFixedBurns",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "test": "AshenSim.Day.SuppliesRepairConfirmation",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "test": "AshenSim.Day.TutorialBoardAndPause",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "test": "AshenSim.Level.OriginalAnchors",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "test": "AshenSim.Level.OriginalDenseParity",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "levelSamplePoints": 16021,
+  "webDayObservations": 51,
+  "walkWebFixedSteps": 1553,
+  "walkCheckpoints": 96,
+  "webBaselineTests": 72,
+  "packagedMap": "/Game/Maps/ThreePlayable",
+  "gameMode": "AshPlayMode",
+  "originalMapSha256": {
+    "ThreeOriginal": "4b0285b6f23cf6f6d71b69489a87b40079aace06245dc53a0513ec62aacc792a",
+    "Blockout": "fa2174264f24655c90c1988cc909247ff115b2da12cded7d2e65c615629f10e9"
+  }
+}

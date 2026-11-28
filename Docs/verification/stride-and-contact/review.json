@@ -1,0 +1,62 @@
+{
+  "suite": "Saved/FullMigration/report-LotjaFru/index.json",
+  "ue_automation_passed": 71,
+  "motion_checks": 51,
+  "lantern_checks": 21,
+  "same_input_replays": [
+    "Saved/MotionReview/replay-Nhuf7Cba",
+    "Saved/MotionReview/replay-SHx29Y7r"
+  ],
+  "geometry": {
+    "same_material_exact": 84,
+    "same_material_fully_covered": 336,
+    "remaining_within_rule": 0,
+    "limitation": "Same winding and same material within an opaque layer. Containment limited to exact axis planes and triangles of at least 20 square cm. Transparent renderers unchanged."
+  },
+  "packaged_sprint_clip": "AW_WardenFieldRun",
+  "archive_identity": {
+    "AshenWatch.app/Contents/MacOS/AshenWatch": {
+      "inode": 98309494,
+      "mtime_ns": 1795778067218250781,
+      "size": 440498640
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.pak": {
+      "inode": 98309522,
+      "mtime_ns": 1795778050825298958,
+      "size": 11188129
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.ucas": {
+      "inode": 98309526,
+      "mtime_ns": 1795778056942232955,
+      "size": 1076889200
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.utoc": {
+      "inode": 98309525,
+      "mtime_ns": 1795778056948076385,
+      "size": 631034
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.ucas": {
+      "inode": 98309523,
+      "mtime_ns": 1795778053437368865,
+      "size": 3355552
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.utoc": {
+      "inode": 98309524,
+      "mtime_ns": 1795778056942794248,
+      "size": 818
+    },
+    "Play-ThreePlayable.command": {
+      "inode": 97873596,
+      "mtime_ns": 1795709503543855233,
+      "size": 762
+    }
+  },
+  "wall_fixture": {
+    "checkpoint": "Tools/stride_revision/wall-checkpoint.json",
+    "views": "Tools/stride_revision/wall-views.csv",
+    "captures": [
+      "Saved/StrideReview/rear-before",
+      "Saved/StrideReview/rear-after"
+    ]
+  }
+}

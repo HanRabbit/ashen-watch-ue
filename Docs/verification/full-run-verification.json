@@ -1,0 +1,146 @@
+{
+  "baselineWebRevision": "a7de377916c5c39f15acfefe524a07599197eacd",
+  "additionalWorktreeSources": [
+    "wind chain",
+    "mud, drainage, plant contacts",
+    "gait",
+    "guide",
+    "lighting and post-processing"
+  ],
+  "engine": "Unreal Engine 5.8.4, Mac arm64 Development",
+  "gpu": "Apple M3 Max",
+  "rhi": "Metal Bindless (SM6)",
+  "ueAutomation": {
+    "report": "Saved/FullMigration/report-rDMmyxfB/index.json",
+    "passed": 58,
+    "failed": 0,
+    "tests": [
+      "Ashen.FullRun.NorthArchWindWindow",
+      "Ashen.FullRun.OriginalInputToMorningBell",
+      "Ashen.Playable.DuskDiskToLiveNight",
+      "Ashen.Playable.RealInput",
+      "Ashen.UI.EngineCanvasFontChinese",
+      "Ashen.Walk.OriginalReplay",
+      "AshenSim.Collision.Data",
+      "AshenSim.Collision.Movement",
+      "AshenSim.Collision.Primitives",
+      "AshenSim.Collision.Visibility",
+      "AshenSim.Day.AllOriginalInteractionPoints",
+      "AshenSim.Day.BeginEndSameFrameOrder",
+      "AshenSim.Day.DoorsBodyBlockAndLineOfSight",
+      "AshenSim.Day.DuskBoundaryAndSameFrameActions",
+      "AshenSim.Day.LanternRefuelAndFixedBurns",
+      "AshenSim.Day.SuppliesRepairConfirmation",
+      "AshenSim.Day.TutorialBoardAndPause",
+      "AshenSim.Ghost.DayOwnership",
+      "AshenSim.Ghost.HitEvents",
+      "AshenSim.Ghost.LightNoiseWindChain",
+      "AshenSim.Ghost.PatrolParity",
+      "AshenSim.Ghost.Reset",
+      "AshenSim.Ghost.SharedPermit",
+      "AshenSim.Level.OriginalAnchors",
+      "AshenSim.Level.OriginalDenseParity",
+      "AshenSim.Nav.Graph",
+      "AshenSim.Nav.Paths",
+      "AshenSim.Night.ChestQuestChestNoiseAndReturn",
+      "AshenSim.Night.ColdHurtAndFailureOwnership",
+      "AshenSim.Night.DawnBellDoorsNoiseAndWindIds",
+      "AshenSim.Night.DuskAdvancesIntoNight",
+      "AshenSim.Night.HearthFastForwardAndPlayed",
+      "AshenSim.Night.PlayedPauseAndHurtFlash",
+      "AshenSim.Night.StepRunOwnsClockAndGhostLifecycle",
+      "AshenSim.Night.WindChainAfterFixedTargets",
+      "AshenWatch.Atmosphere.DeterministicFireFlicker",
+      "AshenWatch.Atmosphere.PackageAssetsPresent",
+      "AshenWatch.Atmosphere.SkyEvaluationAndHandoff",
+      "AshenWatch.Atmosphere.WindChainAudioGateAndSite",
+      "AshenWatch.Checkpoint.CaptureApplyMapping",
+      "AshenWatch.Checkpoint.CompletedPersists",
+      "AshenWatch.Checkpoint.CorruptionAndVersion",
+      "AshenWatch.Checkpoint.DuskOnly",
+      "AshenWatch.Checkpoint.MemoryOnlyFallback",
+      "AshenWatch.Checkpoint.RestoreWorldPositionRepair",
+      "AshenWatch.Checkpoint.RoundTrip",
+      "AshenWatch.Checkpoint.SessionContinueRetry",
+      "AshenWatch.Checkpoint.V2Migration",
+      "AshenWatch.Checkpoint.WindChainMigrationAndFallback",
+      "AshenWatch.Film.ComponentOwnershipDefaults",
+      "AshenWatch.Film.DisplaySpaceLUT",
+      "AshenWatch.Film.LowSuppressionRestoresOwnedFields",
+      "AshenWatch.Film.PackageAssetsPresent",
+      "AshenWatch.Film.SourcePresetParity",
+      "AshenWatch.Film.SourceQualityBudgets",
+      "AshenWatch.Yard.FootprintPoolDefaults",
+      "AshenWatch.Yard.MudContactAndCoordinateMapping",
+      "AshenWatch.Yard.PackageAssetsAndTriangleBudget"
+    ]
+  },
+  "metalPIE": {
+    "report": "Saved/FullMigration/gpu-iB19tB3n/index.json",
+    "tests": [
+      {
+        "fullTestPath": "Ashen.Playable.DuskDiskToLiveNight",
+        "state": "Success",
+        "warnings": 1,
+        "errors": 0
+      },
+      {
+        "fullTestPath": "Ashen.Playable.RealInput",
+        "state": "Success",
+        "warnings": 1,
+        "errors": 0
+      }
+    ],
+    "frames": [
+      "full-run-calibrate.jpg",
+      "full-run-court.jpg",
+      "full-run-night.jpg",
+      "full-run-title.jpg",
+      "full-run-tutorial.jpg"
+    ],
+    "notes": "Real controller inputs. Each screenshot is a direct PIE viewport capture. Both scenarios used an isolated save directory."
+  },
+  "webRegression": {
+    "passed": 411,
+    "suites": 66
+  },
+  "standaloneParity": {
+    "dayObservations": 51,
+    "ghostNavParity": "passed"
+  },
+  "replay": {
+    "activeFixedSteps": 31298,
+    "verifiedIn": "Ashen.FullRun.OriginalInputToMorningBell",
+    "ending": "rung",
+    "x": 1.1995850192,
+    "z": 1.3766109619,
+    "health": 100,
+    "lanternOil": 0,
+    "wood": 3,
+    "iron": 4,
+    "playedSeconds": 521.6333333331876,
+    "nightSeconds": 360.01666666666665
+  },
+  "packagedSmoke": {
+    "buildCookRun": "success",
+    "launcher": "Saved/FullMigration/Archive/Mac/Play-ThreePlayable.command",
+    "map": "/Game/Maps/ThreePlayable",
+    "mode": "AshPlayMode",
+    "secondsRequested": 20,
+    "normalEngineShutdown": true,
+    "coreAudioInitialized": true,
+    "log": "Saved/FullMigration/packed-48ZC0Slp/stdout.log",
+    "binarySHA256": "f66338ef8541ed7f5c7b5ae798da5d07f36fe1a916476b2a20ed5ec6e6aa06f6",
+    "containerManifestSHA256": "054619b1c1346cc8313152deeb05eb7093fe5152f3953339699fab3f44494dd6"
+  },
+  "mapsSHA256": {
+    "Blockout": "fa2174264f24655c90c1988cc909247ff115b2da12cded7d2e65c615629f10e9",
+    "ThreeOriginal": "4b0285b6f23cf6f6d71b69489a87b40079aace06245dc53a0513ec62aacc792a",
+    "ThreePlayable": "94bfc06fc13ce5a5149e4d16851ed950d995c3ef824c1e3a72ba653c3e651512"
+  },
+  "limits": [
+    "VSM non-Nanite marking queue warning on Metal",
+    "no Windows cook or hardware frame-time acceptance",
+    "native approximations for Web rendering passes; no pixel equivalence claim"
+  ]
+}

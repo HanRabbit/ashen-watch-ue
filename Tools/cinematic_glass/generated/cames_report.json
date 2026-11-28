@@ -1,0 +1,130 @@
+{
+  "source": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/SourceArt/three/landmarks.glb",
+  "source_formula": {
+    "path": "/Users/han/Projects/Software/JavaScript/ashen-watch/src/render/chapelWindows.ts",
+    "sha256": "832b9438121d7e50624f1b96ae3aae0d4c76604b2e950ab94190d657659dbded",
+    "line_start": 171,
+    "required_snippets": [
+      "const size = 256",
+      "const x = (u + 0.0031 * Math.sin(tau * (2 * v + u))) * 6;",
+      "const y = (v + 0.0028 * Math.sin(tau * (u + 2 * v))) * 5;",
+      "const pane = smooth(2.8, 7.2, mm), came = 1 - pane;",
+      "mask.set([0, 255 * came, 0, 255], k);",
+      "alphaMap: texture(mask)",
+      "alphaTest: 0.42",
+      "metalness: 0.44",
+      "roughness: 0.69",
+      "normalMap"
+    ]
+  },
+  "mask": {
+    "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Tools/cinematic_glass/generated/T_AW_QuarryCames_Mask.png",
+    "channels": {
+      "r": 0,
+      "g": "source mask",
+      "b": 0,
+      "a": 255
+    },
+    "linear": true,
+    "orientation": "as_authored",
+    "rgba_sha256": "0a3520ce5a5b36376c53c803e4756971895c884e88efa0638801aff58559c921",
+    "mip_policy": {
+      "mode": "coverage_preserving_simple_average",
+      "mip_gen_settings": "TMGS_SIMPLE_AVERAGE",
+      "mip_gen_settings_cpp": "TMGS_SimpleAverage",
+      "coverage_channel": "G",
+      "coverage_threshold": 0.42,
+      "sampler_filter": "TF_TRILINEAR",
+      "quality_goal": "preserve apparent cames coverage and avoid subpixel flicker"
+    },
+    "orientation_validation": {
+      "as_authored": {
+        "base_color": {
+          "correlation": 0.8276931324237002,
+          "target_threshold": 197.66666666666666,
+          "mask_pixels": 4495,
+          "target_pixels": 3286,
+          "precision": 0.7310344827586207,
+          "recall": 1.0,
+          "iou": 0.7310344827586207
+        },
+        "packed_roughness_G": {
+          "correlation": 0.7007863430455203,
+          "target_threshold": 186.0,
+          "mask_pixels": 4495,
+          "target_pixels": 3373,
+          "precision": 0.7472747497219132,
+          "recall": 0.9958493922324341,
+          "iou": 0.744954535373697
+        },
+        "combined_correlation": 0.7642397377346103
+      },
+      "flip_y": {
+        "base_color": {
+          "correlation": 0.2845913115666943,
+          "target_threshold": 197.66666666666666,
+          "mask_pixels": 4495,
+          "target_pixels": 3286,
+          "precision": 0.26918798665183535,
+          "recall": 0.3682288496652465,
+          "iou": 0.18414244407243952
+        },
+        "packed_roughness_G": {
+          "correlation": 0.2620118616540916,
+          "target_threshold": 186.0,
+          "mask_pixels": 4495,
+          "target_pixels": 3373,
+          "precision": 0.2694104560622914,
+          "recall": 0.359027571894456,
+          "iou": 0.1819137749737119
+        },
+        "combined_correlation": 0.27330158661039294
+      }
+    },
+    "coverage": {
+      "size": [
+        256,
+        256
+      ],
+      "green_min": 0,
+      "green_max": 255,
+      "green_mean": 0.06628441904105392,
+      "nonzero_fraction": 0.0942230224609375,
+      "coverage_at_clip_0_42": 0.0685882568359375,
+      "coverage_at_clip_0_42_percent": 6.85882568359375,
+      "clip_required_green_byte": 108
+    }
+  },
+  "uv_layout": {
+    "cames_triangles": 2234,
+    "glass_triangles": 2242,
+    "matched_triangles": 2234,
+    "matched_ratio": 1.0,
+    "max_position_delta_m": 0.0030002593994140625,
+    "max_uv_delta": 0.0,
+    "uv_match": true,
+    "source_note": "cames and glass are the same 0.003 m-offset panel; UV0 is shared"
+  },
+  "source_atlas_images": {
+    "base_color_image": 6,
+    "packed_roughness_image": 5,
+    "normal_image": 4
+  },
+  "source_materials": {
+    "cames": {
+      "name": "landmarks_1",
+      "alpha_mode": "MASK",
+      "alpha_cutoff": 0.42,
+      "has_base_color_texture": false,
+      "metallic": 0.44,
+      "roughness": 0.69,
+      "normal_texture_index": 4
+    },
+    "glass": {
+      "name": "landmarks_2",
+      "alpha_mode": "BLEND",
+      "base_color_texture": 6,
+      "metallic_roughness_texture": 5
+    }
+  }
+}

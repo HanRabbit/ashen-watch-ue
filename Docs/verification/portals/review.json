@@ -1,0 +1,54 @@
+{
+  "automation_tests": 75,
+  "automation_report": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/FullMigration/report-zOfHzLfg/index.json",
+  "results": {
+    "ui-720": "PASS three watch drafts, cancel, long-night departure and pause",
+    "ui-540": "PASS three watch drafts, cancel, long-night departure and pause",
+    "old-watch": "PASS cancelled replacement preserves original dusk and Watchman difficulty",
+    "gallery": "PASS captured gallery in new game",
+    "route": "PASS continuous player camera to choir lectern via working chapel door and aisle"
+  },
+  "automation_details": [
+    "WATCH_REPLAY tier=0 bell=1 clapper_oil=208.49 peak_cold=29.35 final_hp=100.00",
+    "WATCH_REPLAY tier=1 bell=1 clapper_oil=187.70 peak_cold=37.40 final_hp=100.00",
+    "WATCH_REPLAY tier=2 bell=1 clapper_oil=166.91 peak_cold=45.45 final_hp=100.00",
+    "ASH_DOORWAY_LENS samples=3780 volume_points=18900 intrusions=0 minimum_leaf_clearance_cm=5.557 outside_boom_m=3.636"
+  ],
+  "cook_identity": {
+    "AshenWatch.app/Contents/MacOS/AshenWatch": {
+      "inode": 98364677,
+      "mtime_ns": 1795790010264936388,
+      "size": 440522592
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.pak": {
+      "inode": 98364699,
+      "mtime_ns": 1795789995112878316,
+      "size": 11188064
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.ucas": {
+      "inode": 98364703,
+      "mtime_ns": 1795790001183659134,
+      "size": 1077545136
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.utoc": {
+      "inode": 98364702,
+      "mtime_ns": 1795790001190537616,
+      "size": 631875
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.ucas": {
+      "inode": 98364700,
+      "mtime_ns": 1795789997686721827,
+      "size": 3355552
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.utoc": {
+      "inode": 98364701,
+      "mtime_ns": 1795790001184058760,
+      "size": 818
+    },
+    "Play-ThreePlayable.command": {
+      "inode": 97873596,
+      "mtime_ns": 1795709503543855233,
+      "size": 762
+    }
+  }
+}

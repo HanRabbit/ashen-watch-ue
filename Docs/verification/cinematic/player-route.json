@@ -1,0 +1,29 @@
+{
+  "input_dir": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/player-film",
+  "raw_views": 957,
+  "duration_s": 31.9,
+  "recording_fps": 30,
+  "viewport": [
+    1280,
+    720
+  ],
+  "distance_m": 51.3,
+  "door_open_frame": 402,
+  "final_player_m": [
+    27.629,
+    0.45,
+    15.5157
+  ],
+  "engine": {
+    "vsm_queue_warnings": 0,
+    "full_mounts_checked": true
+  },
+  "lantern_input_checks": {
+    "moving_raised_frames": 81,
+    "chancel_unlit_frames": 44,
+    "chancel_relit_raised_frames": 45
+  },
+  "input_index_sha256": "b2091e4207421a1022bcdf2679fce24672ec47d08b3cb53c1b92a1305d234f36",
+  "mp4_sha256": "9369f3171f701aebd804bf599ee7ab0f62aa6f2b9ecb36588d438fefb2b71045",
+  "timings": "fixed-step recording; never a frame-rate benchmark"
+}

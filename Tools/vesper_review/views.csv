@@ -1,0 +1,5 @@
+# Authored fixed centimetres; no HUD or display LUT. World camera enters the room.
+court,-720,-2310,166,795,-1370,270,82
+home,205,650,165,-170,85,155,83
+nave,1850,-1275,210,2870,-1630,210,81
+votive,2910,-1392,210,3035,-1452,210,46

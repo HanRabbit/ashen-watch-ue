@@ -1,0 +1,26 @@
+{
+  "model_job": "07f70898-ae68-450e-8bce-c4e9a6d8b65b",
+  "rig_job": "0429c230-feb4-4bfb-ad1c-1c19a1364aac",
+  "raw_pbr_sha256": "be80426a98ace327255aff823ab0645844d8b1609f689b88178f923d1fabd1c4",
+  "raw_rig_sha256": "23110f2df5649414134302b2e0039ad4888f405c78a0f173ede412a85d95b0b5",
+  "prepared_glb_sha256": "1db630f60d56a7cc466490973ba0a5cc1e4d89e5aa40460e4d7dda939d9b6e4a",
+  "skin_joints": 52,
+  "triangles": 97061,
+  "uv_vertices": 55225,
+  "cooked_source_files": {
+    "AW_VeiledWarden/Materials/M_UmberWatchcloth.uasset": "5023ae2d23b9730200c59ff61a16442b5a15dbe6785aa18742f39657caf8fbe0",
+    "AW_VeiledWarden/Materials/model.uasset": "1a3040d4215dfb8a62ebba7c4ccef47cb396b71c8dcb0bd1a79be4a170f5978a",
+    "AW_VeiledWarden/SkeletalMeshes/AW_VeiledWarden.uasset": "07213cf64664af84e4d4db170ccdad4066f012c7c7787c4e09c844f0dad422a4",
+    "AW_VeiledWarden/SkeletalMeshes/AW_VeiledWardenIdle.uasset": "179ee7607ac73062527c82deeff7838319fc18b7449df8dc2d94e6a39157daef",
+    "AW_VeiledWarden/SkeletalMeshes/AW_VeiledWardenRun.uasset": "9e4261c6e1e5623ed3a28a4f47027e0117f222594a419afc73ba5b15a4753326",
+    "AW_VeiledWarden/SkeletalMeshes/AW_VeiledWardenWalk.uasset": "4a0392e06bcdb582203b625e9b6a2d0e8715867adbea2e2176716206f70d95f3",
+    "AW_VeiledWarden/SkeletalMeshes/AW_VeiledWarden_PhysicsAsset.uasset": "4cd38a70963860cff2f5c21732f8f2a46a19f66e831df80afa48e3f9fde9d55d",
+    "AW_VeiledWarden/SkeletalMeshes/AW_VeiledWarden_Skeleton.uasset": "d0434402db380067b216f1baf12adafddf89acd4f804f81e91387678787d386f",
+    "AW_VeiledWarden/Textures/texture_diffuse.uasset": "f75f12d1b736960e6d3ecae55539c8505d9d3f4ccf2ba8b4a40815fd6f3a982a",
+    "AW_VeiledWarden/Textures/texture_metallic-texture_roughness.uasset": "ac565e19f5f057f565fe9dcc585437867252398955839d93891c1dace67e6259",
+    "AW_VeiledWarden/Textures/texture_normal.uasset": "9eae7ed898d688757229b02acf2958733caf1d4a1b655f35d9cddd767f2fa610",
+    "AW_VeiledWarden/Textures/Finish/T_WardenSeams.uasset": "77326ae91b44a75a74435fe7332e2e25c444f87044990c0c7cfd5b1f5c624cd1",
+    "AW_VeiledWarden/Textures/Finish/T_WardenTailoring.uasset": "bba784fc013694862feeb5ccf3161ab243181aadc628afbf02cf5dd25d54ee18",
+    "AW_VeiledWarden/Textures/Finish/T_WardenYarn.uasset": "dd031c0d78d7a453d29f2b036d1e598d897ed510ea55cd3afe3cadd4ebcf7e53"
+  }
+}

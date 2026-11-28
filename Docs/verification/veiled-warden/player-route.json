@@ -1,0 +1,29 @@
+{
+  "input_dir": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/WardenReview/hero-20261127-130238/final-route",
+  "raw_views": 981,
+  "duration_s": 32.7,
+  "recording_fps": 30,
+  "viewport": [
+    1280,
+    720
+  ],
+  "distance_m": 51.63,
+  "door_open_frame": 406,
+  "final_player_m": [
+    27.7036,
+    0.45,
+    15.4581
+  ],
+  "engine": {
+    "vsm_queue_warnings": 0,
+    "full_mounts_checked": true
+  },
+  "lantern_input_checks": {
+    "moving_raised_frames": 82,
+    "chancel_unlit_frames": 44,
+    "chancel_relit_raised_frames": 45
+  },
+  "input_index_sha256": "43b166cf808e5822003f7669b550cb3e5ef4769699624177caaec5995ab1c725",
+  "mp4_sha256": "c6a067aa9ee810bf4c76ea1477984a775984b380f0ca854e3c101de57a574d0b",
+  "timings": "fixed-step recording; never a frame-rate benchmark"
+}

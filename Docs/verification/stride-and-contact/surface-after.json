@@ -1,0 +1,66 @@
+{
+  "Architecture_NonOpaque": {
+    "input_faces": 56,
+    "md5": "d9137bb8096c6dbf259e81b432bf4a81",
+    "exact": 0,
+    "fully_covered": 0,
+    "removed": 0,
+    "remaining": 56
+  },
+  "Architecture_OpaqueNanite": {
+    "input_faces": 584162,
+    "md5": "6d64a21b3b5197b7653a4bcc453f9355",
+    "exact": 0,
+    "fully_covered": 0,
+    "by_slot": {},
+    "examples_cm": [],
+    "removed": 0,
+    "remaining": 584162
+  },
+  "Floors_OpaqueNanite": {
+    "input_faces": 39672,
+    "md5": "a3a4a0fed1640ddfefea4d2b9277365f",
+    "exact": 0,
+    "fully_covered": 0,
+    "by_slot": {},
+    "examples_cm": [],
+    "removed": 0,
+    "remaining": 39672
+  },
+  "Furniture_NonOpaque": {
+    "input_faces": 15603,
+    "md5": "00bd721a5929a98d1c8480fdf9d2080b",
+    "exact": 0,
+    "fully_covered": 0,
+    "removed": 0,
+    "remaining": 15603
+  },
+  "Furniture_OpaqueNanite": {
+    "input_faces": 183714,
+    "md5": "858bd6734ff56308307b654a8ac4bec5",
+    "exact": 0,
+    "fully_covered": 0,
+    "by_slot": {},
+    "examples_cm": [],
+    "removed": 0,
+    "remaining": 183714
+  },
+  "Landmarks_NonOpaque": {
+    "input_faces": 4476,
+    "md5": "7a2163c48f7a2a64b65691827decc94a",
+    "exact": 0,
+    "fully_covered": 0,
+    "removed": 0,
+    "remaining": 4476
+  },
+  "Landmarks_OpaqueNanite": {
+    "input_faces": 66742,
+    "md5": "873a5010e67ed0f2312425935a22d580",
+    "exact": 0,
+    "fully_covered": 0,
+    "by_slot": {},
+    "examples_cm": [],
+    "removed": 0,
+    "remaining": 66742
+  }
+}

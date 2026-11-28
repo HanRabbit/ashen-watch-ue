@@ -1,0 +1,33 @@
+{
+  "window": "straight run, beginning 0.4 s after Shift; both edges of each boot-ball support interval must be observed",
+  "before": {
+    "samples": 35,
+    "median_speed_mps": 3.1,
+    "median_steps_per_min": 244.98,
+    "median_step_m": 0.7592
+  },
+  "after": {
+    "samples": 35,
+    "median_speed_mps": 3.1,
+    "median_steps_per_min": 175.84,
+    "median_step_m": 1.0578,
+    "fully_observed_supports": [
+      {
+        "side": "left",
+        "frames": [
+          108,
+          114
+        ],
+        "max_planar_separation_cm": 1.239
+      },
+      {
+        "side": "right",
+        "frames": [
+          98,
+          104
+        ],
+        "max_planar_separation_cm": 1.269
+      }
+    ]
+  }
+}

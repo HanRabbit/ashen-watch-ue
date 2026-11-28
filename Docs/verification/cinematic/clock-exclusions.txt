@@ -1,0 +1,4 @@
+2026-11-26 20:59:24 +0800 Sleep               	Entering Sleep state due to 'Clamshell Sleep':TCPKeepAlive=active Using Batt (Charge:75%) 62 secs   
+2026-11-26 21:00:26 +0800 Wake                	Wake from Deep Idle [CDNVA] : due to smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty RTP.multi-touch/HID Activity Using BATT (Charge:75%)           
+2026-11-27 01:09:18 +0800 Sleep               	Entering Sleep state due to 'Low Power Sleep':TCPKeepAlive=inactive Using Batt (Charge:1%) 35246 secs
+2026-11-27 10:56:44 +0800 Wake                	Wake from Hibernate [CDNVA] : due to acattach IOPortFeatureLDCM.measurement/UserActivity Assertion Using BATT (Charge:2%)           

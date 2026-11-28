@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "status": "offline-fit-ready-for-owner-review",
+  "ue_run": false,
+  "source_glb": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/SourceArt/cinematic_dressing/RidgeCrag.glb",
+  "source_sha256": "94b7fa7af7105de9ffec1867e8f00fa6dcc2f7ee7f7adbbc250da7f2c03ec07e",
+  "source_triangles": 340000,
+  "ue_asset": "/Game/ThreePlayable/CinematicDressing/SM_RidgeCrag",
+  "ue_component_location_cm": [
+    14170.571663921986,
+    9112.092893000576,
+    2039.4013266104957
+  ],
+  "ue_scale": 53.79596727466315,
+  "ue_yaw_deg": 120.0,
+  "material_policy": "preserve the imported RidgeCrag PBR material; do not assign StoneMID",
+  "nanite_recommended": true,
+  "keep_transaction_protection": {
+    "crag_optional": true,
+    "keep_cut_requires": [
+      "SM_Stone_KeepCut",
+      "SM_Roof_KeepCut",
+      "SM_Apertures_KeepCut",
+      "SM_RidgeKeep",
+      "SM_RidgeKeepFoundation"
+    ],
+    "missing_crag_behavior": "keep transaction continues with the safe foundation visible",
+    "crag_registration_failure_behavior": "safe foundation stays visible; keep transaction continues"
+  },
+  "foundation_fallback": {
+    "asset": "/Game/ThreePlayable/DistantScenery/KeepCut/SM_RidgeKeepFoundation",
+    "triangles": 84,
+    "visible_without_crag": true,
+    "hidden_when_crag_registered": true
+  },
+  "offline_acceptance": {
+    "checks": "Tools/cinematic_crag/generated/offline-check.txt",
+    "checks_passed": "40/40",
+    "ground_crossed_ray_ratio": 1.0,
+    "max_intrusion_inside_keep_m": 1.4911759610153297,
+    "crag_world_z_m": [
+      -10.843081771065412,
+      51.54638002420533
+    ],
+    "terrain_ring_min_m": 13.35969231055514
+  },
+  "review_artifacts": {
+    "combined": "Tools/cinematic_crag/generated/RidgeCrag-offline-review.jpg",
+    "anatomy": "Tools/cinematic_crag/generated/anatomy/anatomy-sheet.jpg",
+    "composite": "Tools/cinematic_crag/generated/review/composite-sheet.jpg",
+    "keep_clean": "Tools/cinematic_crag/generated/review/keep-clean.png",
+    "ridge_clean": "Tools/cinematic_crag/generated/review/ridge-clean.png",
+    "keep_foundation_baseline": "Tools/cinematic_crag/generated/review/keep-foundation.png",
+    "ridge_foundation_baseline": "Tools/cinematic_crag/generated/review/ridge-foundation.png",
+    "top_diagnostic": "Tools/cinematic_crag/generated/review/diag-top.png"
+  },
+  "requested_next_action": "Owner reviews the offline sheet. Main thread then imports this exact GLB hash into /Game/ThreePlayable/CinematicDressing/SM_RidgeCrag, builds, and captures UE film. Do not run UE from this thread.",
+  "import_policy": "standard glTF import; preserve source pivot/orientation, no recenter"
+}

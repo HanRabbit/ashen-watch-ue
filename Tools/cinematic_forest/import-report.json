@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "source": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/SourceArt/cinematic_dressing/StormFir.glb",
+  "source_sha256": "25619e3e77b265db5aa6858df12fff2d18a9b2a3c0734ff2944de173417b4110",
+  "generation_id": "fe2412cb-eeac-459c-9d81-ec7986f10668",
+  "target": "/Game/ThreePlayable/CinematicDressing/SM_StormFir",
+  "imported": false,
+  "source_triangles": 180000,
+  "lod0_triangles": 179992,
+  "nanite": {
+    "enabled": true,
+    "keep_percent_triangles": 1.0,
+    "fallback_target": "<NaniteFallbackTarget.PERCENT_TRIANGLES: 1>",
+    "fallback_percent_triangles": 1.0,
+    "fallback_relative_error": 0.0
+  },
+  "collision": "none: StaticMeshEditorSubsystem.remove_collisions",
+  "collision_sections": null,
+  "bounds_cm": [
+    [
+      -452.7562255859375,
+      -442.8760986328125,
+      -13.4136962890625
+    ],
+    [
+      452.7562255859375,
+      443.59954833984375,
+      1250.0
+    ]
+  ],
+  "bbox_height_cm": 1263.4136962890625,
+  "height_cm": 1250.0,
+  "height_ok": false,
+  "pivot_ok": false,
+  "pivot": "trunk base center at local (0,0,0)",
+  "ism_usage": [
+    {
+      "material": "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Materials/model.model",
+      "ok": true,
+      "configured_asset": "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Materials/M_StormFir_Default.M_StormFir_Default",
+      "chain": [
+        "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Materials/model.model",
+        "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Materials/MI_StormFir_Default.MI_StormFir_Default",
+        "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Materials/M_StormFir_Default.M_StormFir_Default"
+      ],
+      "shared_base_before": false,
+      "shared_base_after": false
+    }
+  ],
+  "textures": [
+    {
+      "material": "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Materials/model.model",
+      "parameter": "BaseColorTexture",
+      "asset": "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Textures/texture_diffuse.texture_diffuse",
+      "size": [
+        2048,
+        2048
+      ],
+      "srgb": true,
+      "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+    },
+    {
+      "material": "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Materials/model.model",
+      "parameter": "NormalTexture",
+      "asset": "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Textures/texture_normal.texture_normal",
+      "size": [
+        2048,
+        2048
+      ],
+      "srgb": false,
+      "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+    },
+    {
+      "material": "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Materials/model.model",
+      "parameter": "MetallicRoughnessTexture",
+      "asset": "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+      "size": [
+        2048,
+        2048
+      ],
+      "srgb": false,
+      "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+    }
+  ],
+  "material_fix": {
+    "master": "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Materials/M_StormFir_Default.M_StormFir_Default",
+    "report": "Tools/cinematic_forest/material-fix-report.json",
+    "post_restart_verify": "Tools/cinematic_forest/material-verify-after-restart.json",
+    "same_camera_review": "Saved/CinematicReview/stormfir-material-fix-115229/review.json",
+    "root_cause": "cyan authored BaseColor plus ORM.R=1.0 metallic interpretation; normal map was bound correctly"
+  }
+}

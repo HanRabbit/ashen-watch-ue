@@ -1,0 +1,11 @@
+# Fixed centimetre cameras, direct packaged new game. None modify the time, material, lighting or exposure.
+flag-rake,-192,219,20,-105,87,4,57
+flag-cross,-87,85,54,-217,262,3,58
+spawn-flags,-119,191,111,41,74,0,61
+choir-rake,3008,-1264,189,3048,-1505,205,49
+chapel-candle,2910,-1392,210,3035,-1452,210,46
+lectern,2645,-1295,176,2978,-1475,163,52
+gate-stone,-9,722,150,-231,793,126,58
+hearth,-109,229,125,-283,443,65,67
+warden-back,-247,-69,126,0,0,91,69
+court-control,-720,-2310,166,795,-1370,270,82

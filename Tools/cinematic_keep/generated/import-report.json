@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "source_glb": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Tools/cinematic_keep/generated/SceneryKeepCut.glb",
+  "source_manifest": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Tools/cinematic_keep/generated/keep_cut_manifest.json",
+  "source_placement": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Tools/cinematic_keep/generated/ridge_keep_placement.json",
+  "ridge_keep_present": true,
+  "ridge_keep": "/Game/ThreePlayable/CinematicDressing/SM_RidgeKeep",
+  "assets": [
+    {
+      "kind": "Stone",
+      "asset": "/Game/ThreePlayable/DistantScenery/KeepCut/SM_Stone_KeepCut",
+      "triangles": 1192,
+      "source_section_triangles": 1192,
+      "bounds_cm": [
+        -10250.5,
+        -6896.1884765625,
+        412.650390625,
+        12697.5869140625,
+        -3237.929931640625,
+        4084.991943359375
+      ],
+      "material": "/Game/ThreePlayable/DistantScenery/Materials/M_AshDistantSceneryStone",
+      "nanite": {
+        "enabled": true,
+        "keep_percent_triangles": 1.0,
+        "fallback_target": "<NaniteFallbackTarget.PERCENT_TRIANGLES: 1>",
+        "fallback_percent_triangles": 1.0,
+        "fallback_relative_error": 0.0
+      }
+    },
+    {
+      "kind": "Roof",
+      "asset": "/Game/ThreePlayable/DistantScenery/KeepCut/SM_Roof_KeepCut",
+      "triangles": 224,
+      "source_section_triangles": 224,
+      "bounds_cm": [
+        6809.80078125,
+        -6478.0517578125,
+        594.2000122070312,
+        12731.4248046875,
+        -3201.3603515625,
+        2650.2001953125
+      ],
+      "material": "/Game/ThreePlayable/DistantScenery/Materials/M_AshDistantSceneryRoof",
+      "nanite": {
+        "enabled": true,
+        "keep_percent_triangles": 1.0,
+        "fallback_target": "<NaniteFallbackTarget.PERCENT_TRIANGLES: 1>",
+        "fallback_percent_triangles": 1.0,
+        "fallback_relative_error": 0.0
+      }
+    },
+    {
+      "kind": "Apertures",
+      "asset": "/Game/ThreePlayable/DistantScenery/KeepCut/SM_Apertures_KeepCut",
+      "triangles": 189,
+      "source_section_triangles": 189,
+      "bounds_cm": [
+        -9136.0,
+        -6255.34912109375,
+        613.2000122070312,
+        12325.287109375,
+        -3497.401123046875,
+        3546.99169921875
+      ],
+      "material": "/Game/ThreePlayable/DistantScenery/Materials/M_AshDistantSceneryApertures",
+      "nanite": {
+        "enabled": false,
+        "keep_percent_triangles": 1.0,
+        "fallback_target": "<NaniteFallbackTarget.AUTO: 0>",
+        "fallback_percent_triangles": 1.0,
+        "fallback_relative_error": 1.0
+      }
+    },
+    {
+      "kind": "Foundation",
+      "asset": "/Game/ThreePlayable/DistantScenery/KeepCut/SM_RidgeKeepFoundation",
+      "triangles": 84,
+      "source_section_triangles": 84,
+      "bounds_cm": [
+        -110.34719848632812,
+        -98.60833740234375,
+        -167.6217803955078,
+        110.23554992675781,
+        98.45307159423828,
+        -94.81385803222656
+      ],
+      "material": "/Game/ThreePlayable/DistantScenery/Materials/M_AshDistantSceneryStone",
+      "nanite": {
+        "enabled": true,
+        "keep_percent_triangles": 1.0,
+        "fallback_target": "<NaniteFallbackTarget.PERCENT_TRIANGLES: 1>",
+        "fallback_percent_triangles": 1.0,
+        "fallback_relative_error": 0.0
+      }
+    }
+  ]
+}

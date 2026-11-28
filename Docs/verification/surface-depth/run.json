@@ -1,0 +1,608 @@
+{
+  "run": "Saved/SurfaceReview/relief-oPBRxNdy",
+  "cameras": [
+    "flag-rake,-192,219,20,-105,87,4,57",
+    "flag-cross,-87,85,54,-217,262,3,58",
+    "spawn-flags,-119,191,111,41,74,0,61",
+    "choir-rake,3008,-1264,189,3048,-1505,205,49",
+    "chapel-candle,2910,-1392,210,3035,-1452,210,46",
+    "lectern,2645,-1295,176,2978,-1475,163,52",
+    "gate-stone,-9,722,150,-231,793,126,58",
+    "hearth,-109,229,125,-283,443,65,67",
+    "warden-back,-247,-69,126,0,0,91,69",
+    "court-control,-720,-2310,166,795,-1370,270,82"
+  ],
+  "archive_identities": [
+    {
+      "AshenWatch.app/Contents/MacOS/AshenWatch": {
+        "inode": 98246765,
+        "mtime_ns": 1795767103305115092,
+        "size": 440476304
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.pak": {
+        "inode": 98246786,
+        "mtime_ns": 1795767088274894038,
+        "size": 11187608
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.ucas": {
+        "inode": 98246790,
+        "mtime_ns": 1795767094184139222,
+        "size": 1051526336
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.utoc": {
+        "inode": 98246789,
+        "mtime_ns": 1795767094198246330,
+        "size": 616687
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.ucas": {
+        "inode": 98246787,
+        "mtime_ns": 1795767090908831549,
+        "size": 3355200
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.utoc": {
+        "inode": 98246788,
+        "mtime_ns": 1795767094184602306,
+        "size": 818
+      },
+      "Play-ThreePlayable.command": {
+        "inode": 97873596,
+        "mtime_ns": 1795709503543855233,
+        "size": 762
+      }
+    },
+    {
+      "AshenWatch.app/Contents/MacOS/AshenWatch": {
+        "inode": 98264959,
+        "mtime_ns": 1795769426327089565,
+        "size": 440477248
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.pak": {
+        "inode": 98264980,
+        "mtime_ns": 1795769411310939462,
+        "size": 11187896
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.ucas": {
+        "inode": 98264984,
+        "mtime_ns": 1795769417417107525,
+        "size": 1076168064
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.utoc": {
+        "inode": 98264983,
+        "mtime_ns": 1795769417423829290,
+        "size": 629357
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.ucas": {
+        "inode": 98264981,
+        "mtime_ns": 1795769413936912303,
+        "size": 3355200
+      },
+      "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.utoc": {
+        "inode": 98264982,
+        "mtime_ns": 1795769417417528360,
+        "size": 818
+      },
+      "Play-ThreePlayable.command": {
+        "inode": 97873596,
+        "mtime_ns": 1795709503543855233,
+        "size": 762
+      }
+    }
+  ],
+  "renderer": [
+    "viewport=1280x720",
+    "GI=1",
+    "reflections=1",
+    "HWRTCapable=1",
+    "projectRayTracing=1",
+    "lumenHWRTSetting=0",
+    "LumenGIAllow=1",
+    "LumenReflectionsAllow=1",
+    "VolumetricFog=1",
+    "ShadowQuality=3",
+    "AAQuality=3",
+    "ScreenPercentage=100.0",
+    "VSync=0",
+    "AntiAliasingMethod=4"
+  ],
+  "mesh": {
+    "unchanged_opaque_triangles": 159669,
+    "mesh_checks": {
+      "architecture_6": {
+        "replaced_triangles": 16,
+        "new_triangles": 179096,
+        "min_signed_double_area_m2": 0.0007858618628233671,
+        "min_abs_uv_jacobian": 4.1490275179967284e-05
+      },
+      "architecture_7": {
+        "replaced_triangles": 16,
+        "new_triangles": 115076,
+        "min_signed_double_area_m2": 0.0001983634865609929,
+        "min_abs_uv_jacobian": 1.9303852241137065e-05
+      },
+      "architecture_15": {
+        "replaced_triangles": 2,
+        "new_triangles": 130522,
+        "min_signed_double_area_m2": 0.00017928758461494,
+        "min_abs_uv_jacobian": 4.549154982669279e-05
+      }
+    },
+    "floor": {
+      "relief_min_max_mm": [
+        -12.0,
+        6.0
+      ],
+      "max_under_rug_and_sill_mm": 0.0,
+      "uv0_native_2m_repeat": true
+    },
+    "wardrobe_mm": {
+      "sampled_range": [
+        -2.74,
+        6.0
+      ],
+      "boot_max": 0.0
+    }
+  },
+  "mesh_import": {
+    "lod0": 584357,
+    "expected": 584363,
+    "previous_live_lod0": 159697,
+    "nanite": true,
+    "material_slots": [
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_2.architecture_2",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_3.architecture_3",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_4.architecture_4",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_5.architecture_5",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_6.architecture_6",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_7.architecture_7",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_8.architecture_8",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_9.architecture_9",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_10.architecture_10",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_11.architecture_11",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_12.architecture_12",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_13.architecture_13",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_14.architecture_14",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_15.architecture_15",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_17.architecture_17",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_18.architecture_18",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_19.architecture_19",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_22.architecture_22",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_23.architecture_23",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_24.architecture_24",
+      "/Game/ThreePlayable/NaniteBindings/ThreeOriginal/architecture/architecture/Materials/architecture_25.architecture_25"
+    ],
+    "render_asset": "/Game/ThreePlayable/Scene/Nanite/SM_AW_Scene_Architecture_OpaqueNanite.SM_AW_Scene_Architecture_OpaqueNanite"
+  },
+  "fields": {
+    "6": {
+      "source": "integrated tangent normal (constant source height rejected)",
+      "input_percentiles": [
+        -1.8771190885776317,
+        0.075243640079446,
+        1.6421189960134996
+      ]
+    },
+    "7": {
+      "source": "16-bit scan",
+      "input_percentiles": [
+        40459.59909539281,
+        52311.17201663607,
+        58095.15288313063
+      ]
+    },
+    "15": {
+      "source": "16-bit scan",
+      "input_percentiles": [
+        33912.58953451297,
+        35487.416108048346,
+        36899.39584925897
+      ]
+    }
+  },
+  "panels": [
+    {
+      "material": 6,
+      "bounds": [
+        30.5,
+        0.0,
+        -22.5,
+        30.5,
+        7.0,
+        -10.5
+      ],
+      "triangles": 34022,
+      "max_sampling_error_mm": 1.8,
+      "range_mm": [
+        -29.0,
+        13.0
+      ],
+      "percentiles_mm": [
+        -11.27,
+        -0.38,
+        9.09
+      ]
+    },
+    {
+      "material": 6,
+      "bounds": [
+        13.5,
+        0.0,
+        -11.0,
+        31.0,
+        7.0,
+        -11.0
+      ],
+      "triangles": 51310,
+      "max_sampling_error_mm": 1.799,
+      "range_mm": [
+        -29.0,
+        13.0
+      ],
+      "percentiles_mm": [
+        -11.47,
+        -0.39,
+        8.99
+      ]
+    },
+    {
+      "material": 6,
+      "bounds": [
+        13.5,
+        0.0,
+        -22.0,
+        31.0,
+        7.0,
+        -22.0
+      ],
+      "triangles": 50536,
+      "max_sampling_error_mm": 1.8,
+      "range_mm": [
+        -29.0,
+        13.0
+      ],
+      "percentiles_mm": [
+        -11.51,
+        -0.38,
+        9.17
+      ]
+    },
+    {
+      "material": 6,
+      "bounds": [
+        -2.940000057220459,
+        1.5,
+        0.0,
+        -2.940000057220459,
+        3.5,
+        8.0
+      ],
+      "triangles": 16336,
+      "max_sampling_error_mm": 1.8,
+      "range_mm": [
+        -20.0,
+        9.0
+      ],
+      "percentiles_mm": [
+        -10.47,
+        -0.31,
+        8.41
+      ]
+    },
+    {
+      "material": 6,
+      "bounds": [
+        2.940000057220459,
+        1.5,
+        0.0,
+        2.940000057220459,
+        3.5,
+        8.0
+      ],
+      "triangles": 16216,
+      "max_sampling_error_mm": 1.798,
+      "range_mm": [
+        -20.0,
+        9.0
+      ],
+      "percentiles_mm": [
+        -10.47,
+        -0.31,
+        8.41
+      ]
+    },
+    {
+      "material": 6,
+      "bounds": [
+        -3.0,
+        1.5,
+        7.940000057220459,
+        0.17000000178813934,
+        3.5,
+        7.940000057220459
+      ],
+      "triangles": 6416,
+      "max_sampling_error_mm": 1.798,
+      "range_mm": [
+        -20.0,
+        9.0
+      ],
+      "percentiles_mm": [
+        -10.1,
+        -0.29,
+        8.02
+      ]
+    },
+    {
+      "material": 6,
+      "bounds": [
+        1.0299999713897705,
+        1.5,
+        7.940000057220459,
+        3.0,
+        3.5,
+        7.940000057220459
+      ],
+      "triangles": 3870,
+      "max_sampling_error_mm": 1.797,
+      "range_mm": [
+        -20.0,
+        9.0
+      ],
+      "percentiles_mm": [
+        -9.69,
+        -0.1,
+        8.35
+      ]
+    },
+    {
+      "material": 6,
+      "bounds": [
+        0.17000000178813934,
+        3.0,
+        7.940000057220459,
+        1.0299999713897705,
+        3.5,
+        7.940000057220459
+      ],
+      "triangles": 390,
+      "max_sampling_error_mm": 1.761,
+      "range_mm": [
+        -20.0,
+        9.0
+      ],
+      "percentiles_mm": [
+        -12.49,
+        -0.54,
+        6.11
+      ]
+    },
+    {
+      "material": 7,
+      "bounds": [
+        -1.5700000524520874,
+        0.0,
+        0.0,
+        -0.800000011920929,
+        4.199999809265137,
+        0.0
+      ],
+      "triangles": 7152,
+      "max_sampling_error_mm": 1.798,
+      "range_mm": [
+        -20.0,
+        9.0
+      ],
+      "percentiles_mm": [
+        -9.18,
+        -0.09,
+        5.35
+      ]
+    },
+    {
+      "material": 7,
+      "bounds": [
+        -2.430000066757202,
+        0.0,
+        0.0,
+        -1.5700000524520874,
+        1.4299999475479126,
+        0.0
+      ],
+      "triangles": 2986,
+      "max_sampling_error_mm": 1.798,
+      "range_mm": [
+        -20.0,
+        9.0
+      ],
+      "percentiles_mm": [
+        -10.13,
+        0.0,
+        5.48
+      ]
+    },
+    {
+      "material": 7,
+      "bounds": [
+        -2.430000066757202,
+        2.869999885559082,
+        0.0,
+        -1.5700000524520874,
+        4.199999809265137,
+        0.0
+      ],
+      "triangles": 1854,
+      "max_sampling_error_mm": 1.793,
+      "range_mm": [
+        -20.0,
+        9.0
+      ],
+      "percentiles_mm": [
+        -9.84,
+        -0.09,
+        5.32
+      ]
+    },
+    {
+      "material": 7,
+      "bounds": [
+        -2.940000057220459,
+        0.05000000074505806,
+        0.0,
+        -2.940000057220459,
+        1.5,
+        8.0
+      ],
+      "triangles": 38350,
+      "max_sampling_error_mm": 1.8,
+      "range_mm": [
+        -20.0,
+        9.0
+      ],
+      "percentiles_mm": [
+        -10.97,
+        -0.37,
+        5.6
+      ]
+    },
+    {
+      "material": 7,
+      "bounds": [
+        2.940000057220459,
+        0.05000000074505806,
+        0.0,
+        2.940000057220459,
+        1.5,
+        8.0
+      ],
+      "triangles": 38138,
+      "max_sampling_error_mm": 1.799,
+      "range_mm": [
+        -20.0,
+        9.0
+      ],
+      "percentiles_mm": [
+        -10.97,
+        -0.37,
+        5.6
+      ]
+    },
+    {
+      "material": 7,
+      "bounds": [
+        -3.0,
+        0.05000000074505806,
+        7.940000057220459,
+        0.17000000178813934,
+        1.5,
+        7.940000057220459
+      ],
+      "triangles": 14142,
+      "max_sampling_error_mm": 1.798,
+      "range_mm": [
+        -20.0,
+        9.0
+      ],
+      "percentiles_mm": [
+        -10.71,
+        -0.32,
+        5.57
+      ]
+    },
+    {
+      "material": 7,
+      "bounds": [
+        1.0299999713897705,
+        0.05000000074505806,
+        7.940000057220459,
+        3.0,
+        1.5,
+        7.940000057220459
+      ],
+      "triangles": 8816,
+      "max_sampling_error_mm": 1.796,
+      "range_mm": [
+        -20.0,
+        9.0
+      ],
+      "percentiles_mm": [
+        -10.72,
+        -0.22,
+        5.49
+      ]
+    },
+    {
+      "material": 7,
+      "bounds": [
+        0.17000000178813934,
+        0.05000000074505806,
+        7.940000057220459,
+        1.0299999713897705,
+        1.4600000381469727,
+        7.940000057220459
+      ],
+      "triangles": 3638,
+      "max_sampling_error_mm": 1.8,
+      "range_mm": [
+        -20.0,
+        9.0
+      ],
+      "percentiles_mm": [
+        -10.23,
+        -0.11,
+        5.28
+      ]
+    },
+    {
+      "material": 15,
+      "bounds": [
+        -3.5,
+        0.004999999888241291,
+        0.0,
+        3.5,
+        0.004999999888241291,
+        8.5
+      ],
+      "triangles": 130522,
+      "max_sampling_error_mm": 1.1,
+      "range_mm": [
+        -12.0,
+        6.0
+      ],
+      "percentiles_mm": [
+        -4.8,
+        0.0,
+        4.08
+      ]
+    }
+  ],
+  "mounted": "ASH_ARCHITECTURE_RELIEF render_lod0=584357 visual_collision=0 original_mesh=architecture macro_bounce=1",
+  "packed_checks": {
+    "gallery": {
+      "vsm_queue_warnings": 0,
+      "full_mounts_checked": true
+    },
+    "walk": {
+      "vsm_queue_warnings": 0,
+      "full_mounts_checked": true
+    }
+  },
+  "route": "PASS opened chapel door, crossed threshold on foot, captured 8 game viewports",
+  "route_dir": "Saved/FullMigration/packed-wKu7jPW6/route",
+  "tests_passed": 69,
+  "test_report": "Saved/FullMigration/report-pIlHWINd/index.json",
+  "lantern_checks_passed": 21,
+  "lantern_fixture": "Saved/LanternReview/lantern-l2Km3N8q",
+  "bounce_check": {
+    "shot": "choir-rake",
+    "box": [
+      70,
+      124,
+      320,
+      391
+    ],
+    "before_after_display_luma_median": [
+      13.86,
+      13.93
+    ]
+  },
+  "note": "Photographs are equal crops without grading. Distances in the geometry checks describe the authored mesh, not a luminance-derived depth estimate."
+}

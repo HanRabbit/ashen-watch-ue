@@ -1,0 +1,106 @@
+[
+  {
+    "label": "s26-d10-o06-y120",
+    "scale": 26.0,
+    "top_drop_m": 1.0,
+    "offset_toward_sw_m": 6.0,
+    "yaw_deg": 120.0,
+    "ue_component_location_cm": [
+      13842.106720364174,
+      8912.29271828482,
+      3455.0567372853675
+    ],
+    "target_plateau_z_m": 49.05520406319
+  },
+  {
+    "label": "s30-d15-o08-y120",
+    "scale": 30.0,
+    "top_drop_m": 1.5,
+    "offset_toward_sw_m": 8.0,
+    "yaw_deg": 120.0,
+    "ue_component_location_cm": [
+      13676.044632648454,
+      8750.040269989177,
+      3181.908480510963
+    ],
+    "target_plateau_z_m": 48.55520406319
+  },
+  {
+    "label": "s34-d15-o08-y120",
+    "scale": 34.0,
+    "top_drop_m": 1.5,
+    "offset_toward_sw_m": 8.0,
+    "yaw_deg": 120.0,
+    "ue_component_location_cm": [
+      13658.985485080264,
+      8721.19743089539,
+      2958.7602237365577
+    ],
+    "target_plateau_z_m": 48.55520406319
+  },
+  {
+    "label": "s30-d25-o10-y120",
+    "scale": 30.0,
+    "top_drop_m": 2.5,
+    "offset_toward_sw_m": 10.0,
+    "yaw_deg": 120.0,
+    "ue_component_location_cm": [
+      13527.041692500925,
+      8616.63066078732,
+      3081.908480510963
+    ],
+    "target_plateau_z_m": 47.55520406319
+  },
+  {
+    "label": "s36-d25-o10-y120",
+    "scale": 36.0,
+    "top_drop_m": 2.5,
+    "offset_toward_sw_m": 10.0,
+    "yaw_deg": 120.0,
+    "ue_component_location_cm": [
+      13501.45297114864,
+      8573.366402146641,
+      2747.186095349355
+    ],
+    "target_plateau_z_m": 47.55520406319
+  },
+  {
+    "label": "s30-d15-o08-y180",
+    "scale": 30.0,
+    "top_drop_m": 1.5,
+    "offset_toward_sw_m": 8.0,
+    "yaw_deg": 180.0,
+    "ue_component_location_cm": [
+      13927.356171322815,
+      8747.398502883669,
+      3181.908480510963
+    ],
+    "target_plateau_z_m": 48.55520406319
+  },
+  {
+    "label": "s30-d15-o08-y240",
+    "scale": 30.0,
+    "top_drop_m": 1.5,
+    "offset_toward_sw_m": 8.0,
+    "yaw_deg": 240.0,
+    "ue_component_location_cm": [
+      14055.299778084247,
+      8963.719796087064,
+      3181.908480510963
+    ],
+    "target_plateau_z_m": 48.55520406319
+  },
+  {
+    "label": "s30-d15-o08-y300",
+    "scale": 30.0,
+    "top_drop_m": 1.5,
+    "offset_toward_sw_m": 8.0,
+    "yaw_deg": 300.0,
+    "ue_component_location_cm": [
+      13931.931846171321,
+      9182.68285639597,
+      3181.908480510963
+    ],
+    "target_plateau_z_m": 48.55520406319
+  }
+]

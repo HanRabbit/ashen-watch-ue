@@ -1,0 +1,4 @@
+# Gatehouse rear wall. Eye and target are UE world cm; warden-* uses live body axes in cm.
+warden-wall-context,-120,103,132,25,0,83,69
+lit-stone,-37,675,90,10,805,85,60
+floor-contact,-44,617,149,45,767,15,62

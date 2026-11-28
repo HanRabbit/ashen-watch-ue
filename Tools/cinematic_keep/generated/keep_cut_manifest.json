@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "source_glb": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/SourceArt/three/scenery/Scenery.glb",
+  "source_sha256": "12c8b22edb1d332cc29e8444d17c278a9ca727ce72c6fdc228f4235425be2b5d",
+  "generated_glb": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Tools/cinematic_keep/generated/SceneryKeepCut.glb",
+  "generated_glb_sha256": "1c929324dbbfd1e3939e694f90989ff7832b889659c52738897102992eb5bf2a",
+  "component_method": "coincident-position weld 0.0001 m + shared-index connected components",
+  "keep_component_gate": {
+    "min_x_gltf": 80.0,
+    "min_z_gltf": 55.0
+  },
+  "well_untouched": true,
+  "maps_untouched": [
+    "/Game/Maps/ThreeOriginal",
+    "/Game/Maps/ThreePlayable",
+    "/Game/Maps/Blockout"
+  ],
+  "keep_cluster_bounds_gltf": {
+    "min": [
+      112.3450927734375,
+      30.707231521606445,
+      77.95700073242188
+    ],
+    "max": [
+      155.59078979492188,
+      97.04499816894531,
+      115.91600036621094
+    ]
+  },
+  "keep_cluster_triangles": {
+    "removed": 2844,
+    "kept_total": 1605
+  },
+  "meshes": [
+    {
+      "kind": "Stone",
+      "source_node": "SM_Stone",
+      "source_mesh_index": 16,
+      "target_name": "SM_Stone_KeepCut",
+      "target_package": "/Game/ThreePlayable/DistantScenery/KeepCut/SM_Stone_KeepCut",
+      "base_material": "/Game/ThreePlayable/DistantScenery/Materials/M_AshDistantSceneryStone",
+      "nanite": true,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "source_triangles": 3392,
+      "kept_triangles": 1192,
+      "removed_triangles": 2200,
+      "kept_components": 61,
+      "removed_components": 112,
+      "kept_bounds_gltf": {
+        "min": [
+          -102.50499725341797,
+          4.126503944396973,
+          -68.96188354492188
+        ],
+        "max": [
+          126.97586822509766,
+          40.849918365478516,
+          -32.37929916381836
+        ]
+      },
+      "removed_bounds_gltf": {
+        "min": [
+          112.3450927734375,
+          30.707231521606445,
+          77.95700073242188
+        ],
+        "max": [
+          155.59078979492188,
+          97.04499816894531,
+          115.91600036621094
+        ]
+      }
+    },
+    {
+      "kind": "Roof",
+      "source_node": "SM_Roof",
+      "source_mesh_index": 17,
+      "target_name": "SM_Roof_KeepCut",
+      "target_package": "/Game/ThreePlayable/DistantScenery/KeepCut/SM_Roof_KeepCut",
+      "base_material": "/Game/ThreePlayable/DistantScenery/Materials/M_AshDistantSceneryRoof",
+      "nanite": true,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "source_triangles": 544,
+      "kept_triangles": 224,
+      "removed_triangles": 320,
+      "kept_components": 15,
+      "removed_components": 4,
+      "kept_bounds_gltf": {
+        "min": [
+          68.09800720214844,
+          5.942000389099121,
+          -64.780517578125
+        ],
+        "max": [
+          127.31424713134766,
+          26.50200080871582,
+          -32.01360321044922
+        ]
+      },
+      "removed_bounds_gltf": {
+        "min": [
+          112.3450927734375,
+          58.349998474121094,
+          77.95700073242188
+        ],
+        "max": [
+          155.59078979492188,
+          96.25,
+          107.30400085449219
+        ]
+      }
+    },
+    {
+      "kind": "Apertures",
+      "source_node": "SM_Apertures",
+      "source_mesh_index": 18,
+      "target_name": "SM_Apertures_KeepCut",
+      "target_package": "/Game/ThreePlayable/DistantScenery/KeepCut/SM_Apertures_KeepCut",
+      "base_material": "/Game/ThreePlayable/DistantScenery/Materials/M_AshDistantSceneryApertures",
+      "nanite": false,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "source_triangles": 513,
+      "kept_triangles": 189,
+      "removed_triangles": 324,
+      "kept_components": 21,
+      "removed_components": 36,
+      "kept_bounds_gltf": {
+        "min": [
+          -91.36000061035156,
+          6.131999969482422,
+          -62.553489685058594
+        ],
+        "max": [
+          123.25286865234375,
+          35.46991729736328,
+          -34.9740104675293
+        ]
+      },
+      "removed_bounds_gltf": {
+        "min": [
+          112.97599792480469,
+          50.20000076293945,
+          78.7760009765625
+        ],
+        "max": [
+          155.0399932861328,
+          76.5999984741211,
+          115.18800354003906
+        ]
+      }
+    }
+  ],
+  "placement": {
+    "authority": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Tools/cinematic_keep/generated/ridge_keep_placement.json",
+    "anchor_ue_cm": [
+      14400.0,
+      9500.0,
+      5005.520406318999
+    ],
+    "uniform_scale": 20.5,
+    "yaw_deg": 29.03106954005949,
+    "foundation_bottom_m": 35.17057931107871,
+    "foundation_triangles": 84
+  },
+  "cameras": {
+    "far_keep_web_sim": {
+      "position": [
+        58.0,
+        46.0,
+        -18.0
+      ],
+      "look": [
+        120.0,
+        72.0,
+        -70.0
+      ],
+      "vfov": 55.0
+    },
+    "far_keep_ue_cm": {
+      "position": [
+        5800.0,
+        1800.0,
+        4600.0
+      ],
+      "look": [
+        12000.0,
+        7000.0,
+        7200.0
+      ],
+      "rotation_deg": [
+        17.812530293224015,
+        39.98688624496419,
+        0.0
+      ],
+      "vertical_fov_deg": 55.0,
+      "horizontal_fov_deg": 85.56559011236283
+    },
+    "normal_gameplay_facing_keep": {
+      "player_start_ue_cm": [
+        0.0,
+        550.0,
+        95.0
+      ],
+      "pivot_ue_cm": [
+        0.0,
+        550.0,
+        257.0
+      ],
+      "look_ue_cm": [
+        14400.0,
+        9500.0,
+        7405.520406318999
+      ],
+      "control_rotation_deg": [
+        22.861466927142068,
+        31.862099281674784,
+        0.0
+      ],
+      "approx_over_shoulder_camera_ue_cm": [
+        -307.2598231728803,
+        450.86754673298594,
+        124.90852497971878
+      ]
+    }
+  }
+}

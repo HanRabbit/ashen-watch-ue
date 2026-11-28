@@ -1,0 +1,796 @@
+{
+  "status": "target_ready",
+  "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/SourceArt/cinematic_dressing/WatchLantern.glb",
+  "bytes": 18862220,
+  "sha256": "c65e0eee6455fdb8e78dabf08218b49b197dfbcb5427415bfd4e86548cd98a31",
+  "glb_version": 2,
+  "json_bytes": 1728,
+  "bin_bytes": 18860464,
+  "chunks": [
+    {
+      "kind": "JSON",
+      "bytes": 1728
+    },
+    {
+      "kind": "BIN",
+      "bytes": 18860464
+    }
+  ],
+  "counts": {
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 1,
+    "triangles": 180000,
+    "materials": 1,
+    "images": 3
+  },
+  "overall_bounds": {
+    "gltf_m": {
+      "min": [
+        -0.3287057876586914,
+        -0.949099600315094,
+        -0.3349137306213379
+      ],
+      "max": [
+        0.3324025869369507,
+        0.9501534104347229,
+        0.33651894330978394
+      ]
+    },
+    "ue_cm": {
+      "min": [
+        -32.87057876586914,
+        -33.49137306213379,
+        -94.9099600315094
+      ],
+      "max": [
+        33.24025869369507,
+        33.651894330978394,
+        95.01534104347229
+      ],
+      "size": [
+        66.11083745956421,
+        67.14326739311218,
+        189.9253010749817
+      ],
+      "center": [
+        0.18483996391296387,
+        0.08026063442230225,
+        0.05269050598144531
+      ]
+    }
+  },
+  "materials": [
+    {
+      "index": 0,
+      "name": "model",
+      "alpha_mode": "OPAQUE",
+      "alpha_cutoff": 0.5,
+      "double_sided": true,
+      "base_color_factor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic_factor": 1.0,
+      "roughness_factor": 1.0,
+      "emissive_factor": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissive_strength": 1.0,
+      "extensions": {},
+      "roles": {
+        "base_color": {
+          "index": 1,
+          "bytes": 4256637,
+          "sha256": "589e386339a7c21f2cb8d92a94bfcb9d583ba60af525931f050a024eb7b943a8",
+          "mime": "image/png",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGBA",
+          "alpha_min": 255,
+          "alpha_max": 255,
+          "alpha_unique_count": 1,
+          "texture_index": 1,
+          "tex_coord": 0
+        },
+        "metallic_roughness": {
+          "index": 2,
+          "bytes": 3541229,
+          "sha256": "bee59adf1039b834760e95aaa397fbed0f3c37777b1863ad6b502177ea3db343",
+          "mime": "image/png",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGBA",
+          "alpha_min": 255,
+          "alpha_max": 255,
+          "alpha_unique_count": 1,
+          "texture_index": 2,
+          "tex_coord": 0
+        },
+        "normal": {
+          "index": 0,
+          "bytes": 4621117,
+          "sha256": "0715f217fc8e5a13e60c7d2660c4651465def4ecd73981d688f3bde20f9c6f98",
+          "mime": "image/png",
+          "width": 2048,
+          "height": 2048,
+          "mode": "RGBA",
+          "alpha_min": 255,
+          "alpha_max": 255,
+          "alpha_unique_count": 1,
+          "texture_index": 0,
+          "tex_coord": 0
+        },
+        "occlusion": null,
+        "emissive": null
+      },
+      "glass_name": false,
+      "emissive_name": false,
+      "metal_name": false,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "volume": false,
+      "emissive": false
+    }
+  ],
+  "primitives": [
+    {
+      "key": "model:model:0",
+      "node_index": 0,
+      "node_name": "model",
+      "mesh_name": "model",
+      "primitive_index": 0,
+      "material_index": 0,
+      "material": "model",
+      "triangles": 180000,
+      "uv0_bounds": {
+        "min": [
+          0.0009999275207519531,
+          0.0009999871253967285
+        ],
+        "max": [
+          0.9990000128746033,
+          0.999000072479248
+        ]
+      },
+      "has_normals": true,
+      "has_tangents": false,
+      "bounds_gltf_m": {
+        "min": [
+          -0.3287057876586914,
+          -0.949099600315094,
+          -0.3349137306213379
+        ],
+        "max": [
+          0.3324025869369507,
+          0.9501534104347229,
+          0.33651894330978394
+        ]
+      },
+      "components": {
+        "count": 4,
+        "parts": [
+          {
+            "triangles": 175112,
+            "bounds_gltf_m": {
+              "min": [
+                -0.3287057876586914,
+                -0.949099600315094,
+                -0.3349137306213379
+              ],
+              "max": [
+                0.3324025869369507,
+                0.9501534104347229,
+                0.33651894330978394
+              ]
+            },
+            "center_gltf_m": [
+              0.0018483996391296387,
+              0.0005269050598144531,
+              0.0008026063442230225
+            ],
+            "top_center_gltf_m": [
+              -0.0031986677967127054,
+              0.9072883407746236,
+              0.013437748141383276
+            ],
+            "top_center_1cm_gltf_m": [
+              -0.0023387617076606527,
+              0.9448429810891458,
+              0.011600583344325113
+            ],
+            "top_center_2cm_gltf_m": [
+              -0.002511115066413894,
+              0.9394485973929193,
+              0.011871740261835136
+            ],
+            "top_tip_gltf_m": [
+              -0.0045743584632873535,
+              0.9501534104347229,
+              0.009540200233459473
+            ],
+            "bottom_center_gltf_m": [
+              0.011512736261208481,
+              -0.9118711887086801,
+              0.012307862993313072
+            ],
+            "extent_m": [
+              0.6611083745956421,
+              1.899253010749817,
+              0.6714326739311218
+            ],
+            "thinness": 0.34808862792569134,
+            "area_m2": 3.980063938971452,
+            "material": "model",
+            "part_index": 0
+          },
+          {
+            "triangles": 3388,
+            "bounds_gltf_m": {
+              "min": [
+                -0.06445515155792236,
+                -0.514197826385498,
+                -0.04614564776420593
+              ],
+              "max": [
+                0.0379471480846405,
+                -0.3505381941795349,
+                0.04179540276527405
+              ]
+            },
+            "center_gltf_m": [
+              -0.01325400173664093,
+              -0.4323680102825165,
+              -0.0021751224994659424
+            ],
+            "top_center_gltf_m": [
+              -0.046505688095655966,
+              -0.35467760945398974,
+              -0.026355492083106453
+            ],
+            "top_center_1cm_gltf_m": [
+              -0.046709880283495195,
+              -0.3553599886545519,
+              -0.026742733102671955
+            ],
+            "top_center_2cm_gltf_m": [
+              -0.04708798695675696,
+              -0.3603310250641964,
+              -0.027178807945800403
+            ],
+            "top_tip_gltf_m": [
+              -0.04624819755554199,
+              -0.3505381941795349,
+              -0.024700164794921875
+            ],
+            "bottom_center_gltf_m": [
+              0.00502756729139296,
+              -0.5099908870192214,
+              -0.005775764251554479
+            ],
+            "extent_m": [
+              0.10240229964256287,
+              0.16365963220596313,
+              0.08794105052947998
+            ],
+            "thinness": 0.5373411228176751,
+            "area_m2": 0.029116574003660876,
+            "material": "model",
+            "part_index": 1
+          },
+          {
+            "triangles": 878,
+            "bounds_gltf_m": {
+              "min": [
+                0.23382574319839478,
+                0.2589271664619446,
+                -0.20537129044532776
+              ],
+              "max": [
+                0.26781976222991943,
+                0.28005391359329224,
+                -0.15962570905685425
+              ]
+            },
+            "center_gltf_m": [
+              0.2508227527141571,
+              0.2694905400276184,
+              -0.182498499751091
+            ],
+            "top_center_gltf_m": [
+              0.24907289823218726,
+              0.2770883523184678,
+              -0.18082126503542034
+            ],
+            "top_center_1cm_gltf_m": [
+              0.2512393210025934,
+              0.2742520255308885,
+              -0.18252469297785026
+            ],
+            "top_center_2cm_gltf_m": [
+              0.25232963942045966,
+              0.27021918778528076,
+              -0.18174706606481214
+            ],
+            "top_tip_gltf_m": [
+              0.2412157654762268,
+              0.28005391359329224,
+              -0.17090633511543274
+            ],
+            "bottom_center_gltf_m": [
+              0.26029301030868635,
+              0.2616439867099929,
+              -0.17435283151138511
+            ],
+            "extent_m": [
+              0.03399401903152466,
+              0.021126747131347656,
+              0.04574558138847351
+            ],
+            "thinness": 0.46183142699484747,
+            "area_m2": 0.003462265750661668,
+            "material": "model",
+            "part_index": 2
+          },
+          {
+            "triangles": 622,
+            "bounds_gltf_m": {
+              "min": [
+                -0.2841266691684723,
+                0.25920969247817993,
+                -0.17707191407680511
+              ],
+              "max": [
+                -0.24853147566318512,
+                0.29711610078811646,
+                -0.14672218263149261
+              ]
+            },
+            "center_gltf_m": [
+              -0.2663290724158287,
+              0.2781628966331482,
+              -0.16189704835414886
+            ],
+            "top_center_gltf_m": [
+              -0.26518876024056226,
+              0.29455199744552374,
+              -0.17015284404624254
+            ],
+            "top_center_1cm_gltf_m": [
+              -0.2652823517648436,
+              0.29185058337321385,
+              -0.16924505525355715
+            ],
+            "top_center_2cm_gltf_m": [
+              -0.2668623291313077,
+              0.28699578854222646,
+              -0.16769269104011522
+            ],
+            "top_tip_gltf_m": [
+              -0.2643185555934906,
+              0.29711610078811646,
+              -0.17082664370536804
+            ],
+            "bottom_center_gltf_m": [
+              -0.275632302439402,
+              0.26158199266151144,
+              -0.15158943319446827
+            ],
+            "extent_m": [
+              0.03559519350528717,
+              0.03790640830993652,
+              0.0303497314453125
+            ],
+            "thinness": 0.8006490933449063,
+            "area_m2": 0.0022998720242945175,
+            "material": "model",
+            "part_index": 3
+          }
+        ]
+      }
+    }
+  ],
+  "candidates": {
+    "light_parts": [],
+    "wick_parts": [
+      {
+        "triangles": 3388,
+        "bounds_gltf_m": {
+          "min": [
+            -0.06445515155792236,
+            -0.514197826385498,
+            -0.04614564776420593
+          ],
+          "max": [
+            0.0379471480846405,
+            -0.3505381941795349,
+            0.04179540276527405
+          ]
+        },
+        "center_gltf_m": [
+          -0.01325400173664093,
+          -0.4323680102825165,
+          -0.0021751224994659424
+        ],
+        "top_center_gltf_m": [
+          -0.046505688095655966,
+          -0.35467760945398974,
+          -0.026355492083106453
+        ],
+        "top_center_1cm_gltf_m": [
+          -0.046709880283495195,
+          -0.3553599886545519,
+          -0.026742733102671955
+        ],
+        "top_center_2cm_gltf_m": [
+          -0.04708798695675696,
+          -0.3603310250641964,
+          -0.027178807945800403
+        ],
+        "top_tip_gltf_m": [
+          -0.04624819755554199,
+          -0.3505381941795349,
+          -0.024700164794921875
+        ],
+        "bottom_center_gltf_m": [
+          0.00502756729139296,
+          -0.5099908870192214,
+          -0.005775764251554479
+        ],
+        "extent_m": [
+          0.10240229964256287,
+          0.16365963220596313,
+          0.08794105052947998
+        ],
+        "thinness": 0.5373411228176751,
+        "area_m2": 0.029116574003660876,
+        "material": "model",
+        "part_index": 1,
+        "primitive": "model:model:0"
+      }
+    ],
+    "handle_parts": [
+      {
+        "triangles": 878,
+        "bounds_gltf_m": {
+          "min": [
+            0.23382574319839478,
+            0.2589271664619446,
+            -0.20537129044532776
+          ],
+          "max": [
+            0.26781976222991943,
+            0.28005391359329224,
+            -0.15962570905685425
+          ]
+        },
+        "center_gltf_m": [
+          0.2508227527141571,
+          0.2694905400276184,
+          -0.182498499751091
+        ],
+        "top_center_gltf_m": [
+          0.24907289823218726,
+          0.2770883523184678,
+          -0.18082126503542034
+        ],
+        "top_center_1cm_gltf_m": [
+          0.2512393210025934,
+          0.2742520255308885,
+          -0.18252469297785026
+        ],
+        "top_center_2cm_gltf_m": [
+          0.25232963942045966,
+          0.27021918778528076,
+          -0.18174706606481214
+        ],
+        "top_tip_gltf_m": [
+          0.2412157654762268,
+          0.28005391359329224,
+          -0.17090633511543274
+        ],
+        "bottom_center_gltf_m": [
+          0.26029301030868635,
+          0.2616439867099929,
+          -0.17435283151138511
+        ],
+        "extent_m": [
+          0.03399401903152466,
+          0.021126747131347656,
+          0.04574558138847351
+        ],
+        "thinness": 0.46183142699484747,
+        "area_m2": 0.003462265750661668,
+        "material": "model",
+        "part_index": 2,
+        "primitive": "model:model:0",
+        "uv0_bounds": {
+          "min": [
+            0.0009999275207519531,
+            0.0009999871253967285
+          ],
+          "max": [
+            0.9990000128746033,
+            0.999000072479248
+          ]
+        }
+      }
+    ],
+    "glass_parts": [],
+    "light_source_gltf_m": [
+      -0.046505688095655966,
+      -0.35467760945398974,
+      -0.026355492083106453
+    ],
+    "light_source_ue_cm": [
+      -4.650568809565597,
+      -2.6355492083106453,
+      -35.46776094539897
+    ],
+    "light_source_normalized_local_cm": [
+      -0.8147049386022877,
+      -0.4575794508449627,
+      -21.984744739172097
+    ],
+    "wick_tip_gltf_m": [
+      -0.04624819755554199,
+      -0.3505381941795349,
+      -0.024700164794921875
+    ],
+    "wick_tip_ue_cm": [
+      -4.624819755554199,
+      -2.4700164794921875,
+      -35.05381941795349
+    ],
+    "grip_candidate": {
+      "part_index": 0,
+      "bounds_gltf_m": {
+        "min": [
+          -0.3287057876586914,
+          -0.949099600315094,
+          -0.3349137306213379
+        ],
+        "max": [
+          0.3324025869369507,
+          0.9501534104347229,
+          0.33651894330978394
+        ]
+      },
+      "method": "top_1cm_band_of_largest_connected_shell",
+      "grip_point_gltf_m": [
+        -0.0023387617076606527,
+        0.9448429810891458,
+        0.011600583344325113
+      ],
+      "grip_point_ue_cm": [
+        -0.23387617076606526,
+        1.1600583344325113,
+        94.48429810891457
+      ],
+      "grip_point_normalized_local_cm": [
+        -0.07054834839745283,
+        0.18193219231325639,
+        -0.08947398692887631
+      ],
+      "confidence": "high_for_handle_topology"
+    },
+    "scale_plan": {
+      "native_height_cm": 189.9253010749817,
+      "recommended_target_height_cm": 32.0,
+      "recommended_ue_scale": 0.16848729378802743,
+      "runtime_reference": "AshCharactersPresentationComponent.LanternTargetHeightCm = 32 cm",
+      "target_heights_cm": {
+        "24": 0.12636547034102055,
+        "28": 0.147426382064524,
+        "32": 0.16848729378802743
+      },
+      "note": "uniform UE scale; recommended 32 cm matches the existing runtime normalization"
+    },
+    "shell_probe": {
+      "rays": 128,
+      "blocked": 59,
+      "glass_blocked": 0,
+      "open": 69,
+      "blocked_fraction": 0.4609375,
+      "hits": [
+        {
+          "direction_gltf": [
+            0.04520830426184802,
+            0.9921875,
+            0.11627628334926333
+          ],
+          "distance_m": 0.9183329129435003,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        },
+        {
+          "direction_gltf": [
+            -0.19301817240042246,
+            0.9765625,
+            -0.09523480832631934
+          ],
+          "distance_m": 0.667065093265488,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        },
+        {
+          "direction_gltf": [
+            0.26573486325149126,
+            0.9609375,
+            -0.07735698770286513
+          ],
+          "distance_m": 0.7085896648783472,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        },
+        {
+          "direction_gltf": [
+            -0.1693384430614624,
+            0.9453125,
+            0.2787629262388918
+          ],
+          "distance_m": 0.6617632250638754,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        },
+        {
+          "direction_gltf": [
+            -0.07164105709419773,
+            0.9296875,
+            -0.36131525193683134
+          ],
+          "distance_m": 0.5479683548808427,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        },
+        {
+          "direction_gltf": [
+            0.3268936164612606,
+            0.9140625,
+            0.24006313671746496
+          ],
+          "distance_m": 0.6785349113024317,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        },
+        {
+          "direction_gltf": [
+            -0.43653348768112554,
+            0.8984375,
+            0.047419117734334
+          ],
+          "distance_m": 0.56699586153206,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        },
+        {
+          "direction_gltf": [
+            0.31007033289177977,
+            0.8828125,
+            -0.35284341924447293
+          ],
+          "distance_m": 0.5771089571903611,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        },
+        {
+          "direction_gltf": [
+            0.010289959042320171,
+            0.8671875,
+            0.49787544284354635
+          ],
+          "distance_m": 0.5856007223650153,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        },
+        {
+          "direction_gltf": [
+            0.5475979471417062,
+            0.8359375,
+            0.03667402868433168
+          ],
+          "distance_m": 0.6092066079356561,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        },
+        {
+          "direction_gltf": [
+            -0.44658537440975293,
+            0.8203125,
+            0.35727987027966013
+          ],
+          "distance_m": 0.38356516882956676,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        },
+        {
+          "direction_gltf": [
+            0.09130924535013347,
+            0.8046875,
+            -0.5866350220173862
+          ],
+          "distance_m": 0.4001197784935549,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        },
+        {
+          "direction_gltf": [
+            0.57269790160831,
+            0.7578125,
+            -0.31262969842481114
+          ],
+          "distance_m": 0.4298670926703012,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        },
+        {
+          "direction_gltf": [
+            0.6429854927306633,
+            0.7109375,
+            0.28484649766436687
+          ],
+          "distance_m": 0.44610775362540295,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        },
+        {
+          "direction_gltf": [
+            -0.6316786718677623,
+            0.6484375,
+            -0.4248657012529135
+          ],
+          "distance_m": 0.25601670180236524,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        },
+        {
+          "direction_gltf": [
+            -0.7461731306626334,
+            0.4921875,
+            0.4483047221710637
+          ],
+          "distance_m": 0.25617512571783385,
+          "material": "model",
+          "blocking": true,
+          "glass_blocking": false
+        }
+      ]
+    },
+    "shell_probe_source_gltf_m": [
+      -0.046505688095655966,
+      -0.3346776094539897,
+      -0.026355492083106453
+    ],
+    "shell_probe_excluded_wick": true,
+    "glass_blocked": false,
+    "opaque_shell_blocked": true,
+    "fake_glass_suspected": false,
+    "derived_glb_needed": false,
+    "glass_materials": []
+  },
+  "render_outputs": [
+    "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Tools/cinematic_lantern/generated/WatchLantern.front.png",
+    "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Tools/cinematic_lantern/generated/WatchLantern.side.png",
+    "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Tools/cinematic_lantern/generated/WatchLantern.top.png",
+    "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Tools/cinematic_lantern/generated/WatchLantern.section.png"
+  ]
+}

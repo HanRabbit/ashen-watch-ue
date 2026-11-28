@@ -1,0 +1,74 @@
+{
+  "mesh": "/Game/ThreePlayable/CinematicDressing/SM_StormFir.SM_StormFir",
+  "triangles": 179992,
+  "nanite": true,
+  "material": "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Materials/M_StormFir_Default.M_StormFir_Default",
+  "parent_chain": [
+    "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Materials/model.model",
+    "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Materials/MI_StormFir_Default.MI_StormFir_Default",
+    "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Materials/M_StormFir_Default.M_StormFir_Default"
+  ],
+  "flags": {
+    "two_sided": true,
+    "used_with_instanced_static_meshes": true,
+    "used_with_nanite": true
+  },
+  "textures": {
+    "BaseColorTexture": "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Textures/texture_diffuse.texture_diffuse",
+    "NormalTexture": "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Textures/texture_normal.texture_normal",
+    "MetallicRoughnessTexture": "/Game/ThreePlayable/CinematicDressing/Source/StormFir/StormFir/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness"
+  },
+  "outputs": {
+    "base": "MaterialExpressionCustom",
+    "normal": "MaterialExpressionTextureSampleParameter2D",
+    "roughness": "MaterialExpressionCustom",
+    "metallic": 0.0,
+    "specular": 0.05999999865889549
+  },
+  "expression_classes": [
+    "MaterialExpressionTextureObjectParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionTextureObjectParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionVectorParameter",
+    "MaterialExpressionVectorParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionTextureObjectParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionTextureObjectParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionVectorParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionVectorParameter",
+    "MaterialExpressionVectorParameter",
+    "MaterialExpressionVectorParameter",
+    "MaterialExpressionVectorParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionTextureObjectParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionVectorParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionVectorParameter",
+    "MaterialExpressionTextureObjectParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionScalarParameter",
+    "MaterialExpressionTextureCoordinate",
+    "MaterialExpressionTextureSampleParameter2D",
+    "MaterialExpressionTextureSampleParameter2D",
+    "MaterialExpressionTextureSampleParameter2D",
+    "MaterialExpressionCustom",
+    "MaterialExpressionComponentMask",
+    "MaterialExpressionCustom",
+    "MaterialExpressionConstant",
+    "MaterialExpressionConstant"
+  ],
+  "shared_interchange_flags": {
+    "used_with_instanced_static_meshes": false,
+    "used_with_nanite": false
+  },
+  "post_restart": true
+}

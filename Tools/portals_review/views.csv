@@ -1,0 +1,5 @@
+# UE world cm. Fixed views keep player-camera obstruction unrelated to material A/B.
+chapel-steps,930,-1682,155,1240,-1654,48,57
+chapel-pews,1930,-1625,173,2275,-1450,119,62
+chapel-pew-seam,2082,-1640,145,2218,-1460,118,51
+gatehouse-reveal,-90,225,154,4,-38,137,67

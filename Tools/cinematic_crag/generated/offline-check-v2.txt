@@ -1,0 +1,30 @@
+PASS real RidgeCrag.glb is present
+PASS V2 has four reviewed real-crag instances
+PASS asset path is exact
+PASS all-instance failure gate is documented
+PASS runtime owns the V2 instance table
+PASS runtime instance a matches reviewed transform
+PASS runtime instance b matches reviewed transform
+PASS runtime instance c matches reviewed transform
+PASS runtime instance d matches reviewed transform
+PASS runtime instance e matches reviewed transform
+PASS runtime instance f matches reviewed transform
+PASS runtime instance g matches reviewed transform
+PASS material A/B cvar exists
+PASS A/B stone MID is isolated
+PASS default A/B path preserves imported PBR
+PASS B path uses existing distant layer density parameter
+PASS crag cannot veto bKeepCutReady
+PASS safe foundation + keep remain prerequisites
+PASS foundation hidden only after all V2 instances register
+PASS V2 instance failure keeps safe foundation visible
+PASS instances use stable world-space transforms
+PASS B material is opt-in
+PASS V2 uses one instanced component
+PASS A/B stone MID receives live atmosphere refresh
+PASS review artifact: Tools/cinematic_crag/generated/buttress/v2-review.jpg
+PASS review artifact: Tools/cinematic_crag/generated/buttress/v2-keep.png
+PASS review artifact: Tools/cinematic_crag/generated/buttress/v2-ridge.png
+PASS review artifact: Tools/cinematic_crag/generated/buttress/ridge_crag_v2_placement.json
+
+28/28 checks passed

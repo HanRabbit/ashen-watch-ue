@@ -1,0 +1,62 @@
+{
+  "Walk": {
+    "before": {
+      "hip_bob_cm": 7.22,
+      "head_bob_cm": 7.1,
+      "ForeArm_fore_aft_span_cm": 22.78,
+      "ForeArm_lateral_offset_cm": 27.7,
+      "ForeArm_height_span_cm": 6.68,
+      "Hand_fore_aft_span_cm": 46.05,
+      "Hand_lateral_offset_cm": 28.61,
+      "Hand_height_span_cm": 15.88,
+      "Foot_fore_aft_span_cm": 79.49,
+      "Foot_lateral_offset_cm": 14.05,
+      "Foot_height_span_cm": 14.13
+    },
+    "after": {
+      "hip_bob_cm": 4.33,
+      "head_bob_cm": 4.25,
+      "ForeArm_fore_aft_span_cm": 12.22,
+      "ForeArm_lateral_offset_cm": 25.84,
+      "ForeArm_height_span_cm": 4.12,
+      "Hand_fore_aft_span_cm": 22.93,
+      "Hand_lateral_offset_cm": 27.95,
+      "Hand_height_span_cm": 5.63,
+      "Foot_fore_aft_span_cm": 68.32,
+      "Foot_lateral_offset_cm": 14.05,
+      "Foot_height_span_cm": 11.7
+    },
+    "stance_ankle_max_height_change_cm": 0.0,
+    "stance_travel_factor": 0.86
+  },
+  "Run": {
+    "before": {
+      "hip_bob_cm": 6.99,
+      "head_bob_cm": 7.28,
+      "ForeArm_fore_aft_span_cm": 6.44,
+      "ForeArm_lateral_offset_cm": 31.95,
+      "ForeArm_height_span_cm": 6.89,
+      "Hand_fore_aft_span_cm": 5.63,
+      "Hand_lateral_offset_cm": 27.56,
+      "Hand_height_span_cm": 4.46,
+      "Foot_fore_aft_span_cm": 73.62,
+      "Foot_lateral_offset_cm": 12.25,
+      "Foot_height_span_cm": 19.19
+    },
+    "after": {
+      "hip_bob_cm": 4.68,
+      "head_bob_cm": 4.89,
+      "ForeArm_fore_aft_span_cm": 17.95,
+      "ForeArm_lateral_offset_cm": 25.58,
+      "ForeArm_height_span_cm": 6.24,
+      "Hand_fore_aft_span_cm": 21.33,
+      "Hand_lateral_offset_cm": 24.33,
+      "Hand_height_span_cm": 5.77,
+      "Foot_fore_aft_span_cm": 67.72,
+      "Foot_lateral_offset_cm": 12.25,
+      "Foot_height_span_cm": 15.25
+    },
+    "stance_ankle_max_height_change_cm": 0.0,
+    "stance_travel_factor": 0.92
+  }
+}

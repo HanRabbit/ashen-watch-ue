@@ -1,0 +1,11 @@
+{
+  "capture": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046",
+  "sources_sha256": {
+    "extra/crest-parapet.png": "20e5f054af1386af8c63b93a041b015c27261ed5171a2775f41fee5795c9fcfe",
+    "gallery/well.png": "fe35b785c70a68ae52aa3e27d655a8d8ae03b81cc84e85102ee2663d5bfe532e",
+    "gallery/relief.png": "f8b14a1afc6299ddabe3e1dca67cc035051dc00a5174eb4655417deeede455cf",
+    "gallery/nave.png": "a7088254169a4d79087d64e232047947ce35cbf9aa29940467d7cea76154151a",
+    "extra/choir-hanging.png": "2e4010cbe1d079116bab65de33bd54b34e6a7caf2a0d5473f11363c47e916a53",
+    "player-film/walk-film/frames/00718.png": "232ed135c7a76e774aa24497f15bb4ac2b088e33f11b66d58f066e1a04d80e8c"
+  }
+}

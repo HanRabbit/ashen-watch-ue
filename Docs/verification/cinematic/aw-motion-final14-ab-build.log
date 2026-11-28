@@ -1,0 +1,11 @@
+Rendering: /opt/homebrew/bin/ffmpeg -hide_banner -loglevel warning -y -framerate 30 -start_number 0 -i /var/folders/4d/c0qjyzk95hb3zkl8yr6f1ysr0000gn/T/aw-ab-film-hdiutu39/before_frames/%06d.png -framerate 30 -start_number 0 -i /var/folders/4d/c0qjyzk95hb3zkl8yr6f1ysr0000gn/T/aw-ab-film-hdiutu39/after_frames/%06d.png -framerate 30 -start_number 0 -i /var/folders/4d/c0qjyzk95hb3zkl8yr6f1ysr0000gn/T/aw-ab-film-hdiutu39/hud/%06d.png -filter_complex [0:v]fps=30,scale=960:540:force_original_aspect_ratio=decrease,pad=960:540:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1[left];[1:v]fps=30,scale=960:540:force_original_aspect_ratio=decrease,pad=960:540:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1[right];[left][right]hstack=inputs=2[base];[2:v]format=rgba[hud];[base][hud]overlay=0:0:format=auto:shortest=1,format=yuv420p[v] -map [v] -frames:v 336 -r 30 -an -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p -movflags +faststart /tmp/aw-motion-final14-ab/ab_motion.mp4
+{
+  "status": "ok",
+  "video": "/tmp/aw-motion-final14-ab/ab_motion.mp4",
+  "frames": 336,
+  "timeline": "/tmp/aw-motion-final14-ab/ab_timeline.csv",
+  "manifest": "/tmp/aw-motion-final14-ab/ab_motion_manifest.json",
+  "hud": "all",
+  "before_holds": 101,
+  "after_holds": 0
+}

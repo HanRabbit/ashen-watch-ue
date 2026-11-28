@@ -1,0 +1,16 @@
+{
+  "width": 512,
+  "height": 704,
+  "court": {
+    "x0": -10.5,
+    "z0": 0,
+    "x1": 10.5,
+    "z1": 29
+  },
+  "hitTexels": 16941,
+  "texelMetres": [
+    0.041015625,
+    0.041193181818181816
+  ],
+  "bitOrder": "index = zIndex * width + xIndex; bit = 1 << (index & 7)"
+}

@@ -1,0 +1,361 @@
+{
+  "authored_gatehouse_bindings": 1,
+  "distinct_generated_mis": 32,
+  "generator_binding_rows": 33,
+  "manifest_sha256": "6dc22494ac3839e9aa68e74e9c296eb757e864ad174a481054fed3f3e8220461",
+  "materials": [
+    {
+      "authored_repeat_m": 1.92308,
+      "grade": "rubble",
+      "mi": "MI_AW_Scene_Arch03_Rubble",
+      "scan": "castle_wall",
+      "target_repeat_m": 2.4,
+      "uv_negative_triangles": 0,
+      "uv_positive_triangles": 1176,
+      "uv_scale": 0.80128
+    },
+    {
+      "authored_repeat_m": 2.2,
+      "grade": "rubble",
+      "mi": "MI_AW_Scene_Arch04_RubbleAlt",
+      "scan": "rustic_stone",
+      "target_repeat_m": 2.4,
+      "uv_negative_triangles": 10132,
+      "uv_positive_triangles": 18424,
+      "uv_scale": 0.91667
+    },
+    {
+      "authored_repeat_m": 4.5,
+      "grade": "ashlar",
+      "mi": "MI_AW_Scene_Arch06_Ashlar",
+      "scan": "medieval_blocks",
+      "target_repeat_m": 4.0,
+      "uv_negative_triangles": 220,
+      "uv_positive_triangles": 1164,
+      "uv_scale": 1.125
+    },
+    {
+      "authored_repeat_m": 4.5,
+      "grade": "rough",
+      "mi": "MI_AW_Scene_Arch07_RoughStone",
+      "scan": "rustic_stone",
+      "target_repeat_m": 2.0,
+      "uv_negative_triangles": 1608,
+      "uv_positive_triangles": 2408,
+      "uv_scale": 2.25
+    },
+    {
+      "authored_repeat_m": 2.5,
+      "grade": "trim",
+      "mi": "MI_AW_Scene_Arch08_Trim",
+      "scan": "stone_pavers",
+      "target_repeat_m": 2.0,
+      "uv_negative_triangles": 1893,
+      "uv_positive_triangles": 3940,
+      "uv_scale": 1.25
+    },
+    {
+      "authored_repeat_m": 3.6,
+      "grade": "cobble",
+      "mi": "MI_AW_Scene_Arch09_Cobble",
+      "scan": "cobblestone",
+      "target_repeat_m": 1.6,
+      "uv_negative_triangles": 29,
+      "uv_positive_triangles": 49,
+      "uv_scale": 2.25
+    },
+    {
+      "authored_repeat_m": 1.31558,
+      "grade": "earth",
+      "mi": "MI_AW_Scene_Arch10_Earth",
+      "scan": "mud_leaves",
+      "target_repeat_m": 1.3,
+      "uv_negative_triangles": 94,
+      "uv_positive_triangles": 9364,
+      "uv_scale": 1.01198
+    },
+    {
+      "authored_repeat_m": 11.75149,
+      "grade": "flag",
+      "mi": "MI_AW_Scene_Arch11_Flag",
+      "scan": "monastery_floor",
+      "target_repeat_m": 3.0,
+      "uv_negative_triangles": 0,
+      "uv_positive_triangles": 6283,
+      "uv_scale": 3.91716
+    },
+    {
+      "authored_repeat_m": 1.0,
+      "grade": "oak",
+      "mi": "MI_AW_Scene_Arch17_Oak",
+      "scan": "dirty_planks",
+      "target_repeat_m": 1.6,
+      "uv_negative_triangles": 444,
+      "uv_positive_triangles": 1640,
+      "uv_scale": 0.625
+    },
+    {
+      "authored_repeat_m": 1.2,
+      "grade": "cobble",
+      "mi": "MI_AW_Scene_Arch18_CobbleAlt",
+      "scan": "stone_pavers",
+      "target_repeat_m": 1.6,
+      "uv_negative_triangles": 0,
+      "uv_positive_triangles": 12,
+      "uv_scale": 0.75
+    },
+    {
+      "authored_repeat_m": 0.30005,
+      "grade": "slate",
+      "mi": "MI_AW_Scene_Arch22_Slate",
+      "scan": "roof_slates",
+      "target_repeat_m": 1.6,
+      "uv_negative_triangles": 10850,
+      "uv_positive_triangles": 3297,
+      "uv_scale": 0.18753
+    },
+    {
+      "authored_repeat_m": 1.2,
+      "grade": "rubble",
+      "mi": "MI_AW_Scene_Floor00_Rubble",
+      "scan": "castle_wall",
+      "target_repeat_m": 2.4,
+      "uv_negative_triangles": 1258,
+      "uv_positive_triangles": 3250,
+      "uv_scale": 0.5
+    },
+    {
+      "authored_repeat_m": 1.5,
+      "grade": "oak",
+      "mi": "MI_AW_Scene_Floor02_Oak",
+      "scan": "dirty_planks",
+      "target_repeat_m": 1.6,
+      "uv_negative_triangles": 6346,
+      "uv_positive_triangles": 1890,
+      "uv_scale": 0.9375
+    },
+    {
+      "authored_repeat_m": 2.3,
+      "grade": "rough",
+      "mi": "MI_AW_Scene_Floor03_RoughStone",
+      "scan": "rustic_stone",
+      "target_repeat_m": 2.0,
+      "uv_negative_triangles": 318,
+      "uv_positive_triangles": 302,
+      "uv_scale": 1.15
+    },
+    {
+      "authored_repeat_m": 2.0,
+      "grade": "ashlar",
+      "mi": "MI_AW_Scene_Floor04_Ashlar",
+      "scan": "medieval_blocks",
+      "target_repeat_m": 4.0,
+      "uv_negative_triangles": 116,
+      "uv_positive_triangles": 400,
+      "uv_scale": 0.5
+    },
+    {
+      "authored_repeat_m": 1.2,
+      "grade": "oak_alt",
+      "mi": "MI_AW_Scene_Floor05_OakAlt",
+      "scan": "weathered_planks",
+      "target_repeat_m": 1.5,
+      "uv_negative_triangles": 324,
+      "uv_positive_triangles": 460,
+      "uv_scale": 0.8
+    },
+    {
+      "authored_repeat_m": 2.0,
+      "grade": "interior",
+      "mi": "MI_AW_Scene_Floor06_InteriorStone",
+      "scan": "worn_tile",
+      "target_repeat_m": 2.0,
+      "uv_negative_triangles": 0,
+      "uv_positive_triangles": 48,
+      "uv_scale": 1.0
+    },
+    {
+      "authored_repeat_m": 2.0,
+      "grade": "rubble",
+      "mi": "MI_AW_Scene_Floor07_RubbleAlt",
+      "scan": "rustic_stone",
+      "target_repeat_m": 2.4,
+      "uv_negative_triangles": 0,
+      "uv_positive_triangles": 80,
+      "uv_scale": 0.83333
+    },
+    {
+      "authored_repeat_m": 2.47214,
+      "grade": "trim",
+      "mi": "MI_AW_Scene_Floor08_Trim",
+      "scan": "stone_pavers",
+      "target_repeat_m": 2.0,
+      "uv_negative_triangles": 133,
+      "uv_positive_triangles": 163,
+      "uv_scale": 1.23607
+    },
+    {
+      "authored_repeat_m": 1.58781,
+      "grade": "oak_alt",
+      "mi": "MI_AW_Scene_Floor09_OakWorn",
+      "scan": "weathered_planks",
+      "target_repeat_m": 1.5,
+      "uv_negative_triangles": 5508,
+      "uv_positive_triangles": 684,
+      "uv_scale": 1.05854
+    },
+    {
+      "authored_repeat_m": 2.0,
+      "grade": "rubble",
+      "mi": "MI_AW_Scene_Landmark00_Rubble",
+      "scan": "castle_wall",
+      "target_repeat_m": 2.4,
+      "uv_negative_triangles": 17089,
+      "uv_positive_triangles": 33195,
+      "uv_scale": 0.83333
+    },
+    {
+      "authored_repeat_m": 2.0,
+      "grade": "ashlar",
+      "mi": "MI_AW_Scene_Landmark04_Ashlar",
+      "scan": "medieval_blocks",
+      "target_repeat_m": 4.0,
+      "uv_negative_triangles": 1117,
+      "uv_positive_triangles": 887,
+      "uv_scale": 0.5
+    },
+    {
+      "authored_repeat_m": 2.0,
+      "grade": "rough",
+      "mi": "MI_AW_Scene_Landmark05_RoughStone",
+      "scan": "rustic_stone",
+      "target_repeat_m": 2.0,
+      "uv_negative_triangles": 89,
+      "uv_positive_triangles": 1215,
+      "uv_scale": 1.0
+    },
+    {
+      "authored_repeat_m": 4.0,
+      "grade": "oak",
+      "mi": "MI_AW_Scene_Landmark06_Oak",
+      "scan": "dirty_planks",
+      "target_repeat_m": 1.6,
+      "uv_negative_triangles": 29,
+      "uv_positive_triangles": 43,
+      "uv_scale": 2.5
+    },
+    {
+      "authored_repeat_m": 1.2,
+      "grade": "cobble",
+      "mi": "MI_AW_Scene_Landmark07_Cobble",
+      "scan": "cobblestone",
+      "target_repeat_m": 1.6,
+      "uv_negative_triangles": 17,
+      "uv_positive_triangles": 51,
+      "uv_scale": 0.75
+    },
+    {
+      "authored_repeat_m": 1.0,
+      "grade": "oak_alt",
+      "mi": "MI_AW_Scene_Landmark08_OakAlt",
+      "scan": "weathered_planks",
+      "target_repeat_m": 1.5,
+      "uv_negative_triangles": 0,
+      "uv_positive_triangles": 60,
+      "uv_scale": 0.66667
+    },
+    {
+      "authored_repeat_m": 2.46749,
+      "grade": "rubble",
+      "mi": "MI_AW_Scene_Well00_Rubble",
+      "scan": "castle_wall",
+      "target_repeat_m": 2.4,
+      "uv_negative_triangles": 1740,
+      "uv_positive_triangles": 1740,
+      "uv_scale": 1.02812
+    },
+    {
+      "authored_repeat_m": 0.73185,
+      "grade": "rough",
+      "mi": "MI_AW_Scene_Well01_RoughStone",
+      "scan": "rustic_stone",
+      "target_repeat_m": 1.2,
+      "uv_negative_triangles": 0,
+      "uv_positive_triangles": 144,
+      "uv_scale": 0.60988
+    },
+    {
+      "authored_repeat_m": 1.96077,
+      "grade": "oak",
+      "mi": "MI_AW_Scene_Well03_Oak",
+      "scan": "dirty_planks",
+      "target_repeat_m": 1.6,
+      "uv_negative_triangles": 770,
+      "uv_positive_triangles": 726,
+      "uv_scale": 1.22548
+    },
+    {
+      "authored_repeat_m": 3.15761,
+      "grade": "slate",
+      "mi": "MI_AW_Scene_Well05_Roof",
+      "scan": "grey_roof",
+      "target_repeat_m": 1.6,
+      "uv_negative_triangles": 1540,
+      "uv_positive_triangles": 1540,
+      "uv_scale": 1.9735
+    },
+    {
+      "authored_repeat_m": 2.0,
+      "grade": "oak_door",
+      "mi": "MI_AW_Scene_Door_GatehouseOak",
+      "scan": "medieval_wood",
+      "target_repeat_m": 1.6,
+      "uv_negative_triangles": 29,
+      "uv_positive_triangles": 43,
+      "uv_scale": 1.25
+    },
+    {
+      "authored_repeat_m": 2.9412,
+      "grade": "oak_door",
+      "mi": "MI_AW_Scene_Door_ChapelOak",
+      "scan": "medieval_wood",
+      "target_repeat_m": 1.6,
+      "uv_negative_triangles": 768,
+      "uv_positive_triangles": 808,
+      "uv_scale": 1.83825
+    },
+    {
+      "authored_repeat_m": 2.9412,
+      "grade": "oak_door",
+      "mi": "MI_AW_Scene_Door_ChapelOak",
+      "scan": "medieval_wood",
+      "target_repeat_m": 1.6,
+      "uv_negative_triangles": 768,
+      "uv_positive_triangles": 808,
+      "uv_scale": 1.83825
+    }
+  ],
+  "runtime_binding_rows": 34,
+  "scan_sets": 8,
+  "script_sha256": "1fd460131ac1e4d5181009886588f33a957330f5f63cbec27acf1a072087b22a",
+  "shader_contract": {
+    "arm_masks_compression": true,
+    "derive_normal_z": true,
+    "inverse_normal_rotation": true,
+    "no_light_or_fog_edit": true,
+    "no_map_save": true,
+    "normal_compression": true,
+    "per_instance_random": true,
+    "sin_cos_radian_period": true,
+    "source_binding_preflight": true,
+    "texture_setter_readback_contract": true,
+    "uv_rotation_sin_cos": true,
+    "world_noise": true
+  },
+  "staged_texture_files": 24,
+  "status": "ok",
+  "uv_scale_range": {
+    "max": 3.91716,
+    "min": 0.18753
+  }
+}

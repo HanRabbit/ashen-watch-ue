@@ -1,0 +1,24 @@
+{
+  "mesh": "/Game/ThreePlayable/CinematicDressing/SM_RidgeCrag.SM_RidgeCrag",
+  "draw_slot_material": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Materials/model.model",
+  "draw_slot_parent": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Materials/MI_RidgeCrag_Default.MI_RidgeCrag_Default",
+  "parent_material": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Materials/M_RidgeCrag_Default.M_RidgeCrag_Default",
+  "parent_flags": {
+    "used_with_instanced_static_meshes": true,
+    "used_with_nanite": true
+  },
+  "parent_material_instance": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Materials/MI_RidgeCrag_Default.MI_RidgeCrag_Default",
+  "parent_material_instance_parent": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Materials/M_RidgeCrag_Default.M_RidgeCrag_Default",
+  "nanite": true,
+  "lod0_triangles": 340000,
+  "base_color_texture": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Textures/texture_diffuse.texture_diffuse",
+  "normal_texture": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Textures/texture_normal.texture_normal",
+  "metallic_roughness_texture": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+  "shared_interchange_default_untouched": "/InterchangeAssets/gltf/M_Default.M_Default",
+  "saved": [
+    "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Materials/M_RidgeCrag_Default.M_RidgeCrag_Default",
+    "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Materials/MI_RidgeCrag_Default.MI_RidgeCrag_Default",
+    "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Materials/model.model",
+    "/Game/ThreePlayable/CinematicDressing/SM_RidgeCrag.SM_RidgeCrag"
+  ]
+}

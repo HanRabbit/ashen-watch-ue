@@ -1,0 +1,452 @@
+{
+  "DawnBanner": {
+    "source_sha256": "8f118250d25e9e9b051248040d152784e31a2b42719ab0cc34a2884510ec1fbf",
+    "source_triangles": 165000,
+    "lod0_triangles": 164998,
+    "material": "/Game/ThreePlayable/CinematicDressing/Source/DawnBanner/DawnBanner/Materials/model.model",
+    "nanite": true,
+    "bounds_cm": [
+      [
+        -59.400917053222656,
+        -9.54241943359375,
+        -94.88628387451172
+      ],
+      [
+        59.38249969482422,
+        9.453498840332031,
+        95.21286010742188
+      ]
+    ],
+    "textures": {
+      "BaseColor": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/DawnBanner/DawnBanner/Textures/texture_diffuse.texture_diffuse",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      },
+      "Normal": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/DawnBanner/DawnBanner/Textures/texture_normal.texture_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+      },
+      "MetallicRoughness": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/DawnBanner/DawnBanner/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      }
+    },
+    "asset": "/Game/ThreePlayable/CinematicDressing/SM_DawnBanner",
+    "generation": "d30ae75a-fd73-44c4-b582-384e77f4abbf"
+  },
+  "WatchHoodShell": {
+    "source_sha256": "a08f5a122cb2141fcffa63ddcf6c3f4b915c8eb54fddded7e4601044c072ff3f",
+    "source_triangles": 92003,
+    "lod0_triangles": 92003,
+    "material": "/Game/ThreePlayable/CinematicDressing/Source/WatchHoodShell/WatchHoodShell/Materials/model.model",
+    "nanite": true,
+    "bounds_cm": [
+      [
+        -11.342595100402832,
+        -21.300403594970703,
+        -3.9416580200195312
+      ],
+      [
+        32.830562591552734,
+        23.749797821044922,
+        33.832374572753906
+      ]
+    ],
+    "textures": {
+      "BaseColor": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/WatchHoodShell/WatchHoodShell/Textures/texture_diffuse.texture_diffuse",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      },
+      "Normal": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/WatchHoodShell/WatchHoodShell/Textures/texture_normal.texture_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+      },
+      "MetallicRoughness": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/WatchHoodShell/WatchHoodShell/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      }
+    },
+    "asset": "/Game/ThreePlayable/CinematicDressing/SM_WatchHoodShell",
+    "generation": "17c78027-c56f-4013-b9a2-2680a70081a3"
+  },
+  "WatchLantern": {
+    "source_sha256": "c65e0eee6455fdb8e78dabf08218b49b197dfbcb5427415bfd4e86548cd98a31",
+    "source_triangles": 180000,
+    "lod0_triangles": 179998,
+    "material": "/Game/ThreePlayable/CinematicDressing/Source/WatchLantern/WatchLantern/Materials/model.model",
+    "nanite": true,
+    "bounds_cm": [
+      [
+        -32.87057876586914,
+        -33.491371154785156,
+        -94.90995788574219
+      ],
+      [
+        33.240257263183594,
+        33.651893615722656,
+        95.01534271240234
+      ]
+    ],
+    "textures": {
+      "BaseColor": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/WatchLantern/WatchLantern/Textures/texture_diffuse.texture_diffuse",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      },
+      "Normal": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/WatchLantern/WatchLantern/Textures/texture_normal.texture_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+      },
+      "MetallicRoughness": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/WatchLantern/WatchLantern/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      }
+    },
+    "asset": "/Game/ThreePlayable/CinematicDressing/SM_WatchLantern",
+    "generation": "f7db6f87-567f-4fb8-9a6b-d3d80336736a"
+  },
+  "GreywackeCrest": {
+    "source_sha256": "1ff6bf0ab1ea99c255ba2e44016837044e6972a42d48995c7070a04d0a50b86f",
+    "source_triangles": 400000,
+    "lod0_triangles": 399998,
+    "material": "/Game/ThreePlayable/CinematicDressing/Source/GreywackeCrest/GreywackeCrest/Materials/model.model",
+    "nanite": true,
+    "bounds_cm": [
+      [
+        -94.85272979736328,
+        -86.18150329589844,
+        -51.40293884277344
+      ],
+      [
+        94.78006744384766,
+        85.73970031738281,
+        52.097450256347656
+      ]
+    ],
+    "textures": {
+      "BaseColor": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/GreywackeCrest/GreywackeCrest/Textures/texture_diffuse.texture_diffuse",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      },
+      "Normal": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/GreywackeCrest/GreywackeCrest/Textures/texture_normal.texture_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+      },
+      "MetallicRoughness": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/GreywackeCrest/GreywackeCrest/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      }
+    },
+    "asset": "/Game/ThreePlayable/CinematicDressing/SM_GreywackeCrest",
+    "generation": "0a63571e-bf73-4fcf-8717-b33c662ca91a"
+  },
+  "RidgeCrag": {
+    "source_sha256": "94b7fa7af7105de9ffec1867e8f00fa6dcc2f7ee7f7adbbc250da7f2c03ec07e",
+    "source_triangles": 340000,
+    "lod0_triangles": 340000,
+    "material": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Materials/model.model",
+    "nanite": true,
+    "bounds_cm": [
+      [
+        -93.1545639038086,
+        -95.09038543701172,
+        -58.06586837768555
+      ],
+      [
+        93.45064544677734,
+        95.19580078125,
+        57.90836715698242
+      ]
+    ],
+    "textures": {
+      "BaseColor": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Textures/texture_diffuse.texture_diffuse",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      },
+      "Normal": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Textures/texture_normal.texture_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+      },
+      "MetallicRoughness": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/RidgeCrag/RidgeCrag/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      }
+    },
+    "asset": "/Game/ThreePlayable/CinematicDressing/SM_RidgeCrag",
+    "generation": "40006dea-3cc1-4678-86d8-e7027d88c7f1"
+  },
+  "ChoirSconce": {
+    "source_sha256": "278528f35d49e77f2e08fe55e49c841cec304a4ea684394f9eab28e014ec5d1b",
+    "source_triangles": 155000,
+    "lod0_triangles": 155000,
+    "material": "/Game/ThreePlayable/CinematicDressing/Source/ChoirSconce/ChoirSconce/Materials/model.model",
+    "nanite": true,
+    "bounds_cm": [
+      [
+        -55.13983917236328,
+        -51.87854766845703,
+        -95.12051391601562
+      ],
+      [
+        55.06454849243164,
+        52.203453063964844,
+        94.56634521484375
+      ]
+    ],
+    "textures": {
+      "BaseColor": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/ChoirSconce/ChoirSconce/Textures/texture_diffuse.texture_diffuse",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      },
+      "Normal": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/ChoirSconce/ChoirSconce/Textures/texture_normal.texture_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+      },
+      "MetallicRoughness": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/ChoirSconce/ChoirSconce/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      }
+    },
+    "asset": "/Game/ThreePlayable/CinematicDressing/SM_ChoirSconce",
+    "generation": "f667bb3b-fc15-425b-90d3-0a4b9eeec909"
+  },
+  "RidgeKeep": {
+    "source_sha256": "f6d86007c2d20fb2fd551c5e542ed137e6ea188d74c33b0617f4d13b65ebcb30",
+    "source_triangles": 400000,
+    "lod0_triangles": 399990,
+    "material": "/Game/ThreePlayable/CinematicDressing/Source/RidgeKeep/RidgeKeep/Materials/model.model",
+    "nanite": true,
+    "bounds_cm": [
+      [
+        -95.12689208984375,
+        -85.00718688964844,
+        -95.01385498046875
+      ],
+      [
+        95.0306396484375,
+        84.87334442138672,
+        94.10417938232422
+      ]
+    ],
+    "textures": {
+      "BaseColor": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/RidgeKeep/RidgeKeep/Textures/texture_diffuse.texture_diffuse",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      },
+      "Normal": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/RidgeKeep/RidgeKeep/Textures/texture_normal.texture_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+      },
+      "MetallicRoughness": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/RidgeKeep/RidgeKeep/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      }
+    },
+    "asset": "/Game/ThreePlayable/CinematicDressing/SM_RidgeKeep",
+    "generation": "0bd1ac7f-0781-42af-85fa-023b8a46649b"
+  },
+  "CoopersBench": {
+    "source_sha256": "0339962d50965ea7e969f0eb6042f43a48e597f73da54cf25f2fdbd3d7cbd855",
+    "source_triangles": 190000,
+    "lod0_triangles": 189990,
+    "material": "/Game/ThreePlayable/CinematicDressing/Source/CoopersBench/CoopersBench/Materials/model.model",
+    "nanite": true,
+    "bounds_cm": [
+      [
+        -61.933441162109375,
+        -94.89747619628906,
+        -67.09037780761719
+      ],
+      [
+        62.16321563720703,
+        94.88433837890625,
+        67.05125427246094
+      ]
+    ],
+    "textures": {
+      "BaseColor": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/CoopersBench/CoopersBench/Textures/texture_diffuse.texture_diffuse",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      },
+      "Normal": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/CoopersBench/CoopersBench/Textures/texture_normal.texture_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+      },
+      "MetallicRoughness": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/CoopersBench/CoopersBench/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      }
+    },
+    "asset": "/Game/ThreePlayable/CinematicDressing/SM_CoopersBench",
+    "generation": "98f99f0b-7de0-41be-b69c-3a8c6c24b946"
+  },
+  "ChoirLectern": {
+    "source_sha256": "165e6b03eb9704551365145944cd5141a3b9f6c946aaaed018246f8d44441e9a",
+    "source_triangles": 210000,
+    "lod0_triangles": 210000,
+    "material": "/Game/ThreePlayable/CinematicDressing/Source/ChoirLectern/ChoirLectern/Materials/model.model",
+    "nanite": true,
+    "bounds_cm": [
+      [
+        -56.035179138183594,
+        -46.56952667236328,
+        -94.95819091796875
+      ],
+      [
+        56.887550354003906,
+        46.54767608642578,
+        94.96316528320312
+      ]
+    ],
+    "textures": {
+      "BaseColor": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/ChoirLectern/ChoirLectern/Textures/texture_diffuse.texture_diffuse",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      },
+      "Normal": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/ChoirLectern/ChoirLectern/Textures/texture_normal.texture_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+      },
+      "MetallicRoughness": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/ChoirLectern/ChoirLectern/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      }
+    },
+    "asset": "/Game/ThreePlayable/CinematicDressing/SM_ChoirLectern",
+    "generation": "a652e369-f4c9-4bf9-9db0-5e74fa71ef6a"
+  }
+}

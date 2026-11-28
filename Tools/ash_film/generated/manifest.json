@@ -1,0 +1,363 @@
+{
+  "assets": {
+    "grain": {
+      "height": 256,
+      "path": "Textures/T_AshFilmGrain.png",
+      "sha256": "aa13a55cbc6199241fa377a7027c710ce4659731a096e6e58f683725a07e779d",
+      "width": 256
+    },
+    "lut16": {
+      "Day": {
+        "height": 16,
+        "path": "LUT16/T_AshFilmLUT_Day.png",
+        "sha256": "fb08f1fce02dde154fabb17f768ae104d4161c7b046127b39a11428817fdd988",
+        "width": 256
+      },
+      "Dusk": {
+        "height": 16,
+        "path": "LUT16/T_AshFilmLUT_Dusk.png",
+        "sha256": "ae13b4e018520f0afcc648ffb31c7a27ea0fbd765b34a4c41d513c7cf47bcc28",
+        "width": 256
+      },
+      "Morning": {
+        "height": 16,
+        "path": "LUT16/T_AshFilmLUT_Morning.png",
+        "sha256": "c4cf98c564419f5adf04070edf80b724348ca133b4f1e19d2951d4a6072f2a92",
+        "width": 256
+      },
+      "Night": {
+        "height": 16,
+        "path": "LUT16/T_AshFilmLUT_Night.png",
+        "sha256": "6e56ef172584f01d6e5af82f415ee5017b980b3cbbd275fd99ee10c790b5c877",
+        "width": 256
+      }
+    },
+    "lut32": {
+      "Day": {
+        "height": 32,
+        "path": "LUT32/T_AshFilmLUT32_Day.png",
+        "sha256": "e5543fb677667d2f3c037333abd7f5903dd18b7c4986021e34f61c32e2bc74cf",
+        "width": 1024
+      },
+      "Dusk": {
+        "height": 32,
+        "path": "LUT32/T_AshFilmLUT32_Dusk.png",
+        "sha256": "8709ed2d04f60ce5dd6b189918c69f909c4c577535aea2e31b7417021c96607f",
+        "width": 1024
+      },
+      "Morning": {
+        "height": 32,
+        "path": "LUT32/T_AshFilmLUT32_Morning.png",
+        "sha256": "99cd32c3889bc45ddf2ed77941bbb618e47cdebf3812e1d504cf5e598fd0475c",
+        "width": 1024
+      },
+      "Night": {
+        "height": 32,
+        "path": "LUT32/T_AshFilmLUT32_Night.png",
+        "sha256": "ee2770a49148bec6e5839cff9f1a064985a5cdcccf8bb5bed6e0e30630141cba",
+        "width": 1024
+      }
+    }
+  },
+  "format": 1,
+  "limitations": [
+    "UE 5.8's built-in legacy LDR ColorGradingLUT samples a 16-slice atlas; the 32^3 source evaluation is retained only as an audit LUT.",
+    "The Web bloom is a five-mip UnrealBloomPass with a warm-emitter mask and radius 0.30; UE stock bloom has no equivalent radius/mask controls.",
+    "Film grain is driven by UE's FilmGrain shader and texture; phase intensities are source values but the temporal noise pattern is not bit-identical.",
+    "Vignette, wet-mask SSR, and the custom ray-marched shadow-volume pass have no stock 1:1 UE post-process equivalent. Quality budgets are preserved for explicit/opt-in integration."
+  ],
+  "presets": {
+    "Day": {
+      "bloom": {
+        "intensity": 0.1,
+        "mipLevels": 5,
+        "radius": 0.3,
+        "threshold": 1.1,
+        "warmMaskEnd": 0.43,
+        "warmMaskStart": 0.1
+      },
+      "grade": {
+        "contrast": 1.09,
+        "highlightTint": "#FFF0D8",
+        "saturation": 0.83,
+        "shadowTint": "#2A3640"
+      },
+      "grain": 0.014,
+      "highlight": {
+        "kneeCool": 0.82,
+        "kneeWarm": 0.45,
+        "threshold": 3.0
+      },
+      "vignette": 0.46
+    },
+    "Dusk": {
+      "bloom": {
+        "intensity": 0.25,
+        "mipLevels": 5,
+        "radius": 0.3,
+        "threshold": 1.1,
+        "warmMaskEnd": 0.43,
+        "warmMaskStart": 0.1
+      },
+      "grade": {
+        "contrast": 1.08,
+        "highlightTint": "#FFB070",
+        "saturation": 0.9,
+        "shadowTint": "#182030"
+      },
+      "grain": 0.022,
+      "highlight": {
+        "kneeCool": 1.3384,
+        "kneeWarm": 0.5166,
+        "threshold": 2.6256
+      },
+      "vignette": 0.62
+    },
+    "Morning": {
+      "bloom": {
+        "intensity": 0.12,
+        "mipLevels": 5,
+        "radius": 0.3,
+        "threshold": 1.1,
+        "warmMaskEnd": 0.43,
+        "warmMaskStart": 0.1
+      },
+      "grade": {
+        "contrast": 1.06,
+        "highlightTint": "#FFE8C8",
+        "saturation": 0.92,
+        "shadowTint": "#14202C"
+      },
+      "grain": 0.02,
+      "highlight": {
+        "kneeCool": 0.82,
+        "kneeWarm": 0.45,
+        "threshold": 3.0
+      },
+      "vignette": 0.5
+    },
+    "Night": {
+      "bloom": {
+        "intensity": 0.19,
+        "mipLevels": 5,
+        "radius": 0.3,
+        "threshold": 1.1,
+        "warmMaskEnd": 0.43,
+        "warmMaskStart": 0.1
+      },
+      "grade": {
+        "contrast": 1.05,
+        "highlightTint": "#FFB25E",
+        "saturation": 0.89,
+        "shadowTint": "#24364C"
+      },
+      "grain": 0.019,
+      "highlight": {
+        "kneeCool": 3.7,
+        "kneeWarm": 0.82,
+        "threshold": 0.92
+      },
+      "vignette": 0.55
+    }
+  },
+  "quality": {
+    "Cinematic": {
+      "bloomMipLevels": 5,
+      "bloomResolutionScale": 1.0,
+      "displayLongEdgeLimit": 0,
+      "displayPixelRatioLimit": 0.0,
+      "displayShortEdgeLimit": 0,
+      "gtaoBlendIntensity": 0.82,
+      "gtaoDenoiseSamples": 8,
+      "gtaoMainSamples": 16,
+      "gtaoRadiusMetres": 0.36,
+      "gtaoScale": 1.25,
+      "keyShadowMapResolution": 2048,
+      "keyShadowMoments": true,
+      "postProcessChain": true,
+      "screenSpaceReflections": true,
+      "settledShadowRefreshHz": 0,
+      "ssrBlur": true,
+      "ssrDistanceAttenuation": true,
+      "ssrFresnel": true,
+      "ssrGlossySteps": 44,
+      "ssrMaxDistanceMetres": 8.0,
+      "ssrMaxStride": 12,
+      "ssrOpacityDay": 0.12,
+      "ssrOpacityNight": 0.32,
+      "ssrRefineSteps": 6,
+      "ssrResolutionScale": 0.5,
+      "ssrRoughSteps": 24,
+      "ssrThicknessMetres": 0.08,
+      "volumeMomentShadowTaps": true,
+      "volumeRaySteps": 32,
+      "volumeResolutionDivisor": 2
+    },
+    "High": {
+      "bloomMipLevels": 5,
+      "bloomResolutionScale": 0.64,
+      "displayLongEdgeLimit": 0,
+      "displayPixelRatioLimit": 1.5,
+      "displayShortEdgeLimit": 0,
+      "gtaoBlendIntensity": 0.82,
+      "gtaoDenoiseSamples": 6,
+      "gtaoMainSamples": 12,
+      "gtaoRadiusMetres": 0.36,
+      "gtaoScale": 1.25,
+      "keyShadowMapResolution": 2048,
+      "keyShadowMoments": false,
+      "postProcessChain": true,
+      "screenSpaceReflections": false,
+      "settledShadowRefreshHz": 0,
+      "ssrBlur": false,
+      "ssrDistanceAttenuation": false,
+      "ssrFresnel": false,
+      "ssrGlossySteps": 0,
+      "ssrMaxDistanceMetres": 0.0,
+      "ssrMaxStride": 0,
+      "ssrOpacityDay": 0.0,
+      "ssrOpacityNight": 0.0,
+      "ssrRefineSteps": 0,
+      "ssrResolutionScale": 0.0,
+      "ssrRoughSteps": 0,
+      "ssrThicknessMetres": 0.0,
+      "volumeMomentShadowTaps": false,
+      "volumeRaySteps": 18,
+      "volumeResolutionDivisor": 3
+    },
+    "Low": {
+      "bloomMipLevels": 0,
+      "bloomResolutionScale": 0.0,
+      "displayLongEdgeLimit": 960,
+      "displayPixelRatioLimit": 1.0,
+      "displayShortEdgeLimit": 540,
+      "gtaoBlendIntensity": 0.0,
+      "gtaoDenoiseSamples": 0,
+      "gtaoMainSamples": 0,
+      "gtaoRadiusMetres": 0.0,
+      "gtaoScale": 0.0,
+      "keyShadowMapResolution": 1024,
+      "keyShadowMoments": false,
+      "postProcessChain": false,
+      "screenSpaceReflections": false,
+      "settledShadowRefreshHz": 5,
+      "ssrBlur": false,
+      "ssrDistanceAttenuation": false,
+      "ssrFresnel": false,
+      "ssrGlossySteps": 0,
+      "ssrMaxDistanceMetres": 0.0,
+      "ssrMaxStride": 0,
+      "ssrOpacityDay": 0.0,
+      "ssrOpacityNight": 0.0,
+      "ssrRefineSteps": 0,
+      "ssrResolutionScale": 0.0,
+      "ssrRoughSteps": 0,
+      "ssrThicknessMetres": 0.0,
+      "volumeMomentShadowTaps": false,
+      "volumeRaySteps": 0,
+      "volumeResolutionDivisor": 0
+    }
+  },
+  "sourceCheck": {
+    "checks": {
+      "bloomThreshold": "1.1",
+      "bloomWarmMask": "0.10..0.43",
+      "glossySteps": "44",
+      "maxStride": "12",
+      "refineSteps": "6",
+      "roughSteps": "24",
+      "ssrMaxDistance": "8",
+      "ssrResolution": "0.5",
+      "ssrThickness": "0.08"
+    },
+    "files": {
+      "bloom": {
+        "path": "src/render/post/bloom.ts",
+        "sha256": "d589304915afa6f0e74324c437fddf9629531cf571abab27c53f368313af0784"
+      },
+      "grade": {
+        "path": "src/render/post/grade.ts",
+        "sha256": "d4a287f4c7afc73cde408d0be160e0d38e69de51fe3a427f73ae527cc9988d79"
+      },
+      "lowTierBudget": {
+        "path": "src/render/lowTierBudget.ts",
+        "sha256": "5093997d3aaf51923cb9acdd5e61c5d43d600f5eeb44c7eab178851aa0802c42"
+      },
+      "pipeline": {
+        "path": "src/render/post/pipeline.ts",
+        "sha256": "bc2142fba4e7427e8938cc33a255e93539d6ff5f4cf0ae68f331a63e9aa4849b"
+      },
+      "shadowVolume": {
+        "path": "src/render/post/shadowVolume.ts",
+        "sha256": "aeb99a820030aa3cc7008edab9e063c566786bd8c5c7dc0c66942f2cf7c3d15b"
+      },
+      "skyKey": {
+        "path": "src/render/skyKey.ts",
+        "sha256": "6a44ed49fa71a8a45e796f0fba9332e68c838cecdd2b2ce03a53e5006e4a29f2"
+      },
+      "skyLightingRig": {
+        "path": "src/render/skyLightingRig.ts",
+        "sha256": "b260264fbe0447d02ec214b4eb897f3e7b402c60194267ca1a71b963eed6fe96"
+      },
+      "view": {
+        "path": "src/render/view.ts",
+        "sha256": "9f0b03430ff3b60b7ead51d289e6b96e3e75c1b70db52b6071c518028d1995d2"
+      },
+      "wetReflectionTrace": {
+        "path": "src/render/post/wetReflectionTrace.ts",
+        "sha256": "7b9220d6e0bcb8ea7cd7d9e2f6737079597a41d5314c17555c8e8849d77d05e6"
+      },
+      "wetReflections": {
+        "path": "src/render/post/wetReflections.ts",
+        "sha256": "526234253a7cc31cdee662b9e4c1001d28f40dc225229f80fd1dd5cc667ae355"
+      }
+    },
+    "parsedPresets": {
+      "Day": {
+        "bloom": 0.1,
+        "contrast": 1.09,
+        "grain": 0.014,
+        "sat": 0.83,
+        "tintH": 16773336,
+        "tintS": 2766400,
+        "vignette": 0.46
+      },
+      "Dusk": {
+        "bloom": 0.25,
+        "contrast": 1.08,
+        "grain": 0.022,
+        "sat": 0.9,
+        "tintH": 16756848,
+        "tintS": 1581104,
+        "vignette": 0.62
+      },
+      "Morning": {
+        "bloom": 0.12,
+        "contrast": 1.06,
+        "grain": 0.02,
+        "sat": 0.92,
+        "tintH": 16771272,
+        "tintS": 1318956,
+        "vignette": 0.5
+      },
+      "Night": {
+        "bloom": 0.19,
+        "contrast": 1.05,
+        "grain": 0.019,
+        "sat": 0.89,
+        "tintH": 16757342,
+        "tintS": 2373196,
+        "vignette": 0.55
+      }
+    },
+    "root": "../ashen-watch"
+  },
+  "sourceLutSize": 32,
+  "sourceOfTruth": {
+    "filmOutput": "src/render/post/bloom.ts + pipeline.ts applyRig",
+    "gradeFormula": "src/render/post/grade.ts fillLUT()",
+    "phaseRig": "src/render/skyLightingRig.ts RIGS",
+    "quality": "view.ts / pipeline.ts / wetReflectionTrace.ts / shadowVolume.ts / skyKey.ts / lowTierBudget.ts"
+  },
+  "ueLutSize": 16
+}

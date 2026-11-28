@@ -1,0 +1,343 @@
+{
+  "note": "Source measurements, not assertions of cook success or perceived quality. Both WatchHood (raw) and WatchHoodShell (retired face cut) are unused candidates. The original game outfit is mounted.",
+  "assets": {
+    "ChoirLectern": {
+      "file": "SourceArt/cinematic_dressing/ChoirLectern.glb",
+      "triangles": 210000,
+      "sha256": "165e6b03eb9704551365145944cd5141a3b9f6c946aaaed018246f8d44441e9a",
+      "embedded_materials": [
+        {
+          "base": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "de07f2c2e1483e63d6f93b337727d8ac51fdaf9f1c110606b93cec6203a24c7e"
+          },
+          "normal": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "5c8bb429f1458b11b5dac2a84a598be46b985f19b0ccc23680b6c0266cb08313"
+          },
+          "metal_rough": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "f376b51213407844b2f25d2edd225321300ce7b21ed4e4a25e323e71e2cffb4a",
+            "roughness_median": 0.788,
+            "metallic_median": 0.0
+          }
+        }
+      ]
+    },
+    "ChoirSconce": {
+      "file": "SourceArt/cinematic_dressing/ChoirSconce.glb",
+      "triangles": 155000,
+      "sha256": "278528f35d49e77f2e08fe55e49c841cec304a4ea684394f9eab28e014ec5d1b",
+      "embedded_materials": [
+        {
+          "base": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "8995a95c2a0b7c34eb39959253ac625f00ebcc9bf36eb1504d63454a57357f06"
+          },
+          "normal": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "b5b922c85738a773ed9da0b7df7c2ba1ced66be24998928b2d27c70a519500a4"
+          },
+          "metal_rough": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "c513a30d46950adb2873b68e4822348b8cb82db3ab8e9e6bad823a5403253bf3",
+            "roughness_median": 0.384,
+            "metallic_median": 0.847
+          }
+        }
+      ]
+    },
+    "CoopersBench": {
+      "file": "SourceArt/cinematic_dressing/CoopersBench.glb",
+      "triangles": 190000,
+      "sha256": "0339962d50965ea7e969f0eb6042f43a48e597f73da54cf25f2fdbd3d7cbd855",
+      "embedded_materials": [
+        {
+          "base": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "ecb22bec72be5ca764c667ed6fba793b41130c82d9409a8181478fd5858ff00a"
+          },
+          "normal": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "f8b3ac147d7772fd2c6516b6cc5b9c6be3745232c8952e2906fa5780b7642bf1"
+          },
+          "metal_rough": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "b3f7c9074c1b69df063479b38d290af92acdf49b8c7cad44ad70531bfea317cf",
+            "roughness_median": 0.886,
+            "metallic_median": 0.0
+          }
+        }
+      ]
+    },
+    "DawnBanner": {
+      "file": "SourceArt/cinematic_dressing/DawnBanner.glb",
+      "triangles": 165000,
+      "sha256": "8f118250d25e9e9b051248040d152784e31a2b42719ab0cc34a2884510ec1fbf",
+      "embedded_materials": [
+        {
+          "base": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "12169c847436d96ffd385ddb36c19546c2341a1f8674d59f3ce3b8407722d49f"
+          },
+          "normal": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "4caa88b34965dd1b24d8087dc9a9bb0ed396d4f8138ab71894f27e20f237d8ef"
+          },
+          "metal_rough": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "4716f60793b59499dcaaf61c0d813e3926fa6debde65aea2ffe15e9567187c98",
+            "roughness_median": 0.769,
+            "metallic_median": 0.0
+          }
+        }
+      ]
+    },
+    "GreywackeCrest": {
+      "file": "SourceArt/cinematic_dressing/GreywackeCrest.glb",
+      "triangles": 400000,
+      "sha256": "1ff6bf0ab1ea99c255ba2e44016837044e6972a42d48995c7070a04d0a50b86f",
+      "embedded_materials": [
+        {
+          "base": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "457b398378d23d83baeee8dde534e06d4904d090b3aa924319b07eef789a59d4"
+          },
+          "normal": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "4b565ec5ca3d6faa8fe068435bef9f8c693c502c263d90d4ef83e74d2fd09fe9"
+          },
+          "metal_rough": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "6eba81732d4b8423fcd3992f1b033c35a5c78170575c92e2c670b589bd8b38a9",
+            "roughness_median": 0.906,
+            "metallic_median": 0.004
+          }
+        }
+      ]
+    },
+    "RidgeCrag": {
+      "file": "SourceArt/cinematic_dressing/RidgeCrag.glb",
+      "triangles": 340000,
+      "sha256": "94b7fa7af7105de9ffec1867e8f00fa6dcc2f7ee7f7adbbc250da7f2c03ec07e",
+      "embedded_materials": [
+        {
+          "base": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "1cf67bcacce69e8238c59cd1a65174d9ebe195171238f68640d7d2eeed604913"
+          },
+          "normal": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "5c352c5098fc4ce2cdcbcc2b5219d694db33c478d22fbe2fb939b98b8c99192b"
+          },
+          "metal_rough": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "61188103a662331887b62fdc6832ee7a3eb23047afedda0252f89b12d5811be9",
+            "roughness_median": 0.984,
+            "metallic_median": 0.008
+          }
+        }
+      ]
+    },
+    "RidgeKeep": {
+      "file": "SourceArt/cinematic_dressing/RidgeKeep.glb",
+      "triangles": 400000,
+      "sha256": "f6d86007c2d20fb2fd551c5e542ed137e6ea188d74c33b0617f4d13b65ebcb30",
+      "embedded_materials": [
+        {
+          "base": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "8ced67f8ad07a7fe65d8fb9afa9f6a7403c28077e21482dc11191773be6c7319"
+          },
+          "normal": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "e73b230b137bef49b621e48543fca25406e2a3e08e2e4fe05bb925241eb927a7"
+          },
+          "metal_rough": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "07584d209b4c9c920a5f5b65e9913197800d0648a57c49a7652973eed4f12d36",
+            "roughness_median": 0.91,
+            "metallic_median": 0.0
+          }
+        }
+      ]
+    },
+    "StormFir": {
+      "file": "SourceArt/cinematic_dressing/StormFir.glb",
+      "triangles": 180000,
+      "sha256": "25619e3e77b265db5aa6858df12fff2d18a9b2a3c0734ff2944de173417b4110",
+      "embedded_materials": [
+        {
+          "base": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "7adb136e62bf900b00be99bf25f0ee3a4d33da461da669f377f1c8e7811bee29"
+          },
+          "normal": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "b528a2cc80ac36933f635dd13313d0d7dbf5754d5ca2b6787ae0dc108665db8f"
+          },
+          "metal_rough": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "58f81f96627b3c4ede89f8ed027a867a570b3b5b881e7550aa8727f77dd8ee90",
+            "roughness_median": 0.714,
+            "metallic_median": 0.0
+          }
+        }
+      ]
+    },
+    "WatchHood": {
+      "file": "SourceArt/cinematic_dressing/WatchHood.glb",
+      "triangles": 135000,
+      "sha256": "aa99d0da01bca9238efe696ce18a2e57562405e141ab495f7359fdfb8bdffb6f",
+      "embedded_materials": [
+        {
+          "base": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "ef8ebc0b66fd06d91233857b540bb0dab3a37e876dd59d9d73991835e4468730"
+          },
+          "normal": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "459961589b7ac25d5c79f5c1c101bccf7e3efcc4e03cc58f9da9132ecb655ef6"
+          },
+          "metal_rough": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "00bc99dfe9871e456be438a546d0598a573cc758fb809d0f993cf4379ff223b6",
+            "roughness_median": 0.902,
+            "metallic_median": 0.004
+          }
+        }
+      ]
+    },
+    "WatchHoodShell": {
+      "file": "SourceArt/cinematic_dressing/WatchHoodShell.glb",
+      "triangles": 92003,
+      "sha256": "a08f5a122cb2141fcffa63ddcf6c3f4b915c8eb54fddded7e4601044c072ff3f",
+      "embedded_materials": [
+        {
+          "base": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "ef8ebc0b66fd06d91233857b540bb0dab3a37e876dd59d9d73991835e4468730"
+          },
+          "normal": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "459961589b7ac25d5c79f5c1c101bccf7e3efcc4e03cc58f9da9132ecb655ef6"
+          },
+          "metal_rough": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "00bc99dfe9871e456be438a546d0598a573cc758fb809d0f993cf4379ff223b6",
+            "roughness_median": 0.902,
+            "metallic_median": 0.004
+          }
+        }
+      ]
+    },
+    "WatchLantern": {
+      "file": "SourceArt/cinematic_dressing/WatchLantern.glb",
+      "triangles": 180000,
+      "sha256": "c65e0eee6455fdb8e78dabf08218b49b197dfbcb5427415bfd4e86548cd98a31",
+      "embedded_materials": [
+        {
+          "base": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "589e386339a7c21f2cb8d92a94bfcb9d583ba60af525931f050a024eb7b943a8"
+          },
+          "normal": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "0715f217fc8e5a13e60c7d2660c4651465def4ecd73981d688f3bde20f9c6f98"
+          },
+          "metal_rough": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "bee59adf1039b834760e95aaa397fbed0f3c37777b1863ad6b502177ea3db343",
+            "roughness_median": 0.424,
+            "metallic_median": 0.961
+          }
+        }
+      ]
+    },
+    "BellKeeper": {
+      "file": "SourceArt/cinematic_hero/BellKeeper.glb",
+      "triangles": 180000,
+      "sha256": "5f0a5205107bf46e6d59e20c17c0ec5d0d2741827633c8ad24677ff5b2fc4c2e",
+      "embedded_materials": [
+        {
+          "base": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "b02ee8cd53361df14b9331f2b1fe957b25d0ef343b6c85663303ed2f4dc40100"
+          },
+          "normal": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "1ba80205b5771d74bbffe8829fb4353051b986abfe3924d2fdfe6e32de08cdd0"
+          },
+          "metal_rough": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "b66f487c5bb88a28f32c1faf31c4b526a8fa1c60e2199cacac79f03cb1b90d9b",
+            "roughness_median": 0.89,
+            "metallic_median": 0.004
+          }
+        }
+      ]
+    },
+    "Well": {
+      "file": "SourceArt/cinematic_hero/Well.glb",
+      "triangles": 300000,
+      "sha256": "c2642b3c5d446892338c07575bba417ef2206b932a3a7e6645f33c52ca57a401",
+      "embedded_materials": [
+        {
+          "base": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "bb89d4b5972837401b83965253b1578615b8e4a6350d578720035078782e4406"
+          },
+          "normal": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "289320ecb5ef5f3f4678ba53840d00e7129fbffe0672ae9bd8a59d8ee2b2d9da"
+          },
+          "metal_rough": {
+            "width": 2048,
+            "height": 2048,
+            "sha256": "08e0a09a517aabdd69c1b3e52985d66cc1bb33021096ba1c8c2c0e7050241021",
+            "roughness_median": 0.945,
+            "metallic_median": 0.008
+          }
+        }
+      ]
+    }
+  }
+}

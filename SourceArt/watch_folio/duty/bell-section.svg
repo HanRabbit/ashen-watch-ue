@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 450" width="800" height="900">
+<!-- The left half is the exterior casting. On the right the foundryman has cut
+     the bell through its axis, exposing the soundbow, staple and loose clapper. -->
+<defs>
+ <pattern id="cut" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M1 0V6" stroke="white" stroke-width="1.3"/></pattern>
+ <path id="rib" d="M78 251 Q112 249 190 254"/>
+</defs>
+<g fill="none" stroke="white" stroke-linejoin="round" stroke-linecap="round">
+<g stroke-width=".85" opacity=".6" stroke-dasharray="7 4 1 4"><path d="M191 24V425 M44 282H327 M78 254H330"/></g>
+<!-- Crown ears and shoulder -->
+<g stroke-width="2.5"><path d="M149 88 C143 75 144 59 151 55 Q161 51 170 70 L177 77 L182 75 Q166 48 174 39 Q184 28 194 50 L201 67 Q209 45 218 48 Q231 52 220 77 L214 87"/><path d="M155 83 Q148 57 154 60 L167 79 M184 66 Q174 42 180 42 Q188 41 194 67 M208 79 Q215 53 219 55 Q222 58 216 75"/>
+<path d="M142 90 Q171 77 198 79 L223 84 L226 92 Q193 87 148 99Z"/><path d="M144 98 Q124 106 118 122 C110 146 106 192 92 218 C83 236 72 249 59 258 L58 269 Q80 280 114 283 Q150 287 192 285 L192 277"/>
+<path fill="url(#cut)" d="M191 89 Q245 88 258 114 C269 134 271 184 292 220 Q306 246 324 256 L326 265 L314 272 Q288 250 276 221 C259 184 263 145 245 125 Q230 106 191 105Z"/>
+<path d="M58 267 Q97 250 191 258 M59 271 Q115 293 192 284 M65 261 Q109 244 192 253 M192 285 Q267 284 314 272 M191 278 Q265 282 311 268 M192 254 Q274 251 323 259"/></g>
+<!-- Drawn moulding rings, tapered flutes, and an incised wreath -->
+<g stroke-width="1.25"><path d="M122 117 Q149 103 191 105 M119 123 Q146 110 191 111 M116 133 Q151 119 191 122 M110 159 Q144 147 191 149 M108 163 Q143 151 191 152 M94 216 Q144 200 191 206 M92 220 Q137 207 191 210 M84 233 Q133 219 191 224 M80 240 Q129 226 191 230"/>
+<path d="M118 143 Q145 126 187 137 M128 136 Q126 130 123 130 Q122 134 128 136 M138 133 Q132 125 131 127 Q132 132 138 133 M146 132 Q140 125 139 125 Q139 130 146 132 M157 132 Q154 124 149 125 Q152 130 157 132 M168 133 Q164 126 160 125 Q160 130 168 133 M176 134 Q172 127 168 127 M129 136 Q130 141 124 144 Q126 139 129 136 M142 133 Q140 140 134 142 Q135 136 142 133 M154 132 Q153 139 146 141 M165 133 Q164 139 157 141 M180 135 Q177 141 171 141"/>
+<path d="M126 164 Q124 180 117 198 M131 161 Q131 181 124 201 M143 161 Q139 186 137 198 M149 160 Q146 179 144 194 M169 159 L168 196 M179 158 L179 202"/>
+<!-- Clapper suspended at rest; below, the separately dimensioned striker -->
+<path d="M182 110 Q181 130 188 130 Q196 130 197 111 M187 115 Q187 122 190 123 L192 113 M189 130 L187 179 L190 191 L195 178 L194 130"/>
+<path stroke-width="2" d="M185 307 Q186 299 193 301 Q199 302 197 310 L194 321 L198 348 Q198 355 204 362 Q211 372 201 381 Q196 385 191 385 L189 398 L183 400 L185 381 Q175 375 178 366 L184 352 L188 320Z"/>
+<path d="M188 309 Q189 303 192 305 Q195 307 190 314Z M191 326 L192 349 M181 367 Q184 358 190 358 M201 368 Q202 376 195 380 M186 397 L187 386"/></g>
+<!-- Engraver's measured ticks and callouts -->
+<g stroke-width="1" opacity=".83"><path d="M73 93H48V260H56 M44 96L52 90 M45 263L52 257 M207 305H241 V398H200 M237 308l8 -7 M237 400l8 -6 M263 150 L294 120H332 M213 71 L242 51H276 M197 372H280"/><circle cx="263" cy="150" r="2"/><circle cx="197" cy="372" r="2"/></g>
+</g><g fill="white" font-family="Georgia,serif" font-style="italic" font-size="17"><text x="285" y="55">i.</text><text x="337" y="124">ii.</text><text x="289" y="377">iii.</text></g></svg>

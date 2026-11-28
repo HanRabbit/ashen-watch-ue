@@ -1,0 +1,40 @@
+{
+  "source_sha256": "5f0a5205107bf46e6d59e20c17c0ec5d0d2741827633c8ad24677ff5b2fc4c2e",
+  "source_triangles": 180000,
+  "lod0_triangles": 180000,
+  "material": "/Game/ThreePlayable/CinematicRelief/Source/BellKeeper/Materials/model.model",
+  "nanite": true,
+  "bounds_cm": [
+    "<Struct 'Vector' (0x4f6d80b9180) {x: -51.756233, y: -26.396948, z: -94.982544}>",
+    "<Struct 'Vector' (0x4f6d80b9198) {x: 51.595539, y: 26.189692, z: 94.951447}>"
+  ],
+  "textures": {
+    "BaseColor": {
+      "asset": "/Game/ThreePlayable/CinematicRelief/Source/BellKeeper/Textures/texture_diffuse.texture_diffuse",
+      "size": [
+        2048,
+        2048
+      ],
+      "srgb": true,
+      "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+    },
+    "Normal": {
+      "asset": "/Game/ThreePlayable/CinematicRelief/Source/BellKeeper/Textures/texture_normal.texture_normal",
+      "size": [
+        2048,
+        2048
+      ],
+      "srgb": false,
+      "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+    },
+    "MetallicRoughness": {
+      "asset": "/Game/ThreePlayable/CinematicRelief/Source/BellKeeper/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+      "size": [
+        2048,
+        2048
+      ],
+      "srgb": false,
+      "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+    }
+  }
+}

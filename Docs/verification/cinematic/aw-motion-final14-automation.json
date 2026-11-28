@@ -1,0 +1,44 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "Hans-MacBook-Pro-2.local",
+			"instance": "F0E7D157D544B825EEF29E93FB0CE592",
+			"instanceName": "Hans-MacBook-Pro-2.local-42966",
+			"platform": "MacEditor",
+			"oSVersion": "macOS 27.3 26C5047e",
+			"model": "Default",
+			"gPU": "Apple M3 Max",
+			"cPUModel": "Apple M3 Max",
+			"rAMInGB": 36,
+			"renderMode": "SM6",
+			"rHI": "Metal Bindless (SM6)",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.11.27-03.48.09",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 162.99113464355469,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "MotionReplay",
+			"fullTestPath": "Ashen.Presentation.MotionReplay",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"F0E7D157D544B825EEF29E93FB0CE592"
+			],
+			"duration": 162.99113464355469,
+			"dateTime": "2026.11.27-03.45.26",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

@@ -1,0 +1,16 @@
+{
+  "run": "low-morning",
+  "failure": "Exit via SIGSEGV before any game stdout. No evidence that the quality setting or a scene asset caused it.",
+  "exception": "EXC_BAD_ACCESS",
+  "thread": 0,
+  "top_frames": [
+    "FGenericPlatformMisc::RaiseException(unsigned int)",
+    "UE::LLMPrivate::FLLMTracker::PopTag(ELLMTagSet)",
+    "FLLMScope::DestructInTheOpen()",
+    "FMallocAnsi::TryMalloc(unsigned long, unsigned int)",
+    "FMallocAnsi::Malloc(unsigned long, unsigned int)",
+    "FMallocPoisonProxy::Malloc(unsigned long, unsigned int)",
+    "operator new(unsigned long)"
+  ],
+  "same_bundle_recheck": "PASS captured gallery in new game"
+}

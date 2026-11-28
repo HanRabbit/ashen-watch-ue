@@ -1,0 +1,748 @@
+{
+  "media_sha256": {
+    "aw-motion-final14-ab.mp4": "52a1c94cf2fbe5d36a82d80ebaf567a01834cbe96c0311e7b0075071f44d5d8e",
+    "player-route.mp4": "9369f3171f701aebd804bf599ee7ab0f62aa6f2b9ecb36588d438fefb2b71045",
+    "player-route.jpg": "b0855c12179004c5bf95d4ebb82c14e7cb2079608b383c8aac354e1bfa09f260",
+    "conifers.jpg": "6a3ce8414411609403df2508ed041ae65f99d86cb34f7713b3f48c9ddb418968",
+    "choir-rays.jpg": "a5cc354900a3c8a31f5ea76b3288eb59394ebaa006851561fa0cfbdd9b0cc26a",
+    "horizon.jpg": "f123d1d556668d858cd8d5ebad6a78a7eebb90585181f112888b1421c6e4853d",
+    "lantern.jpg": "014cbcce8d0cd85fbbd0e576479abe0620aa2180c97da2a261516f7b507606e7",
+    "rampart-camera.jpg": "2a5c1583b9d3c4c4ddc1a55df4ef27ccc2d0d18fb07edca376a54d1375ca03b1",
+    "release-stills.jpg": "e9afc5c302ae3574ef74147b7f278f51ee82db4d128a413bd0c3ce2e255b7427",
+    "release-stills.json": "63452c564d80fd6d15d90deb8c000738a959047b6daec4e38a8b38ef63b2c2d8",
+    "sampling-menu.png": "9e0296b77c6f9d32f8fd36951dfa8ee4e3a1377fde2489acdeef121f3e993d1d"
+  },
+  "archive_files": {
+    "Play-ThreePlayable.command": "a6ce99b34646465a7f6c356dd6330e2bd4d8fae7dbc13c72f098809fc30243a3",
+    "AshenWatch": "a3b14f70996bf33a81dc690aa2b6dc70c1cf0cfcd2e6fe19e36eca185e48f81c",
+    "AshenWatch-Mac.utoc": "2284c5e879456c83ac9c1d4a1d1e556d79ca151b95fd43080e57ae00c1f599f5",
+    "global.utoc": "08d8c075cb0e23f13550b117e5d67f395c450563d2b0b8d77291787b9cd3cdae",
+    "AshenWatch-Mac.ucas": "1cf9a89298e96bd78070225da73e09e8ac27b1865c6a5a6dbee076bde0d8462d",
+    "global.ucas": "fcf436996505435fa9775bf7ce072e49376dab23b05de8e850b02e101561ded8",
+    "AshenWatch-Mac.pak": "f30ab67983a639b1352774f6f9f02ee0484b9122ebf833bf049eb752cf18528e"
+  },
+  "capture_time_identity": {
+    "AshenWatch.app/Contents/MacOS/AshenWatch": {
+      "inode": 98152897,
+      "size": 440425088,
+      "mtime_ns": 1795753366992841480
+    },
+    "Play-ThreePlayable.command": {
+      "inode": 97873596,
+      "size": 762,
+      "mtime_ns": 1795709503543855233
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.pak": {
+      "inode": 98152918,
+      "size": 11186139,
+      "mtime_ns": 1795753351579493632
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.ucas": {
+      "inode": 98152922,
+      "size": 1035927600,
+      "mtime_ns": 1795753357488619279
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.utoc": {
+      "inode": 98152921,
+      "size": 606466,
+      "mtime_ns": 1795753357497083075
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.ucas": {
+      "inode": 98152919,
+      "size": 3355008,
+      "mtime_ns": 1795753354273612641
+    },
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.utoc": {
+      "inode": 98152920,
+      "size": 818,
+      "mtime_ns": 1795753357489006153
+    }
+  },
+  "map_sha256_unchanged": {
+    "Blockout": "fa2174264f24655c90c1988cc909247ff115b2da12cded7d2e65c615629f10e9",
+    "ThreeOriginal": "4b0285b6f23cf6f6d71b69489a87b40079aace06245dc53a0513ec62aacc792a",
+    "ThreePlayable": "94bfc06fc13ce5a5149e4d16851ed950d995c3ef824c1e3a72ba653c3e651512"
+  },
+  "reports": {
+    "suite": {
+      "tests": [
+        "Ashen.FullRun.NorthArchWindWindow",
+        "Ashen.FullRun.OriginalInputToMorningBell",
+        "Ashen.Playable.DuskDiskToLiveNight",
+        "Ashen.Playable.RealInput",
+        "Ashen.Presentation.Camera.CircularObstructions",
+        "Ashen.Presentation.Camera.LookTracking",
+        "Ashen.Presentation.Camera.RampartSightline",
+        "Ashen.Presentation.Camera.StepAndBlockedSprint",
+        "Ashen.Presentation.Gait.SprintContact",
+        "Ashen.Presentation.Gait.StopAndPivot",
+        "Ashen.Presentation.Gait.WalkContact",
+        "Ashen.Presentation.LanternGrip",
+        "Ashen.Presentation.MotionAndCourt",
+        "Ashen.Presentation.MotionReplay",
+        "Ashen.UI.EngineCanvasFontChinese",
+        "Ashen.Walk.OriginalReplay",
+        "AshenSim.Collision.Data",
+        "AshenSim.Collision.Movement",
+        "AshenSim.Collision.Primitives",
+        "AshenSim.Collision.Visibility",
+        "AshenSim.CourtDressing.Collision",
+        "AshenSim.Day.AllOriginalInteractionPoints",
+        "AshenSim.Day.BeginEndSameFrameOrder",
+        "AshenSim.Day.DoorsBodyBlockAndLineOfSight",
+        "AshenSim.Day.DuskBoundaryAndSameFrameActions",
+        "AshenSim.Day.LanternRefuelAndFixedBurns",
+        "AshenSim.Day.SuppliesRepairConfirmation",
+        "AshenSim.Day.TutorialBoardAndPause",
+        "AshenSim.Ghost.DayOwnership",
+        "AshenSim.Ghost.HitEvents",
+        "AshenSim.Ghost.LightNoiseWindChain",
+        "AshenSim.Ghost.PatrolParity",
+        "AshenSim.Ghost.Reset",
+        "AshenSim.Ghost.SharedPermit",
+        "AshenSim.Level.OriginalAnchors",
+        "AshenSim.Level.OriginalDenseParity",
+        "AshenSim.Nav.Graph",
+        "AshenSim.Nav.Paths",
+        "AshenSim.Night.ChestQuestChestNoiseAndReturn",
+        "AshenSim.Night.ColdHurtAndFailureOwnership",
+        "AshenSim.Night.DawnBellDoorsNoiseAndWindIds",
+        "AshenSim.Night.DuskAdvancesIntoNight",
+        "AshenSim.Night.HearthFastForwardAndPlayed",
+        "AshenSim.Night.PlayedPauseAndHurtFlash",
+        "AshenSim.Night.StepRunOwnsClockAndGhostLifecycle",
+        "AshenSim.Night.WindChainAfterFixedTargets",
+        "AshenWatch.Atmosphere.DeterministicFireFlicker",
+        "AshenWatch.Atmosphere.PackageAssetsPresent",
+        "AshenWatch.Atmosphere.SkyEvaluationAndHandoff",
+        "AshenWatch.Atmosphere.WindChainAudioGateAndSite",
+        "AshenWatch.Checkpoint.CaptureApplyMapping",
+        "AshenWatch.Checkpoint.CompletedPersists",
+        "AshenWatch.Checkpoint.CorruptionAndVersion",
+        "AshenWatch.Checkpoint.DuskOnly",
+        "AshenWatch.Checkpoint.MemoryOnlyFallback",
+        "AshenWatch.Checkpoint.RestoreWorldPositionRepair",
+        "AshenWatch.Checkpoint.RoundTrip",
+        "AshenWatch.Checkpoint.SessionContinueRetry",
+        "AshenWatch.Checkpoint.V2Migration",
+        "AshenWatch.Checkpoint.WindChainMigrationAndFallback",
+        "AshenWatch.Film.ComponentOwnershipDefaults",
+        "AshenWatch.Film.DisplaySpaceLUT",
+        "AshenWatch.Film.LowSuppressionRestoresOwnedFields",
+        "AshenWatch.Film.PackageAssetsPresent",
+        "AshenWatch.Film.SourcePresetParity",
+        "AshenWatch.Film.SourceQualityBudgets",
+        "AshenWatch.Yard.FootprintPoolDefaults",
+        "AshenWatch.Yard.MudContactAndCoordinateMapping",
+        "AshenWatch.Yard.PackageAssetsAndTriangleBudget"
+      ],
+      "index": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/FullMigration/report-1d7JXRNc/index.json",
+      "sha256": "74457ba3ce515a09a115ceef862a5d1dabb8d365517b80838bbc85e2be660cad"
+    },
+    "gpu_suite": {
+      "tests": [
+        "Ashen.Playable.DuskDiskToLiveNight",
+        "Ashen.Playable.RealInput"
+      ],
+      "index": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/FullMigration/gpu-1bbjuVQa/index.json",
+      "sha256": "9b2edcf5f3d2bf352f0f3c47f85b9294f201360ceabf5465a4989f1e6667af94"
+    },
+    "motion": {
+      "run": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/MotionReview/replay-UfUljylN",
+      "automation": {
+        "state": "Success",
+        "checks": 45,
+        "failed_checks": 0,
+        "csv_rows": 336,
+        "film_frames": 333,
+        "stage_keys": 11,
+        "sprint_average_mps": 3.1
+      },
+      "report_sha256": "3f51297aa68a7785755d2a0fac2f62843b83191b427207e7868007fb49f06d59"
+    },
+    "lantern": {
+      "run": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/LanternReview/lantern-ymKWDaP2",
+      "checks": 21,
+      "csv_sha256": "a81d485bc59492f87e5f6d93acda71dc85a49f99d30f0b5c5191eb3089f6d686",
+      "analysis_sha256": "1acb06b10edbdda4d03d45d3a7dc4af971bd7db22e9f21cbc3ae79a7f64398a7"
+    }
+  },
+  "packaged_runs": {
+    "gallery": {
+      "qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      },
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/gallery",
+      "log_sha256": "578c634cc30aa61a25c86a543129a9d1722aee282b25b6ff0062e2becf561d20",
+      "result": "PASS captured gallery in new game"
+    },
+    "extra": {
+      "qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      },
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/extra",
+      "log_sha256": "e3d58e4173a82af3439af4c3f64b3dcb7d5f3813ffef6c5d29e7b86ad12374d0",
+      "result": "PASS captured gallery in new game"
+    },
+    "match-software": {
+      "qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      },
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/match-software",
+      "log_sha256": "51eefac8c3d8f375eecc5aca93bc3e79f3eda7fe10b70775b17a3d869f159af1",
+      "result": "PASS opened chapel door, crossed threshold on foot, captured 8 game viewports"
+    },
+    "player-film": {
+      "qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      },
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/player-film",
+      "log_sha256": "70afd7a7b7de96f55a005a21156de2d536cefb8c90248a15e5550c11b6cc2b05",
+      "result": "PASS continuous player camera to choir lectern via working chapel door and aisle"
+    },
+    "stairs": {
+      "qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      },
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/stairs",
+      "log_sha256": "9c0eca8f918fb159994e9fe3e094b31f0451257c6f60c49089be5102dac83ce8",
+      "result": "PASS ascended from courtyard to F2 and returned on foot; five normal follow-camera views"
+    },
+    "fir-current": {
+      "qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      },
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/fir-current",
+      "log_sha256": "885c7f51c3000332359ed813ce8fe89ce1d4cb5e4f632b2e3cdeec1f309864cf",
+      "result": "PASS captured gallery in new game"
+    },
+    "fir-legacy": {
+      "qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": false
+      },
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/fir-legacy",
+      "log_sha256": "487808ea70c8b933215dac604c7b89545b9edb020a1e4d175d26792075220119",
+      "result": "PASS captured gallery in new game"
+    },
+    "sampling-menu": {
+      "qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      },
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/sampling-menu",
+      "log_sha256": "86e68d0141c30386cae45e3359c7aaddb0e5fe0434aaed4903c6eba7a798daa9",
+      "result": "PASS actual pause/settings keys switched scene sampling to 83% and resumed"
+    },
+    "independent_smoke": {
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/FullMigration/packed-vObWhbY4/route",
+      "log_sha256": "ebbb085abc454195f843cdaef97e6528b77541ccff2b4c86b6c5a0154743686e",
+      "qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      }
+    }
+  },
+  "per_light_raytracing": {
+    "on": {
+      "active_state": {
+        "runtimeHWRT": "1",
+        "HWRTReflections": "0",
+        "HWRTScreenProbes": "0",
+        "HWRTRadianceCache": "0",
+        "HWRTDirect": "0",
+        "HWRTShadows": "0",
+        "pinnedLODs": "0",
+        "poolMB": "400",
+        "lumenGlobalHardware": "0",
+        "shadowedChoirPolicy": "per-light; validate GPU pass",
+        "supportsInline": "1",
+        "supportsRaygen": "0"
+      },
+      "dispatches": [
+        "(spp=1) 1280x720"
+      ],
+      "log_sha256": "80f64eace348b7d5d016a1816dd297ba19e26585fd49b7a012435adea8023be2",
+      "streaming": [
+        {
+          "shot": "0",
+          "frames_since_cut": "121",
+          "pool_mib": "1000.000",
+          "over_budget_mib": "0.000",
+          "wanting_resources": "0"
+        },
+        {
+          "shot": "1",
+          "frames_since_cut": "121",
+          "pool_mib": "1000.000",
+          "over_budget_mib": "0.000",
+          "wanting_resources": "0"
+        },
+        {
+          "shot": "2",
+          "frames_since_cut": "120",
+          "pool_mib": "1000.000",
+          "over_budget_mib": "0.000",
+          "wanting_resources": "0"
+        }
+      ],
+      "check": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      }
+    },
+    "off": {
+      "active_state": {
+        "runtimeHWRT": "0",
+        "HWRTReflections": "0",
+        "HWRTScreenProbes": "0",
+        "HWRTRadianceCache": "0",
+        "HWRTDirect": "0",
+        "HWRTShadows": "0",
+        "pinnedLODs": "0",
+        "poolMB": "400",
+        "lumenGlobalHardware": "0",
+        "shadowedChoirPolicy": "per-light; validate GPU pass",
+        "supportsInline": "1",
+        "supportsRaygen": "0"
+      },
+      "dispatches": [],
+      "log_sha256": "2545e3516558de163ba3f8051091f9ace2aa6fe373786080032091c119188226",
+      "streaming": [
+        {
+          "shot": "0",
+          "frames_since_cut": "122",
+          "pool_mib": "1000.000",
+          "over_budget_mib": "0.000",
+          "wanting_resources": "0"
+        },
+        {
+          "shot": "1",
+          "frames_since_cut": "132",
+          "pool_mib": "1000.000",
+          "over_budget_mib": "0.000",
+          "wanting_resources": "0"
+        },
+        {
+          "shot": "2",
+          "frames_since_cut": "133",
+          "pool_mib": "1000.000",
+          "over_budget_mib": "0.000",
+          "wanting_resources": "0"
+        }
+      ],
+      "check": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      }
+    }
+  },
+  "benchmark": {
+    "t-1080-100-a": {
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/t-1080-100-a",
+      "frame_time_wall": {
+        "frames": 519,
+        "mean_ms": 29.534,
+        "p50_ms": 29.611,
+        "p95_ms": 31.488,
+        "p99_ms": 32.764,
+        "mean_fps": 33.86,
+        "one_percent_low_fps": 29.74,
+        "over_33ms": 2
+      },
+      "active_rt": {
+        "runtimeHWRT": "1",
+        "HWRTReflections": "0",
+        "HWRTScreenProbes": "0",
+        "HWRTRadianceCache": "0",
+        "HWRTDirect": "0",
+        "HWRTShadows": "0",
+        "pinnedLODs": "0",
+        "poolMB": "400",
+        "lumenGlobalHardware": "0",
+        "shadowedChoirPolicy": "per-light; validate GPU pass",
+        "supportsInline": "1",
+        "supportsRaygen": "0"
+      },
+      "settings": {
+        "viewport": "1920x1080",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4"
+      },
+      "log_qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      },
+      "frames_csv_sha256": "4869602bd7734879b60f2c0e92dab235336ea15d8f27acc52f55d2029d7c775f",
+      "preferences_sha256": "a30d20472a61a6277548159e7d03df4c7e06dc02616801ec5a890eada4ae9139",
+      "wall_clock_sampling": "six real-time legs; no screenshots; isolated menu profile with explicit internal scale"
+    },
+    "t-1080-100-b": {
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/t-1080-100-b",
+      "frame_time_wall": {
+        "frames": 521,
+        "mean_ms": 29.376,
+        "p50_ms": 29.474,
+        "p95_ms": 31.503,
+        "p99_ms": 32.615,
+        "mean_fps": 34.04,
+        "one_percent_low_fps": 29.5,
+        "over_33ms": 2
+      },
+      "active_rt": {
+        "runtimeHWRT": "1",
+        "HWRTReflections": "0",
+        "HWRTScreenProbes": "0",
+        "HWRTRadianceCache": "0",
+        "HWRTDirect": "0",
+        "HWRTShadows": "0",
+        "pinnedLODs": "0",
+        "poolMB": "400",
+        "lumenGlobalHardware": "0",
+        "shadowedChoirPolicy": "per-light; validate GPU pass",
+        "supportsInline": "1",
+        "supportsRaygen": "0"
+      },
+      "settings": {
+        "viewport": "1920x1080",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4"
+      },
+      "log_qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      },
+      "frames_csv_sha256": "b8ae02213d633fd3c52913194871e9323af28dcfa2ffe533b89ea891dd77fe78",
+      "preferences_sha256": "a30d20472a61a6277548159e7d03df4c7e06dc02616801ec5a890eada4ae9139",
+      "wall_clock_sampling": "six real-time legs; no screenshots; isolated menu profile with explicit internal scale"
+    },
+    "t-1080-75-a": {
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/t-1080-75-a",
+      "frame_time_wall": {
+        "frames": 665,
+        "mean_ms": 22.945,
+        "p50_ms": 22.92,
+        "p95_ms": 24.821,
+        "p99_ms": 26.857,
+        "mean_fps": 43.58,
+        "one_percent_low_fps": 36.03,
+        "over_33ms": 0
+      },
+      "active_rt": {
+        "runtimeHWRT": "1",
+        "HWRTReflections": "0",
+        "HWRTScreenProbes": "0",
+        "HWRTRadianceCache": "0",
+        "HWRTDirect": "0",
+        "HWRTShadows": "0",
+        "pinnedLODs": "0",
+        "poolMB": "400",
+        "lumenGlobalHardware": "0",
+        "shadowedChoirPolicy": "per-light; validate GPU pass",
+        "supportsInline": "1",
+        "supportsRaygen": "0"
+      },
+      "settings": {
+        "viewport": "1920x1080",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "75.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4"
+      },
+      "log_qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      },
+      "frames_csv_sha256": "e402bea67488a20db8c58a6df4f78e47f4c3d4d8e91a9a3b5a4717172ebfa5af",
+      "preferences_sha256": "be88670b966db613e61a256a7796089d55d599603d2898f47af95d9d54c7d077",
+      "wall_clock_sampling": "six real-time legs; no screenshots; isolated menu profile with explicit internal scale"
+    },
+    "t-1080-75-b": {
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/t-1080-75-b",
+      "frame_time_wall": {
+        "frames": 665,
+        "mean_ms": 22.943,
+        "p50_ms": 22.871,
+        "p95_ms": 24.978,
+        "p99_ms": 26.554,
+        "mean_fps": 43.59,
+        "one_percent_low_fps": 36.85,
+        "over_33ms": 0
+      },
+      "active_rt": {
+        "runtimeHWRT": "1",
+        "HWRTReflections": "0",
+        "HWRTScreenProbes": "0",
+        "HWRTRadianceCache": "0",
+        "HWRTDirect": "0",
+        "HWRTShadows": "0",
+        "pinnedLODs": "0",
+        "poolMB": "400",
+        "lumenGlobalHardware": "0",
+        "shadowedChoirPolicy": "per-light; validate GPU pass",
+        "supportsInline": "1",
+        "supportsRaygen": "0"
+      },
+      "settings": {
+        "viewport": "1920x1080",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "75.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4"
+      },
+      "log_qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      },
+      "frames_csv_sha256": "9be17ac8217d366442e3b9134d412fcd3bb71e75e9cccde9dc1bda23305a23a4",
+      "preferences_sha256": "be88670b966db613e61a256a7796089d55d599603d2898f47af95d9d54c7d077",
+      "wall_clock_sampling": "six real-time legs; no screenshots; isolated menu profile with explicit internal scale"
+    },
+    "t-1080-83-a": {
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/t-1080-83-a",
+      "frame_time_wall": {
+        "frames": 611,
+        "mean_ms": 24.985,
+        "p50_ms": 25.045,
+        "p95_ms": 26.978,
+        "p99_ms": 28.298,
+        "mean_fps": 40.02,
+        "one_percent_low_fps": 33.6,
+        "over_33ms": 0
+      },
+      "active_rt": {
+        "runtimeHWRT": "1",
+        "HWRTReflections": "0",
+        "HWRTScreenProbes": "0",
+        "HWRTRadianceCache": "0",
+        "HWRTDirect": "0",
+        "HWRTShadows": "0",
+        "pinnedLODs": "0",
+        "poolMB": "400",
+        "lumenGlobalHardware": "0",
+        "shadowedChoirPolicy": "per-light; validate GPU pass",
+        "supportsInline": "1",
+        "supportsRaygen": "0"
+      },
+      "settings": {
+        "viewport": "1920x1080",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "83.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4"
+      },
+      "log_qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      },
+      "frames_csv_sha256": "55e42174610a82a0cdd46672412a021aa20cf9e9b40617f0078f49f9926bfde8",
+      "preferences_sha256": "29ba83d810adee968c7d2c1e63cc2a49827a1dc352ef6cd64f091172a478dcf9",
+      "wall_clock_sampling": "six real-time legs; no screenshots; isolated menu profile with explicit internal scale"
+    },
+    "t-1080-83-b": {
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/t-1080-83-b",
+      "frame_time_wall": {
+        "frames": 609,
+        "mean_ms": 25.072,
+        "p50_ms": 25.095,
+        "p95_ms": 27.233,
+        "p99_ms": 28.309,
+        "mean_fps": 39.88,
+        "one_percent_low_fps": 34.21,
+        "over_33ms": 0
+      },
+      "active_rt": {
+        "runtimeHWRT": "1",
+        "HWRTReflections": "0",
+        "HWRTScreenProbes": "0",
+        "HWRTRadianceCache": "0",
+        "HWRTDirect": "0",
+        "HWRTShadows": "0",
+        "pinnedLODs": "0",
+        "poolMB": "400",
+        "lumenGlobalHardware": "0",
+        "shadowedChoirPolicy": "per-light; validate GPU pass",
+        "supportsInline": "1",
+        "supportsRaygen": "0"
+      },
+      "settings": {
+        "viewport": "1920x1080",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "83.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4"
+      },
+      "log_qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      },
+      "frames_csv_sha256": "1ed07ac28f503f5a19da7317357707c8977c642265c13503861744ea274c54f6",
+      "preferences_sha256": "29ba83d810adee968c7d2c1e63cc2a49827a1dc352ef6cd64f091172a478dcf9",
+      "wall_clock_sampling": "six real-time legs; no screenshots; isolated menu profile with explicit internal scale"
+    },
+    "t-720-cinema-a": {
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/t-720-cinema-a",
+      "frame_time_wall": {
+        "frames": 747,
+        "mean_ms": 20.395,
+        "p50_ms": 20.237,
+        "p95_ms": 22.455,
+        "p99_ms": 23.682,
+        "mean_fps": 49.03,
+        "one_percent_low_fps": 40.88,
+        "over_33ms": 0
+      },
+      "active_rt": {
+        "runtimeHWRT": "1",
+        "HWRTReflections": "0",
+        "HWRTScreenProbes": "0",
+        "HWRTRadianceCache": "0",
+        "HWRTDirect": "0",
+        "HWRTShadows": "0",
+        "pinnedLODs": "0",
+        "poolMB": "400",
+        "lumenGlobalHardware": "0",
+        "shadowedChoirPolicy": "per-light; validate GPU pass",
+        "supportsInline": "1",
+        "supportsRaygen": "0"
+      },
+      "settings": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4"
+      },
+      "log_qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      },
+      "frames_csv_sha256": "8447dcaeec5d7abb5921a561498fdaeeda48b295669860286e7496baaba35753",
+      "preferences_sha256": "a30d20472a61a6277548159e7d03df4c7e06dc02616801ec5a890eada4ae9139",
+      "wall_clock_sampling": "six real-time legs; no screenshots; isolated menu profile with explicit internal scale"
+    },
+    "t-720-cinema-b": {
+      "raw": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/t-720-cinema-b",
+      "frame_time_wall": {
+        "frames": 748,
+        "mean_ms": 20.401,
+        "p50_ms": 20.178,
+        "p95_ms": 22.377,
+        "p99_ms": 23.886,
+        "mean_fps": 49.02,
+        "one_percent_low_fps": 39.8,
+        "over_33ms": 0
+      },
+      "active_rt": {
+        "runtimeHWRT": "1",
+        "HWRTReflections": "0",
+        "HWRTScreenProbes": "0",
+        "HWRTRadianceCache": "0",
+        "HWRTDirect": "0",
+        "HWRTShadows": "0",
+        "pinnedLODs": "0",
+        "poolMB": "400",
+        "lumenGlobalHardware": "0",
+        "shadowedChoirPolicy": "per-light; validate GPU pass",
+        "supportsInline": "1",
+        "supportsRaygen": "0"
+      },
+      "settings": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4"
+      },
+      "log_qa": {
+        "vsm_queue_warnings": 0,
+        "full_mounts_checked": true
+      },
+      "frames_csv_sha256": "4423368e5474f35b087512a19762bac96f5c502eb953e6189467f371893d3aca",
+      "preferences_sha256": "a30d20472a61a6277548159e7d03df4c7e06dc02616801ec5a890eada4ae9139",
+      "wall_clock_sampling": "six real-time legs; no screenshots; isolated menu profile with explicit internal scale"
+    }
+  }
+}

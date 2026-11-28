@@ -1,0 +1,416 @@
+{
+  "scene": "morning, fixed cameras, packaged renderer",
+  "before": {
+    "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/before-232323",
+    "renderer": {
+      "viewport": "1280x720",
+      "GI": "1",
+      "reflections": "1",
+      "HWRTCapable": "1",
+      "projectRayTracing": "0",
+      "lumenHWRTSetting": "1",
+      "LumenGIAllow": "1",
+      "LumenReflectionsAllow": "1",
+      "VolumetricFog": "1",
+      "ShadowQuality": "3",
+      "AAQuality": "3",
+      "ScreenPercentage": "100.0",
+      "VSync": "0"
+    },
+    "raytracing": {
+      "runtimeHWRT": "0",
+      "HWRTReflections": "1",
+      "HWRTScreenProbes": "1",
+      "HWRTRadianceCache": "1",
+      "HWRTDirect": "1",
+      "HWRTShadows": "0",
+      "pinnedLODs": "1",
+      "poolMB": "400"
+    },
+    "quality": {
+      "vsm_queue_warnings": 1,
+      "full_mounts_checked": false
+    },
+    "cameras": {
+      "keep": [
+        5800.0,
+        1800.0,
+        4600.0,
+        14400.0,
+        9500.0,
+        6900.0,
+        54.0
+      ],
+      "ridge-from-walkway": [
+        920.0,
+        -900.0,
+        563.0,
+        14400.0,
+        9500.0,
+        7300.0,
+        78.0
+      ],
+      "court-wide": [
+        -720.0,
+        -2310.0,
+        166.0,
+        795.0,
+        -1370.0,
+        270.0,
+        82.0
+      ],
+      "well": [
+        36.0,
+        -1010.0,
+        168.0,
+        300.0,
+        -1300.0,
+        118.0,
+        73.0
+      ],
+      "relief": [
+        1085.0,
+        -1420.0,
+        185.0,
+        1280.0,
+        -1475.0,
+        215.0,
+        45.0
+      ],
+      "chapel": [
+        850.0,
+        -1540.0,
+        168.0,
+        1325.0,
+        -1650.0,
+        208.0,
+        74.0
+      ],
+      "nave": [
+        1850.0,
+        -1275.0,
+        210.0,
+        2870.0,
+        -1630.0,
+        210.0,
+        81.0
+      ],
+      "bench": [
+        -700.0,
+        -2450.0,
+        160.0,
+        -872.0,
+        -2796.0,
+        80.0,
+        52.0
+      ],
+      "lectern": [
+        2645.0,
+        -1295.0,
+        176.0,
+        2978.0,
+        -1475.0,
+        163.0,
+        52.0
+      ],
+      "votive": [
+        2910.0,
+        -1392.0,
+        210.0,
+        3035.0,
+        -1452.0,
+        210.0,
+        46.0
+      ],
+      "west-window": [
+        2200.0,
+        -1495.0,
+        625.0,
+        1342.0,
+        -1650.0,
+        1090.0,
+        58.0
+      ],
+      "west-exterior": [
+        -430.0,
+        -1830.0,
+        380.0,
+        1339.0,
+        -1650.0,
+        1089.0,
+        63.0
+      ]
+    },
+    "captures": {
+      "keep": {
+        "sha256": "ce52a9d8f7c4b0bd679d5023aa430e3fda468cd1d7bcb884e8cd13479e318b90",
+        "luma_mean": 99.3,
+        "luma_std": 36.93
+      },
+      "ridge-from-walkway": {
+        "sha256": "356dea6e7e6dc3064c1635121464a47bd4bf717238e07e2f3bb1e845b73b5f89",
+        "luma_mean": 98.23,
+        "luma_std": 39.85
+      },
+      "court-wide": {
+        "sha256": "0d2fbbd90710fec4a570ca18bd5e3aefb2f7272f9a3706d08407a494fb88f904",
+        "luma_mean": 81.19,
+        "luma_std": 54.57
+      },
+      "well": {
+        "sha256": "3df7f7940cac860b78b102d09140677e4dffbb95e478d3d215110863cd18203e",
+        "luma_mean": 95.24,
+        "luma_std": 51.73
+      },
+      "relief": {
+        "sha256": "4e7ad5fd278c3f81940e97c43924623573931e544ccd3e6b168773a2a2b2baaf",
+        "luma_mean": 71.25,
+        "luma_std": 28.21
+      },
+      "chapel": {
+        "sha256": "625763d89ccca0aaea43394f46602da0192c31570b39d7fd143d0c79f7401fe9",
+        "luma_mean": 72.6,
+        "luma_std": 45.3
+      },
+      "nave": {
+        "sha256": "65935b71f5bbf6d36e9307e6d33984d2c0f68f2640a503903e4f5a3c11332462",
+        "luma_mean": 20.22,
+        "luma_std": 22.16
+      },
+      "bench": {
+        "sha256": "f507cf3b60808f1d98f2861cd51fbc27c566b2da5e4d4928d81807c288d60bed",
+        "luma_mean": 83.19,
+        "luma_std": 38.15
+      },
+      "lectern": {
+        "sha256": "9437e928ceab2a107d257cc7aead890857c979ac01615a6830c105060236f623",
+        "luma_mean": 14.59,
+        "luma_std": 14.73
+      },
+      "votive": {
+        "sha256": "7ee06abf927f9580f8faffff287bf4da7d9e91713bdf39b136bde5ddbb4c6ce5",
+        "luma_mean": 11.42,
+        "luma_std": 11.97
+      },
+      "west-window": {
+        "sha256": "ec11416d8a6b2a0a6e6e3d1ecc1b4bb6ed5b63524a173e849ebe7a4ee52af542",
+        "luma_mean": 35.48,
+        "luma_std": 53.56
+      },
+      "west-exterior": {
+        "sha256": "440c05c3aa962d7161ba7da77aef80bc1da4329d87a9b1a90342b63de876f814",
+        "luma_mean": 103.27,
+        "luma_std": 63.35
+      }
+    }
+  },
+  "after": {
+    "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/delivery-122046/gallery",
+    "renderer": {
+      "viewport": "1280x720",
+      "GI": "1",
+      "reflections": "1",
+      "HWRTCapable": "1",
+      "projectRayTracing": "1",
+      "lumenHWRTSetting": "0",
+      "LumenGIAllow": "1",
+      "LumenReflectionsAllow": "1",
+      "VolumetricFog": "1",
+      "ShadowQuality": "3",
+      "AAQuality": "3",
+      "ScreenPercentage": "100.0",
+      "VSync": "0",
+      "AntiAliasingMethod": "4"
+    },
+    "raytracing": {
+      "runtimeHWRT": "1",
+      "HWRTReflections": "0",
+      "HWRTScreenProbes": "0",
+      "HWRTRadianceCache": "0",
+      "HWRTDirect": "0",
+      "HWRTShadows": "0",
+      "pinnedLODs": "0",
+      "poolMB": "400",
+      "lumenGlobalHardware": "0",
+      "shadowedChoirPolicy": "per-light; validate GPU pass",
+      "supportsInline": "1",
+      "supportsRaygen": "0"
+    },
+    "quality": {
+      "vsm_queue_warnings": 0,
+      "full_mounts_checked": true
+    },
+    "cameras": {
+      "keep": [
+        5800.0,
+        1800.0,
+        4600.0,
+        14400.0,
+        9500.0,
+        6900.0,
+        54.0
+      ],
+      "ridge-from-walkway": [
+        920.0,
+        -900.0,
+        563.0,
+        14400.0,
+        9500.0,
+        7300.0,
+        78.0
+      ],
+      "court-wide": [
+        -720.0,
+        -2310.0,
+        166.0,
+        795.0,
+        -1370.0,
+        270.0,
+        82.0
+      ],
+      "well": [
+        36.0,
+        -1010.0,
+        168.0,
+        300.0,
+        -1300.0,
+        118.0,
+        73.0
+      ],
+      "relief": [
+        1085.0,
+        -1420.0,
+        185.0,
+        1280.0,
+        -1475.0,
+        215.0,
+        45.0
+      ],
+      "chapel": [
+        850.0,
+        -1540.0,
+        168.0,
+        1325.0,
+        -1650.0,
+        208.0,
+        74.0
+      ],
+      "nave": [
+        1850.0,
+        -1275.0,
+        210.0,
+        2870.0,
+        -1630.0,
+        210.0,
+        81.0
+      ],
+      "bench": [
+        -700.0,
+        -2450.0,
+        160.0,
+        -872.0,
+        -2796.0,
+        80.0,
+        52.0
+      ],
+      "lectern": [
+        2645.0,
+        -1295.0,
+        176.0,
+        2978.0,
+        -1475.0,
+        163.0,
+        52.0
+      ],
+      "votive": [
+        2910.0,
+        -1392.0,
+        210.0,
+        3035.0,
+        -1452.0,
+        210.0,
+        46.0
+      ],
+      "west-window": [
+        2200.0,
+        -1495.0,
+        625.0,
+        1342.0,
+        -1650.0,
+        1090.0,
+        58.0
+      ],
+      "west-exterior": [
+        -430.0,
+        -1830.0,
+        380.0,
+        1339.0,
+        -1650.0,
+        1089.0,
+        63.0
+      ]
+    },
+    "captures": {
+      "keep": {
+        "sha256": "e8fce37e12879acca4221efa447e1ae5426e8313cccd2dda0b8cbf41f1be77b6",
+        "luma_mean": 97.82,
+        "luma_std": 38.35
+      },
+      "ridge-from-walkway": {
+        "sha256": "dfdfd58e7a2b0c3c485a6809812a4a42b4b4de36f67da7e513da57a3a74957e4",
+        "luma_mean": 95.64,
+        "luma_std": 44.41
+      },
+      "court-wide": {
+        "sha256": "73f4c69f1d0bb3c54aaa19e6d592aac6322ddbd8bf3bc80ad76dd9e5cf713948",
+        "luma_mean": 84.9,
+        "luma_std": 54.33
+      },
+      "well": {
+        "sha256": "fe35b785c70a68ae52aa3e27d655a8d8ae03b81cc84e85102ee2663d5bfe532e",
+        "luma_mean": 99.59,
+        "luma_std": 53.91
+      },
+      "relief": {
+        "sha256": "f8b14a1afc6299ddabe3e1dca67cc035051dc00a5174eb4655417deeede455cf",
+        "luma_mean": 96.16,
+        "luma_std": 53.99
+      },
+      "chapel": {
+        "sha256": "0c552c2c6c773caf8c83446ecc841762fd4dcc007e3c628b99657052051eeff3",
+        "luma_mean": 84.97,
+        "luma_std": 55.04
+      },
+      "nave": {
+        "sha256": "a7088254169a4d79087d64e232047947ce35cbf9aa29940467d7cea76154151a",
+        "luma_mean": 20.94,
+        "luma_std": 25.64
+      },
+      "bench": {
+        "sha256": "713959ace0c46a1a650fc50f2a0f88b80ea2ad75926177bedf7b5ac9a00bf688",
+        "luma_mean": 83.34,
+        "luma_std": 36.97
+      },
+      "lectern": {
+        "sha256": "d684dab77cf79a8ed81763c01bdc5a340d5e1eaa1adc2baeacce47ff60515101",
+        "luma_mean": 44.03,
+        "luma_std": 58.65
+      },
+      "votive": {
+        "sha256": "06388db4c8a2dc57d4aa3d00d2e89fe9c11fd1b706af585d256f4b60960dc1f1",
+        "luma_mean": 84.69,
+        "luma_std": 76.48
+      },
+      "west-window": {
+        "sha256": "e452a762c4cd373cb85b35106382f78e960c126f660da182d88ac5fe9d4154b5",
+        "luma_mean": 28.36,
+        "luma_std": 59.29
+      },
+      "west-exterior": {
+        "sha256": "a05d0a7a299526a879045713406b51b197baf774c4929f0cef7d6dd0f9efd6f6",
+        "luma_mean": 100.92,
+        "luma_std": 58.39
+      }
+    }
+  }
+}

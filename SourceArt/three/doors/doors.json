@@ -1,0 +1,538 @@
+{
+  "version": 1,
+  "source": {
+    "commit": "a7de377916c5c39f15acfefe524a07599197eacd",
+    "leaves": [
+      {
+        "id": "gatehouse",
+        "object": "gatehouse-leaf",
+        "triangles": 638,
+        "includedMeshes": 8
+      },
+      {
+        "id": "gate",
+        "object": "S4-stair-gate",
+        "triangles": 3216,
+        "includedMeshes": 4
+      },
+      {
+        "id": "chapelFrontL",
+        "object": "chapel-west-south-leaf",
+        "triangles": 3272,
+        "includedMeshes": 3
+      },
+      {
+        "id": "chapelFrontR",
+        "object": "chapel-west-north-leaf",
+        "triangles": 3272,
+        "includedMeshes": 3
+      }
+    ]
+  },
+  "glb": "Doors.glb",
+  "targetMap": "/Game/Maps/ThreePlayable",
+  "coordinateSpace": {
+    "glTF": "Three render metres; local pivots are at each hinge and retain authored scale in geometry",
+    "UE": "Interchange maps (x,y,z) to (x,z,y)*100; UE yaw uses the closed actor plus the signed open delta",
+    "hingeOrigin": true
+  },
+  "included": [
+    "gatehouse: oak leaf, two iron straps, ring, bolt brackets/bar/knob, hinge-side hardware",
+    "gate: forged-iron bars, spear collars/tips and two hinge straps; exported in repaired closed state",
+    "chapelFrontL/R: boarded oak leaves, internal braces, strap iron and hand-iron fittings"
+  ],
+  "omitted": [
+    "fixed jamb/keeper strike, floor sockets/pins and surrounding masonry",
+    "gate repair wedge and loose chain (gateJam), which are not part of the playable leaf",
+    "door frames, arch stones and collision-only door boxes",
+    "shader-only world-space wear/rust and chapel contact modulation; glTF retains the source PBR factors and embedded albedo/normal/roughness-metalness/AO maps, but GLSL is not baked"
+  ],
+  "doors": [
+    {
+      "id": "gatehouse",
+      "actorTag": "AW_Door_gatehouse",
+      "sourceObject": "gatehouse-leaf",
+      "sourceMeshCount": 8,
+      "triangles": 638,
+      "materials": [
+        {
+          "name": "AW_Door_Gatehouse_Oak",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-weathered-wood:onBeforeCompile() {}:aw-timber-0000",
+          "baseColor": "#9a8262",
+          "roughness": 0.82,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "aoMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Door_Gatehouse_Iron",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "localBox": {
+        "min": [
+          -1.1920929132713809e-8,
+          0,
+          -0.07141267508268356
+        ],
+        "max": [
+          1.600000023841858,
+          2.5999999046325684,
+          0.16387175023555756
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -0.0000011920929132713809,
+          -7.141267508268356,
+          0
+        ],
+        "max": [
+          160.0000023841858,
+          16.387175023555756,
+          259.99999046325684
+        ]
+      },
+      "actorLocationCm": [
+        -80,
+        -25,
+        0
+      ],
+      "closedYawDeg": 0,
+      "bakedPivotScale": [
+        1,
+        1,
+        1
+      ],
+      "hingeAtOrigin": true,
+      "openYawDeg": -94.5,
+      "openYawDeltaDeg": -94.5,
+      "tags": [
+        "AW_Door_gatehouse",
+        "AW_OpenYaw=-94.5"
+      ],
+      "pivotScaleAtOpen": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "gate",
+      "actorTag": "AW_Door_gate",
+      "sourceObject": "S4-stair-gate",
+      "sourceMeshCount": 4,
+      "triangles": 3216,
+      "materials": [
+        {
+          "name": "AW_Door_Gate_Iron",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Door_Gate_HighlightIron",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "onBeforeCompile() {}",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.4,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "localBox": {
+        "min": [
+          -0.019555551931262016,
+          -1.9143064022841827e-8,
+          -0.023000000044703484
+        ],
+        "max": [
+          1.5822222232818604,
+          2.395932197570801,
+          0.03921690583229065
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -1.9555551931262016,
+          -2.3000000044703484,
+          -0.0000019143064022841827
+        ],
+        "max": [
+          158.22222232818604,
+          3.921690583229065,
+          239.59321975708008
+        ]
+      },
+      "actorLocationCm": [
+        2400,
+        -2039.9999999999998,
+        400
+      ],
+      "closedYawDeg": -90,
+      "bakedPivotScale": [
+        0.8888888888888896,
+        0.8135593220338984,
+        1
+      ],
+      "hingeAtOrigin": true,
+      "openYawDeg": -180,
+      "openYawDeltaDeg": -90,
+      "tags": [
+        "AW_Door_gate",
+        "AW_OpenYaw=-90"
+      ],
+      "pivotScaleAtOpen": [
+        0.8888888888888896,
+        0.8135593220338984,
+        1
+      ]
+    },
+    {
+      "id": "chapelFrontL",
+      "actorTag": "AW_Door_chapelFrontL",
+      "sourceObject": "chapel-west-south-leaf",
+      "sourceMeshCount": 3,
+      "triangles": 3272,
+      "materials": [
+        {
+          "name": "AW_Door_Chapel_Oak",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-weathered-wood:onBeforeCompile() {}:aw-timber-0010:hero-chapel-oak",
+          "baseColor": "#9a8262",
+          "roughness": 0.8,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "aoMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Door_Chapel_StrapIron",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron:hero-chapel-scale",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Door_Chapel_HandleIron",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron:hero-chapel-hand-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "localBox": {
+        "min": [
+          -0.012000001966953278,
+          0.017999999225139618,
+          -0.12026824057102203
+        ],
+        "max": [
+          0.890500009059906,
+          3.1760241985321045,
+          0.12026824057102203
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -1.2000001966953278,
+          -12.026824057102203,
+          1.7999999225139618
+        ],
+        "max": [
+          89.0500009059906,
+          12.026824057102203,
+          317.60241985321045
+        ]
+      },
+      "actorLocationCm": [
+        1325,
+        -1560,
+        45
+      ],
+      "closedYawDeg": -90,
+      "bakedPivotScale": [
+        1,
+        1,
+        1
+      ],
+      "hingeAtOrigin": true,
+      "openYawDeg": -4.5,
+      "openYawDeltaDeg": 85.5,
+      "tags": [
+        "AW_Door_chapelFrontL",
+        "AW_OpenYaw=85.5"
+      ],
+      "pivotScaleAtOpen": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "chapelFrontR",
+      "actorTag": "AW_Door_chapelFrontR",
+      "sourceObject": "chapel-west-north-leaf",
+      "sourceMeshCount": 3,
+      "triangles": 3272,
+      "materials": [
+        {
+          "name": "AW_Door_Chapel_Oak",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-weathered-wood:onBeforeCompile() {}:aw-timber-0010:hero-chapel-oak",
+          "baseColor": "#9a8262",
+          "roughness": 0.8,
+          "metalness": 0,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "aoMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Door_Chapel_StrapIron",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron:hero-chapel-scale",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        },
+        {
+          "name": "AW_Door_Chapel_HandleIron",
+          "type": "MeshStandardMaterial",
+          "sourceCacheKey": "aw-iron:hero-chapel-hand-iron",
+          "baseColor": "#2a2b2e",
+          "roughness": 0.85,
+          "metalness": 0.83,
+          "side": 0,
+          "transparent": false,
+          "opacity": 1,
+          "maps": {
+            "map": {
+              "name": "",
+              "mimeType": null
+            },
+            "normalMap": {
+              "name": "",
+              "mimeType": null
+            },
+            "roughnessMap": {
+              "name": "",
+              "mimeType": null
+            }
+          }
+        }
+      ],
+      "localBox": {
+        "min": [
+          -0.012000001966953278,
+          0.017999999225139618,
+          -0.12026824057102203
+        ],
+        "max": [
+          0.890500009059906,
+          3.1760241985321045,
+          0.12026824057102203
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -1.2000001966953278,
+          -12.026824057102203,
+          1.7999999225139618
+        ],
+        "max": [
+          89.0500009059906,
+          12.026824057102203,
+          317.60241985321045
+        ]
+      },
+      "actorLocationCm": [
+        1325,
+        -1739.9999999999998,
+        45
+      ],
+      "closedYawDeg": 90,
+      "bakedPivotScale": [
+        1,
+        1,
+        1
+      ],
+      "hingeAtOrigin": true,
+      "openYawDeg": 4.5,
+      "openYawDeltaDeg": -85.5,
+      "tags": [
+        "AW_Door_chapelFrontR",
+        "AW_OpenYaw=-85.5"
+      ],
+      "pivotScaleAtOpen": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

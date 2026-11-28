@@ -1,0 +1,150 @@
+{
+  "slope-a": [
+    {
+      "label": "a",
+      "angle_deg": 205.0,
+      "radius_m": 18.0,
+      "scale": 26.0,
+      "mode": "drop",
+      "height_value_m": 2.0,
+      "yaw_deg": 150.0,
+      "terrain_at_center_m": 48.261429895224744,
+      "target_plateau_top_m": 48.05520406319,
+      "ue_component_location_cm": [
+        12766.35645184259,
+        8521.483795348962,
+        3355.0567372853675
+      ]
+    },
+    {
+      "label": "b",
+      "angle_deg": 240.0,
+      "radius_m": 22.0,
+      "scale": 28.0,
+      "mode": "drop",
+      "height_value_m": 3.0,
+      "yaw_deg": 180.0,
+      "terrain_at_center_m": 45.671951024654064,
+      "target_plateau_top_m": 47.05520406319,
+      "ue_component_location_cm": [
+        13415.143403118733,
+        7390.378588719257,
+        3143.4826088981654
+      ]
+    },
+    {
+      "label": "c",
+      "angle_deg": 280.0,
+      "radius_m": 26.0,
+      "scale": 26.0,
+      "mode": "drop",
+      "height_value_m": 4.5,
+      "yaw_deg": 240.0,
+      "terrain_at_center_m": 31.914079490276304,
+      "target_plateau_top_m": 45.55520406319,
+      "ue_component_location_cm": [
+        15069.288595451797,
+        6937.210310676817,
+        3105.0567372853675
+      ]
+    },
+    {
+      "label": "d",
+      "angle_deg": 315.0,
+      "radius_m": 28.0,
+      "scale": 24.0,
+      "mode": "drop",
+      "height_value_m": 6.0,
+      "yaw_deg": 300.0,
+      "terrain_at_center_m": 23.837593522044898,
+      "target_plateau_top_m": 44.05520406319,
+      "ue_component_location_cm": [
+        16482.25387273148,
+        7693.158047240384,
+        3066.63086567257
+      ]
+    }
+  ],
+  "slope-b": [
+    {
+      "label": "a",
+      "angle_deg": 200.0,
+      "radius_m": 17.0,
+      "scale": 28.0,
+      "mode": "drop",
+      "height_value_m": 1.5,
+      "yaw_deg": 120.0,
+      "terrain_at_center_m": 48.92224560197798,
+      "target_plateau_top_m": 48.55520406319,
+      "ue_component_location_cm": [
+        12683.10851168662,
+        8716.66588268986,
+        3293.4826088981654
+      ]
+    },
+    {
+      "label": "b",
+      "angle_deg": 235.0,
+      "radius_m": 21.0,
+      "scale": 30.0,
+      "mode": "drop",
+      "height_value_m": 2.5,
+      "yaw_deg": 180.0,
+      "terrain_at_center_m": 47.34004272461049,
+      "target_plateau_top_m": 47.55520406319,
+      "ue_component_location_cm": [
+        13318.85741557573,
+        7560.817646684212,
+        3081.908480510963
+      ]
+    },
+    {
+      "label": "c",
+      "angle_deg": 270.0,
+      "radius_m": 25.0,
+      "scale": 28.0,
+      "mode": "drop",
+      "height_value_m": 3.8,
+      "yaw_deg": 240.0,
+      "terrain_at_center_m": 36.22704267501831,
+      "target_plateau_top_m": 46.25520406319,
+      "ue_component_location_cm": [
+        14634.557436096069,
+        6997.534350701525,
+        3063.4826088981663
+      ]
+    },
+    {
+      "label": "d",
+      "angle_deg": 305.0,
+      "radius_m": 28.0,
+      "scale": 26.0,
+      "mode": "drop",
+      "height_value_m": 5.2,
+      "yaw_deg": 300.0,
+      "terrain_at_center_m": 22.982639637309866,
+      "target_plateau_top_m": 44.855204063189994,
+      "ue_component_location_cm": [
+        16116.89848097617,
+        7393.852730100432,
+        3035.0567372853675
+      ]
+    },
+    {
+      "label": "e",
+      "angle_deg": 335.0,
+      "radius_m": 30.0,
+      "scale": 24.0,
+      "mode": "drop",
+      "height_value_m": 6.5,
+      "yaw_deg": 60.0,
+      "terrain_at_center_m": 27.108586317761095,
+      "target_plateau_top_m": 43.55520406319,
+      "ue_component_location_cm": [
+        16917.87413017046,
+        8234.258628462308,
+        3016.63086567257
+      ]
+    }
+  ]
+}

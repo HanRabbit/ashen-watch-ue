@@ -1,0 +1,51 @@
+constants	0.016667	360.000000	300.000000	90.000000	60.000000	100.000000	300.000000	3.000000	3.000000	180.000000	180.000000
+target.lantern	lantern	1.800000	0.950000	-6.300000	1F	lantern	true	拾取提灯	
+target.board	board	2.950000	1.500000	-1.600000	1F	board	true	查看任务板	
+target.refuel	refuel	2.200000	1.000000	-4.500000	1F	refuel	false	补油台	先拾取提灯
+target.hearth	hearth	-2.200000	0.900000	-4.400000	1F	hearth	false	壁炉（炉火正旺）	入夜后可在此等待晨曦
+target.pot	pot	-2.450000	0.850000	-2.550000	1F	pot	true	用储备食材做热食	
+target.woodpile	woodpile	-2.200000	0.600000	-6.450000	1F	woodpile	false	柴堆	入夜后才需要添柴
+target.ghDoor	ghDoor	-0.350000	1.200000	0.250000	1F	ghDoor	false	门房门	先拾取提灯并看过任务板
+target.bolt	bolt	0.500000	1.250000	-0.100000	1F	bolt	false	损坏的门闩	先完成门房里的准备
+target.bell	bell	1.360000	1.600000	1.040000	1F	bell	false	晨钟（缺钟舌）	入夜后到礼拜堂祭台取出钟舌
+target.shelf	shelf	-9.250000	1.100000	5.150000	1F	shelf	true	取走货架物资（木 2、铁 2、油 1）	
+target.lamp	lamp	-5.000000	1.900000	28.650000	1F	lamp	false	缺件的壁灯	先完成门房里的准备
+target.gate	gate	24.000000	5.200000	21.200000	2F	gate	false	卡死的栅门	先完成门房里的准备
+target.crate	crate	12.100000	1.350000	20.600000	1F	crate	true	取走货箱物资（木 2、铁 2、油 1）	
+target.chapelFront	chapelFront	13.250000	1.650000	16.500000	1F	chapelFront	true	打开礼拜堂正门	
+target.flask	flask	14.800000	-2.000000	13.000000	B1	flask	true	拾取油瓶（油 1）	
+target.chest	chest	28.400000	1.700000	16.500000	1F	chest	false	祭台匣（上锁）	入夜后才会开启
+target.cellar	cellar	5.900000	-1.800000	6.850000	B1	cellar	false	地下封门	封死的石拱后有风声——日后再探
+target.cot	cot	0.600000	0.500000	-7.300000	1F	cot	false	床铺	先拾取提灯并看过任务板
+target.brazierChapel	brazierChapel	27.000000	1.450000	18.500000	1F	brazierChapel	false	祭台火盆（未点）	需要 1 份灯油
+target.brazierSide	brazierSide	-9.200000	5.000000	14.000000	2F	brazierSide	false	步道火盆（未点）	需要 1 份灯油
+tutorial.clock	tutorial	0.000000	0.000000	0.000000
+tutorial.lantern	tutorial	true	true	59.983333
+tutorial.after_one_second	tutorial	0.000000	58.983333
+tutorial.board_open	tutorial	false	true	58.966667
+tutorial.day_start	day	0.000000	0.000000	58.950000
+supplies	4.000000	4.000000	3.000000	true	true	true
+supplies.twice	4.000000	4.000000	3.000000
+food.once	0.000000	80.000000	99.966667
+food.twice	0.000000	80.000000	99.933333
+repair.open	false	4.000000	4.000000	lamp
+repair.lamp	true	2.000000	3.000000
+repair.lamp.repeat	true	2.000000	3.000000
+repair.gate	true	1.000000	1.000000
+repair.bolt_fail	false	false	1.000000	1.000000	
+lantern.lit10	50.000000	true	false
+lantern.raise10	17.000000	true	true
+lantern.off10	17.000000	false	false	17.000000
+lantern.empty	0.000000	false	false
+refuel.three	300.000000	2.000000
+refuel.full	300.000000	2.000000	
+refuel.overflow	201.000000	2.000000
+refuel.exact	300.000000	1.000000
+fixed.lit	179.983333	180.000000	0.000000
+fixed.ten	169.983333	170.000000
+dusk.warning	day	300.000000	1.000000	true
+dusk.boundary	dusk	0.000000	61.000000	39.000000	0.000000	true	1.000000
+door.open	true
+door.body_block	true	门口有东西挡着，关不上
+door.close	false
+los.bell	bolt

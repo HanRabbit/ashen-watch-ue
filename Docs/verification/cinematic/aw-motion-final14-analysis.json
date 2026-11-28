@@ -1,0 +1,812 @@
+{
+  "schema": 1,
+  "source_csv": "Saved/MotionReview/replay-UfUljylN/motion_review.csv",
+  "input": "W walk; W+Shift run; release stop; D strafe; S back; scripted 180 control turn; W after turn; W+D diagonal; release",
+  "capture": "real PIE PlayerController::InputKey; no direct Walker/bone mutation",
+  "timing": "time-axis checks; 30 Hz fixed-step runner expected but not required",
+  "stages": {
+    "idle": {
+      "samples": 20,
+      "duration_s": 0.6333,
+      "travel_cm": 0.0,
+      "average_path_speed_mps": 0.0,
+      "median_path_speed_mps": 0.0,
+      "median_measured_speed_mps": 0.0,
+      "last_measured_speed_mps": 0.0,
+      "last_gait": 0,
+      "left_plants": 0,
+      "right_plants": 0,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 0.0,
+      "median_mesh_axis_to_actor_deg": 0.0,
+      "median_forward_speed_mps": 0.0,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": 0.0,
+      "last_left_planted": 1,
+      "last_right_planted": 1
+    },
+    "walk": {
+      "samples": 56,
+      "duration_s": 1.8333,
+      "travel_cm": 330.0,
+      "average_path_speed_mps": 1.8,
+      "median_path_speed_mps": 1.8,
+      "median_measured_speed_mps": 1.8,
+      "last_measured_speed_mps": 1.8,
+      "last_gait": 1,
+      "left_plants": 2,
+      "right_plants": 3,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": -0.022,
+      "median_mesh_axis_to_actor_deg": 0.0013,
+      "median_forward_speed_mps": 1.8,
+      "median_right_speed_mps": -0.0,
+      "median_forward_dot": 1.0,
+      "last_left_planted": 0,
+      "last_right_planted": 1
+    },
+    "sprint": {
+      "samples": 47,
+      "duration_s": 1.5333,
+      "travel_cm": 475.333,
+      "average_path_speed_mps": 3.1,
+      "median_path_speed_mps": 3.1,
+      "median_measured_speed_mps": 3.1,
+      "last_measured_speed_mps": 3.1,
+      "last_gait": 3,
+      "left_plants": 5,
+      "right_plants": 6,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": -0.038,
+      "median_mesh_axis_to_actor_deg": -0.0009,
+      "median_forward_speed_mps": 3.1,
+      "median_right_speed_mps": -0.0,
+      "median_forward_dot": 1.0,
+      "last_left_planted": 0,
+      "last_right_planted": 1
+    },
+    "stop": {
+      "samples": 20,
+      "duration_s": 0.6333,
+      "travel_cm": 0.0,
+      "average_path_speed_mps": 0.0,
+      "median_path_speed_mps": 0.0,
+      "median_measured_speed_mps": 0.0,
+      "last_measured_speed_mps": 0.0,
+      "last_gait": 0,
+      "left_plants": 6,
+      "right_plants": 6,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 0.061,
+      "median_mesh_axis_to_actor_deg": 0.0,
+      "median_forward_speed_mps": 0.0,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": 0.0,
+      "last_left_planted": 1,
+      "last_right_planted": 1
+    },
+    "strafe": {
+      "samples": 30,
+      "duration_s": 0.9667,
+      "travel_cm": 169.773,
+      "average_path_speed_mps": 1.7563,
+      "median_path_speed_mps": 1.8,
+      "median_measured_speed_mps": 1.8,
+      "last_measured_speed_mps": 0.532,
+      "last_gait": 1,
+      "left_plants": 8,
+      "right_plants": 9,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": -0.006,
+      "median_mesh_axis_to_actor_deg": -0.0017,
+      "median_forward_speed_mps": 0.0,
+      "median_right_speed_mps": 1.8,
+      "median_forward_dot": 0.0,
+      "last_left_planted": 1,
+      "last_right_planted": 1
+    },
+    "back": {
+      "samples": 27,
+      "duration_s": 0.8667,
+      "travel_cm": 156.0,
+      "average_path_speed_mps": 1.8,
+      "median_path_speed_mps": 1.8,
+      "median_measured_speed_mps": 1.8,
+      "last_measured_speed_mps": 1.8,
+      "last_gait": 1,
+      "left_plants": 10,
+      "right_plants": 11,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": -0.005,
+      "median_mesh_axis_to_actor_deg": 0.0125,
+      "median_forward_speed_mps": -1.8,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": -1.0,
+      "last_left_planted": 1,
+      "last_right_planted": 1
+    },
+    "settle": {
+      "samples": 17,
+      "duration_s": 0.5333,
+      "travel_cm": 0.0,
+      "average_path_speed_mps": 0.0,
+      "median_path_speed_mps": 0.0,
+      "median_measured_speed_mps": 0.0,
+      "last_measured_speed_mps": 0.0,
+      "last_gait": 0,
+      "left_plants": 11,
+      "right_plants": 11,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 0.011,
+      "median_mesh_axis_to_actor_deg": 0.0,
+      "median_forward_speed_mps": 0.0,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": 0.0,
+      "last_left_planted": 1,
+      "last_right_planted": 1
+    },
+    "turn180": {
+      "samples": 27,
+      "duration_s": 0.8667,
+      "travel_cm": 0.0,
+      "average_path_speed_mps": 0.0,
+      "median_path_speed_mps": 0.0,
+      "median_measured_speed_mps": 0.0,
+      "last_measured_speed_mps": 0.0,
+      "last_gait": 1,
+      "left_plants": 12,
+      "right_plants": 13,
+      "actor_yaw_delta_deg": -180.0,
+      "control_yaw_delta_deg": -180.0,
+      "mesh_axis_yaw_delta_deg": 179.998,
+      "median_mesh_axis_to_actor_deg": -0.5236,
+      "median_forward_speed_mps": 0.0,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": 0.0,
+      "last_left_planted": 1,
+      "last_right_planted": 1,
+      "turn_metrics": {
+        "start_s": 7.2667,
+        "duration_s": 0.8667,
+        "start_actor_yaw_deg": -90.0,
+        "start_mesh_axis_yaw_deg": -90.0,
+        "target_actor_yaw_deg": 90.0,
+        "expected_actor_delta_deg": -180.0,
+        "mesh_axis_delta_deg": 179.998,
+        "mesh_delta_abs_error_deg": 0.002,
+        "settled_time_2deg_s": 0.4,
+        "settled_time_0_5deg_s": 0.5,
+        "steady_window_s": 0.5667,
+        "steady_window_samples": 10,
+        "steady_max_abs_error_deg": 0.1587,
+        "steady_median_abs_error_deg": 0.02,
+        "final_abs_error_deg": 0.0024,
+        "final_actor_control_error_deg": 0.0,
+        "angular_peak_deg_s": 687.62,
+        "angular_peak_step_deg": 22.918,
+        "overshoot_deg": 0.0,
+        "raw_samples": 27
+      }
+    },
+    "walk_after_turn": {
+      "samples": 36,
+      "duration_s": 1.1667,
+      "travel_cm": 210.0,
+      "average_path_speed_mps": 1.8,
+      "median_path_speed_mps": 1.8,
+      "median_measured_speed_mps": 1.8,
+      "last_measured_speed_mps": 1.8,
+      "last_gait": 1,
+      "left_plants": 14,
+      "right_plants": 14,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 0.017,
+      "median_mesh_axis_to_actor_deg": 0.0056,
+      "median_forward_speed_mps": 1.8,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": 1.0,
+      "last_left_planted": 1,
+      "last_right_planted": 0
+    },
+    "diag_forward_right": {
+      "samples": 36,
+      "duration_s": 1.1667,
+      "travel_cm": 210.0,
+      "average_path_speed_mps": 1.8,
+      "median_path_speed_mps": 1.8,
+      "median_measured_speed_mps": 1.8,
+      "last_measured_speed_mps": 1.8,
+      "last_gait": 1,
+      "left_plants": 16,
+      "right_plants": 16,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": 0.006,
+      "median_mesh_axis_to_actor_deg": -0.0012,
+      "median_forward_speed_mps": 1.2728,
+      "median_right_speed_mps": 1.2728,
+      "median_forward_dot": 0.7071,
+      "last_left_planted": 1,
+      "last_right_planted": 0
+    },
+    "diag_stop": {
+      "samples": 20,
+      "duration_s": 0.6333,
+      "travel_cm": 0.0,
+      "average_path_speed_mps": 0.0,
+      "median_path_speed_mps": 0.0,
+      "median_measured_speed_mps": 0.0,
+      "last_measured_speed_mps": 0.0,
+      "last_gait": 0,
+      "left_plants": 16,
+      "right_plants": 17,
+      "actor_yaw_delta_deg": 0.0,
+      "control_yaw_delta_deg": 0.0,
+      "mesh_axis_yaw_delta_deg": -0.021,
+      "median_mesh_axis_to_actor_deg": -0.0,
+      "median_forward_speed_mps": 0.0,
+      "median_right_speed_mps": 0.0,
+      "median_forward_dot": 0.0,
+      "last_left_planted": 1,
+      "last_right_planted": 1
+    }
+  },
+  "checks": [
+    {
+      "name": "all replay stages present",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "CSV time is monotonic",
+      "ok": true,
+      "detail": "time is nondecreasing"
+    },
+    {
+      "name": "CSV has real repeated samples",
+      "ok": true,
+      "detail": "samples=336"
+    },
+    {
+      "name": "frame capture is not a single static tick",
+      "ok": true,
+      "detail": "max_gap_s=0.0333"
+    },
+    {
+      "name": "idle motion contract",
+      "ok": true,
+      "detail": "{\"samples\":20,\"duration_s\":0.6333,\"travel_cm\":0.0,\"average_path_speed_mps\":0.0,\"median_path_speed_mps\":0.0,\"median_measured_speed_mps\":0.0,\"last_measured_speed_mps\":0.0,\"last_gait\":0,\"left_plants\":0,\"right_plants\":0,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":0.0,\"median_mesh_axis_to_actor_deg\":0.0,\"median_forward_speed_mps\":0.0,\"median_right_speed_mps\":0.0,\"median_forward_dot\":0.0,\"last_left_planted\":1,\"last_right_planted\":1}"
+    },
+    {
+      "name": "walk motion contract",
+      "ok": true,
+      "detail": "{\"samples\":56,\"duration_s\":1.8333,\"travel_cm\":330.0,\"average_path_speed_mps\":1.8,\"median_path_speed_mps\":1.8,\"median_measured_speed_mps\":1.8,\"last_measured_speed_mps\":1.8,\"last_gait\":1,\"left_plants\":2,\"right_plants\":3,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":-0.022,\"median_mesh_axis_to_actor_deg\":0.0013,\"median_forward_speed_mps\":1.8,\"median_right_speed_mps\":-0.0,\"median_forward_dot\":1.0,\"last_left_planted\":0,\"last_right_planted\":1}"
+    },
+    {
+      "name": "sprint motion contract",
+      "ok": true,
+      "detail": "{\"samples\":47,\"duration_s\":1.5333,\"travel_cm\":475.333,\"average_path_speed_mps\":3.1,\"median_path_speed_mps\":3.1,\"median_measured_speed_mps\":3.1,\"last_measured_speed_mps\":3.1,\"last_gait\":3,\"left_plants\":5,\"right_plants\":6,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":-0.038,\"median_mesh_axis_to_actor_deg\":-0.0009,\"median_forward_speed_mps\":3.1,\"median_right_speed_mps\":-0.0,\"median_forward_dot\":1.0,\"last_left_planted\":0,\"last_right_planted\":1}"
+    },
+    {
+      "name": "stop motion contract",
+      "ok": true,
+      "detail": "{\"samples\":20,\"duration_s\":0.6333,\"travel_cm\":0.0,\"average_path_speed_mps\":0.0,\"median_path_speed_mps\":0.0,\"median_measured_speed_mps\":0.0,\"last_measured_speed_mps\":0.0,\"last_gait\":0,\"left_plants\":6,\"right_plants\":6,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":0.061,\"median_mesh_axis_to_actor_deg\":0.0,\"median_forward_speed_mps\":0.0,\"median_right_speed_mps\":0.0,\"median_forward_dot\":0.0,\"last_left_planted\":1,\"last_right_planted\":1}"
+    },
+    {
+      "name": "strafe motion contract",
+      "ok": true,
+      "detail": "{\"samples\":30,\"duration_s\":0.9667,\"travel_cm\":169.773,\"average_path_speed_mps\":1.7563,\"median_path_speed_mps\":1.8,\"median_measured_speed_mps\":1.8,\"last_measured_speed_mps\":0.532,\"last_gait\":1,\"left_plants\":8,\"right_plants\":9,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":-0.006,\"median_mesh_axis_to_actor_deg\":-0.0017,\"median_forward_speed_mps\":0.0,\"median_right_speed_mps\":1.8,\"median_forward_dot\":0.0,\"last_left_planted\":1,\"last_right_planted\":1}"
+    },
+    {
+      "name": "back motion contract",
+      "ok": true,
+      "detail": "{\"samples\":27,\"duration_s\":0.8667,\"travel_cm\":156.0,\"average_path_speed_mps\":1.8,\"median_path_speed_mps\":1.8,\"median_measured_speed_mps\":1.8,\"last_measured_speed_mps\":1.8,\"last_gait\":1,\"left_plants\":10,\"right_plants\":11,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":-0.005,\"median_mesh_axis_to_actor_deg\":0.0125,\"median_forward_speed_mps\":-1.8,\"median_right_speed_mps\":0.0,\"median_forward_dot\":-1.0,\"last_left_planted\":1,\"last_right_planted\":1}"
+    },
+    {
+      "name": "settle motion contract",
+      "ok": true,
+      "detail": "{\"samples\":17,\"duration_s\":0.5333,\"travel_cm\":0.0,\"average_path_speed_mps\":0.0,\"median_path_speed_mps\":0.0,\"median_measured_speed_mps\":0.0,\"last_measured_speed_mps\":0.0,\"last_gait\":0,\"left_plants\":11,\"right_plants\":11,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":0.011,\"median_mesh_axis_to_actor_deg\":0.0,\"median_forward_speed_mps\":0.0,\"median_right_speed_mps\":0.0,\"median_forward_dot\":0.0,\"last_left_planted\":1,\"last_right_planted\":1}"
+    },
+    {
+      "name": "turn180 motion contract",
+      "ok": true,
+      "detail": "{\"samples\":27,\"duration_s\":0.8667,\"travel_cm\":0.0,\"average_path_speed_mps\":0.0,\"median_path_speed_mps\":0.0,\"median_measured_speed_mps\":0.0,\"last_measured_speed_mps\":0.0,\"last_gait\":1,\"left_plants\":12,\"right_plants\":13,\"actor_yaw_delta_deg\":-180.0,\"control_yaw_delta_deg\":-180.0,\"mesh_axis_yaw_delta_deg\":179.998,\"median_mesh_axis_to_actor_deg\":-0.5236,\"median_forward_speed_mps\":0.0,\"median_right_speed_mps\":0.0,\"median_forward_dot\":0.0,\"last_left_planted\":1,\"last_right_planted\":1,\"turn_metrics\":{\"start_s\":7.2667,\"duration_s\":0.8667,\"start_actor_yaw_deg\":-90.0,\"start_mesh_axis_yaw_deg\":-90.0,\"target_actor_yaw_deg\":90.0,\"expected_actor_delta_deg\":-180.0,\"mesh_axis_delta_deg\":179.998,\"mesh_delta_abs_error_deg\":0.002,\"settled_time_2deg_s\":0.4,\"settled_time_0_5deg_s\":0.5,\"steady_window_s\":0.5667,\"steady_window_samples\":10,\"steady_max_abs_error_deg\":0.1587,\"steady_median_abs_error_deg\":0.02,\"final_abs_error_deg\":0.0024,\"final_actor_control_error_deg\":0.0,\"angular_peak_deg_s\":687.62,\"angular_peak_step_deg\":22.918,\"overshoot_deg\":0.0,\"raw_samples\":27}}"
+    },
+    {
+      "name": "walk_after_turn motion contract",
+      "ok": true,
+      "detail": "{\"samples\":36,\"duration_s\":1.1667,\"travel_cm\":210.0,\"average_path_speed_mps\":1.8,\"median_path_speed_mps\":1.8,\"median_measured_speed_mps\":1.8,\"last_measured_speed_mps\":1.8,\"last_gait\":1,\"left_plants\":14,\"right_plants\":14,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":0.017,\"median_mesh_axis_to_actor_deg\":0.0056,\"median_forward_speed_mps\":1.8,\"median_right_speed_mps\":0.0,\"median_forward_dot\":1.0,\"last_left_planted\":1,\"last_right_planted\":0}"
+    },
+    {
+      "name": "diag_forward_right motion contract",
+      "ok": true,
+      "detail": "{\"samples\":36,\"duration_s\":1.1667,\"travel_cm\":210.0,\"average_path_speed_mps\":1.8,\"median_path_speed_mps\":1.8,\"median_measured_speed_mps\":1.8,\"last_measured_speed_mps\":1.8,\"last_gait\":1,\"left_plants\":16,\"right_plants\":16,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":0.006,\"median_mesh_axis_to_actor_deg\":-0.0012,\"median_forward_speed_mps\":1.2728,\"median_right_speed_mps\":1.2728,\"median_forward_dot\":0.7071,\"last_left_planted\":1,\"last_right_planted\":0}"
+    },
+    {
+      "name": "diag_stop motion contract",
+      "ok": true,
+      "detail": "{\"samples\":20,\"duration_s\":0.6333,\"travel_cm\":0.0,\"average_path_speed_mps\":0.0,\"median_path_speed_mps\":0.0,\"median_measured_speed_mps\":0.0,\"last_measured_speed_mps\":0.0,\"last_gait\":0,\"left_plants\":16,\"right_plants\":17,\"actor_yaw_delta_deg\":0.0,\"control_yaw_delta_deg\":0.0,\"mesh_axis_yaw_delta_deg\":-0.021,\"median_mesh_axis_to_actor_deg\":-0.0,\"median_forward_speed_mps\":0.0,\"median_right_speed_mps\":0.0,\"median_forward_dot\":0.0,\"last_left_planted\":1,\"last_right_planted\":1}"
+    },
+    {
+      "name": "walk to run transition ratio",
+      "ok": true,
+      "detail": "walk=1.800, sprint=3.100, ratio=1.722"
+    },
+    {
+      "name": "actor forward/right axes are orthonormal",
+      "ok": true,
+      "detail": "bad_frames=[]"
+    },
+    {
+      "name": "actor facing tracks controller facing outside turn",
+      "ok": true,
+      "detail": "bad_frames=[]"
+    },
+    {
+      "name": "corrected mesh axis tracks actor facing outside turn",
+      "ok": true,
+      "detail": "bad_frames=[]"
+    },
+    {
+      "name": "turn180 settles to a stable mesh-facing tail",
+      "ok": true,
+      "detail": "{\"start_s\":7.2667,\"duration_s\":0.8667,\"start_actor_yaw_deg\":-90.0,\"start_mesh_axis_yaw_deg\":-90.0,\"target_actor_yaw_deg\":90.0,\"expected_actor_delta_deg\":-180.0,\"mesh_axis_delta_deg\":179.998,\"mesh_delta_abs_error_deg\":0.002,\"settled_time_2deg_s\":0.4,\"settled_time_0_5deg_s\":0.5,\"steady_window_s\":0.5667,\"steady_window_samples\":10,\"steady_max_abs_error_deg\":0.1587,\"steady_median_abs_error_deg\":0.02,\"final_abs_error_deg\":0.0024,\"final_actor_control_error_deg\":0.0,\"angular_peak_deg_s\":687.62,\"angular_peak_step_deg\":22.918,\"overshoot_deg\":0.0,\"raw_samples\":27}"
+    },
+    {
+      "name": "turn180 final mesh facing is correct",
+      "ok": true,
+      "detail": "final_error=0.0024 mesh_delta=179.998 expected=-180.0 delta_abs_err=0.002 actor_control=0.0"
+    },
+    {
+      "name": "turn180 completion time is measurable",
+      "ok": true,
+      "detail": "settled_2deg_s=0.4 duration_s=0.8667"
+    },
+    {
+      "name": "turn180 overshoot is bounded",
+      "ok": true,
+      "detail": "overshoot_deg=0.0 angular_peak_deg_s=687.62 peak_step_deg=22.918"
+    },
+    {
+      "name": "film frame index matches PNG count",
+      "ok": true,
+      "detail": "{\"index_rows\":333,\"frame_pngs\":333,\"stage_pngs\":11,\"missing_frames\":[],\"extra_frames\":[],\"missing_stage_keys\":[],\"stable_samples_only\":true}"
+    },
+    {
+      "name": "film has a stage key for every replay stage",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "film frame files are contiguous with index",
+      "ok": true,
+      "detail": "missing=[] extra=[]"
+    },
+    {
+      "name": "baseline idle input duration is comparable",
+      "ok": true,
+      "detail": "current=0.633, baseline=0.633"
+    },
+    {
+      "name": "baseline walk input duration is comparable",
+      "ok": true,
+      "detail": "current=1.833, baseline=1.833"
+    },
+    {
+      "name": "baseline walk speed is comparable",
+      "ok": true,
+      "detail": "ratio=1.000"
+    },
+    {
+      "name": "baseline sprint input duration is comparable",
+      "ok": true,
+      "detail": "current=1.533, baseline=1.533"
+    },
+    {
+      "name": "baseline sprint speed is comparable",
+      "ok": true,
+      "detail": "ratio=1.000"
+    },
+    {
+      "name": "baseline stop input duration is comparable",
+      "ok": true,
+      "detail": "current=0.633, baseline=0.633"
+    },
+    {
+      "name": "baseline strafe input duration is comparable",
+      "ok": true,
+      "detail": "current=0.967, baseline=0.967"
+    },
+    {
+      "name": "baseline back input duration is comparable",
+      "ok": true,
+      "detail": "current=0.867, baseline=0.867"
+    },
+    {
+      "name": "baseline settle input duration is comparable",
+      "ok": true,
+      "detail": "current=0.533, baseline=0.533"
+    },
+    {
+      "name": "baseline turn180 steady tail and final facing",
+      "ok": true,
+      "detail": "baseline={\"start_s\": 7.2667, \"duration_s\": 0.8667, \"start_actor_yaw_deg\": -90.0, \"start_mesh_axis_yaw_deg\": -90.0, \"target_actor_yaw_deg\": 90.0, \"expected_actor_delta_deg\": -180.0, \"mesh_axis_delta_deg\": 179.998, \"mesh_delta_abs_error_deg\": 0.002, \"settled_time_2deg_s\": 0.4, \"settled_time_0_5deg_s\": 0.5, \"steady_window_s\": 0.5667, \"steady_window_samples\": 10, \"steady_max_abs_error_deg\": 0.1587, \"steady_median_abs_error_deg\": 0.02, \"final_abs_error_deg\": 0.0024, \"final_actor_control_error_deg\": 0.0, \"angular_peak_deg_s\": 687.62, \"angular_peak_step_deg\": 22.918, \"overshoot_deg\": 0.0, \"raw_samples\": 27} current={\"start_s\": 7.2667, \"duration_s\": 0.8667, \"start_actor_yaw_deg\": -90.0, \"start_mesh_axis_yaw_deg\": -90.0, \"target_actor_yaw_deg\": 90.0, \"expected_actor_delta_deg\": -180.0, \"mesh_axis_delta_deg\": 179.998, \"mesh_delta_abs_error_deg\": 0.002, \"settled_time_2deg_s\": 0.4, \"settled_time_0_5deg_s\": 0.5, \"steady_window_s\": 0.5667, \"steady_window_samples\": 10, \"steady_max_abs_error_deg\": 0.1587, \"steady_median_abs_error_deg\": 0.02, \"final_abs_error_deg\": 0.0024, \"final_actor_control_error_deg\": 0.0, \"angular_peak_deg_s\": 687.62, \"angular_peak_step_deg\": 22.918, \"overshoot_deg\": 0.0, \"raw_samples\": 27}"
+    },
+    {
+      "name": "baseline turn180 completion/peak/overshoot telemetry",
+      "ok": true,
+      "detail": "baseline_completion=0.4 current_completion=0.4 baseline_peak=687.62 current_peak=687.62 baseline_overshoot=0.0 current_overshoot=0.0"
+    },
+    {
+      "name": "baseline turn180 input duration is comparable",
+      "ok": true,
+      "detail": "current=0.867, baseline=0.867"
+    },
+    {
+      "name": "baseline turn180 direction telemetry is comparable",
+      "ok": true,
+      "detail": "forward current/base=0.000/0.000, right current/base=0.000/0.000"
+    },
+    {
+      "name": "baseline walk_after_turn input duration is comparable",
+      "ok": true,
+      "detail": "current=1.167, baseline=1.167"
+    },
+    {
+      "name": "baseline walk_after_turn direction telemetry is comparable",
+      "ok": true,
+      "detail": "forward current/base=1.800/1.800, right current/base=0.000/0.000"
+    },
+    {
+      "name": "baseline diag_forward_right input duration is comparable",
+      "ok": true,
+      "detail": "current=1.167, baseline=1.167"
+    },
+    {
+      "name": "baseline diag_forward_right direction telemetry is comparable",
+      "ok": true,
+      "detail": "forward current/base=1.273/1.273, right current/base=1.273/1.273"
+    },
+    {
+      "name": "baseline diag_stop input duration is comparable",
+      "ok": true,
+      "detail": "current=0.633, baseline=0.633"
+    },
+    {
+      "name": "baseline diag_stop direction telemetry is comparable",
+      "ok": true,
+      "detail": "forward current/base=0.000/0.000, right current/base=0.000/0.000"
+    }
+  ],
+  "film": {
+    "index_rows": 333,
+    "frame_pngs": 333,
+    "stage_pngs": 11,
+    "missing_frames": [],
+    "extra_frames": [],
+    "missing_stage_keys": [],
+    "stable_samples_only": true
+  },
+  "before_replay_csv": "/private/tmp/aw-cinema-baseline.Ohp09nd7/Saved/MotionReview/replay-YxVVYjH0/motion_review.csv",
+  "before_replay": {
+    "comparison_scope": "all_11",
+    "common_stages": [
+      "idle",
+      "walk",
+      "sprint",
+      "stop",
+      "strafe",
+      "back",
+      "settle",
+      "turn180",
+      "walk_after_turn",
+      "diag_forward_right",
+      "diag_stop"
+    ],
+    "stages": {
+      "idle": {
+        "baseline_average_path_speed_mps": 0.0,
+        "current_average_path_speed_mps": 0.0,
+        "speed_ratio": 0.0,
+        "baseline_travel_cm": 0.0,
+        "current_travel_cm": 0.0,
+        "duration_delta_s": 0.0,
+        "baseline_forward_speed_mps": 0.0,
+        "current_forward_speed_mps": 0.0,
+        "baseline_right_speed_mps": 0.0,
+        "current_right_speed_mps": 0.0,
+        "baseline_mesh_axis_yaw_delta_deg": 0.0,
+        "current_mesh_axis_yaw_delta_deg": 0.0
+      },
+      "walk": {
+        "baseline_average_path_speed_mps": 1.8,
+        "current_average_path_speed_mps": 1.8,
+        "speed_ratio": 1.0,
+        "baseline_travel_cm": 330.0,
+        "current_travel_cm": 330.0,
+        "duration_delta_s": 0.0,
+        "baseline_forward_speed_mps": 1.8,
+        "current_forward_speed_mps": 1.8,
+        "baseline_right_speed_mps": -0.0,
+        "current_right_speed_mps": -0.0,
+        "baseline_mesh_axis_yaw_delta_deg": -0.022,
+        "current_mesh_axis_yaw_delta_deg": -0.022
+      },
+      "sprint": {
+        "baseline_average_path_speed_mps": 3.1,
+        "current_average_path_speed_mps": 3.1,
+        "speed_ratio": 1.0,
+        "baseline_travel_cm": 475.333,
+        "current_travel_cm": 475.333,
+        "duration_delta_s": 0.0,
+        "baseline_forward_speed_mps": 3.1,
+        "current_forward_speed_mps": 3.1,
+        "baseline_right_speed_mps": -0.0,
+        "current_right_speed_mps": -0.0,
+        "baseline_mesh_axis_yaw_delta_deg": -0.038,
+        "current_mesh_axis_yaw_delta_deg": -0.038
+      },
+      "stop": {
+        "baseline_average_path_speed_mps": 0.0,
+        "current_average_path_speed_mps": 0.0,
+        "speed_ratio": 0.0,
+        "baseline_travel_cm": 0.0,
+        "current_travel_cm": 0.0,
+        "duration_delta_s": 0.0,
+        "baseline_forward_speed_mps": 0.0,
+        "current_forward_speed_mps": 0.0,
+        "baseline_right_speed_mps": 0.0,
+        "current_right_speed_mps": 0.0,
+        "baseline_mesh_axis_yaw_delta_deg": 0.061,
+        "current_mesh_axis_yaw_delta_deg": 0.061
+      },
+      "strafe": {
+        "baseline_average_path_speed_mps": 1.7563,
+        "current_average_path_speed_mps": 1.7563,
+        "speed_ratio": 1.0,
+        "baseline_travel_cm": 169.773,
+        "current_travel_cm": 169.773,
+        "duration_delta_s": 0.0,
+        "baseline_forward_speed_mps": 0.0,
+        "current_forward_speed_mps": 0.0,
+        "baseline_right_speed_mps": 1.8,
+        "current_right_speed_mps": 1.8,
+        "baseline_mesh_axis_yaw_delta_deg": -0.006,
+        "current_mesh_axis_yaw_delta_deg": -0.006
+      },
+      "back": {
+        "baseline_average_path_speed_mps": 1.8,
+        "current_average_path_speed_mps": 1.8,
+        "speed_ratio": 1.0,
+        "baseline_travel_cm": 156.0,
+        "current_travel_cm": 156.0,
+        "duration_delta_s": 0.0,
+        "baseline_forward_speed_mps": -1.8,
+        "current_forward_speed_mps": -1.8,
+        "baseline_right_speed_mps": 0.0,
+        "current_right_speed_mps": 0.0,
+        "baseline_mesh_axis_yaw_delta_deg": -0.007,
+        "current_mesh_axis_yaw_delta_deg": -0.005
+      },
+      "settle": {
+        "baseline_average_path_speed_mps": 0.0,
+        "current_average_path_speed_mps": 0.0,
+        "speed_ratio": 0.0,
+        "baseline_travel_cm": 0.0,
+        "current_travel_cm": 0.0,
+        "duration_delta_s": 0.0,
+        "baseline_forward_speed_mps": 0.0,
+        "current_forward_speed_mps": 0.0,
+        "baseline_right_speed_mps": 0.0,
+        "current_right_speed_mps": 0.0,
+        "baseline_mesh_axis_yaw_delta_deg": 0.012,
+        "current_mesh_axis_yaw_delta_deg": 0.011
+      },
+      "turn180": {
+        "baseline_average_path_speed_mps": 0.0,
+        "current_average_path_speed_mps": 0.0,
+        "speed_ratio": 0.0,
+        "baseline_travel_cm": 0.0,
+        "current_travel_cm": 0.0,
+        "duration_delta_s": 0.0,
+        "baseline_forward_speed_mps": 0.0,
+        "current_forward_speed_mps": 0.0,
+        "baseline_right_speed_mps": 0.0,
+        "current_right_speed_mps": 0.0,
+        "baseline_mesh_axis_yaw_delta_deg": 179.998,
+        "current_mesh_axis_yaw_delta_deg": 179.998,
+        "baseline_turn": {
+          "start_s": 7.2667,
+          "duration_s": 0.8667,
+          "start_actor_yaw_deg": -90.0,
+          "start_mesh_axis_yaw_deg": -90.0,
+          "target_actor_yaw_deg": 90.0,
+          "expected_actor_delta_deg": -180.0,
+          "mesh_axis_delta_deg": 179.998,
+          "mesh_delta_abs_error_deg": 0.002,
+          "settled_time_2deg_s": 0.4,
+          "settled_time_0_5deg_s": 0.5,
+          "steady_window_s": 0.5667,
+          "steady_window_samples": 10,
+          "steady_max_abs_error_deg": 0.1587,
+          "steady_median_abs_error_deg": 0.02,
+          "final_abs_error_deg": 0.0024,
+          "final_actor_control_error_deg": 0.0,
+          "angular_peak_deg_s": 687.62,
+          "angular_peak_step_deg": 22.918,
+          "overshoot_deg": 0.0,
+          "raw_samples": 27
+        },
+        "current_turn": {
+          "start_s": 7.2667,
+          "duration_s": 0.8667,
+          "start_actor_yaw_deg": -90.0,
+          "start_mesh_axis_yaw_deg": -90.0,
+          "target_actor_yaw_deg": 90.0,
+          "expected_actor_delta_deg": -180.0,
+          "mesh_axis_delta_deg": 179.998,
+          "mesh_delta_abs_error_deg": 0.002,
+          "settled_time_2deg_s": 0.4,
+          "settled_time_0_5deg_s": 0.5,
+          "steady_window_s": 0.5667,
+          "steady_window_samples": 10,
+          "steady_max_abs_error_deg": 0.1587,
+          "steady_median_abs_error_deg": 0.02,
+          "final_abs_error_deg": 0.0024,
+          "final_actor_control_error_deg": 0.0,
+          "angular_peak_deg_s": 687.62,
+          "angular_peak_step_deg": 22.918,
+          "overshoot_deg": 0.0,
+          "raw_samples": 27
+        }
+      },
+      "walk_after_turn": {
+        "baseline_average_path_speed_mps": 1.8,
+        "current_average_path_speed_mps": 1.8,
+        "speed_ratio": 1.0,
+        "baseline_travel_cm": 210.0,
+        "current_travel_cm": 210.0,
+        "duration_delta_s": 0.0,
+        "baseline_forward_speed_mps": 1.8,
+        "current_forward_speed_mps": 1.8,
+        "baseline_right_speed_mps": 0.0,
+        "current_right_speed_mps": 0.0,
+        "baseline_mesh_axis_yaw_delta_deg": 0.016,
+        "current_mesh_axis_yaw_delta_deg": 0.017
+      },
+      "diag_forward_right": {
+        "baseline_average_path_speed_mps": 1.8,
+        "current_average_path_speed_mps": 1.8,
+        "speed_ratio": 1.0,
+        "baseline_travel_cm": 210.0,
+        "current_travel_cm": 210.0,
+        "duration_delta_s": 0.0,
+        "baseline_forward_speed_mps": 1.2728,
+        "current_forward_speed_mps": 1.2728,
+        "baseline_right_speed_mps": 1.2728,
+        "current_right_speed_mps": 1.2728,
+        "baseline_mesh_axis_yaw_delta_deg": 0.007,
+        "current_mesh_axis_yaw_delta_deg": 0.006
+      },
+      "diag_stop": {
+        "baseline_average_path_speed_mps": 0.0,
+        "current_average_path_speed_mps": 0.0,
+        "speed_ratio": 0.0,
+        "baseline_travel_cm": 0.0,
+        "current_travel_cm": 0.0,
+        "duration_delta_s": 0.0,
+        "baseline_forward_speed_mps": 0.0,
+        "current_forward_speed_mps": 0.0,
+        "baseline_right_speed_mps": 0.0,
+        "current_right_speed_mps": 0.0,
+        "baseline_mesh_axis_yaw_delta_deg": -0.02,
+        "current_mesh_axis_yaw_delta_deg": -0.021
+      }
+    },
+    "checks": [
+      {
+        "name": "baseline idle input duration is comparable",
+        "ok": true,
+        "detail": "current=0.633, baseline=0.633"
+      },
+      {
+        "name": "baseline walk input duration is comparable",
+        "ok": true,
+        "detail": "current=1.833, baseline=1.833"
+      },
+      {
+        "name": "baseline walk speed is comparable",
+        "ok": true,
+        "detail": "ratio=1.000"
+      },
+      {
+        "name": "baseline sprint input duration is comparable",
+        "ok": true,
+        "detail": "current=1.533, baseline=1.533"
+      },
+      {
+        "name": "baseline sprint speed is comparable",
+        "ok": true,
+        "detail": "ratio=1.000"
+      },
+      {
+        "name": "baseline stop input duration is comparable",
+        "ok": true,
+        "detail": "current=0.633, baseline=0.633"
+      },
+      {
+        "name": "baseline strafe input duration is comparable",
+        "ok": true,
+        "detail": "current=0.967, baseline=0.967"
+      },
+      {
+        "name": "baseline back input duration is comparable",
+        "ok": true,
+        "detail": "current=0.867, baseline=0.867"
+      },
+      {
+        "name": "baseline settle input duration is comparable",
+        "ok": true,
+        "detail": "current=0.533, baseline=0.533"
+      },
+      {
+        "name": "baseline turn180 steady tail and final facing",
+        "ok": true,
+        "detail": "baseline={\"start_s\": 7.2667, \"duration_s\": 0.8667, \"start_actor_yaw_deg\": -90.0, \"start_mesh_axis_yaw_deg\": -90.0, \"target_actor_yaw_deg\": 90.0, \"expected_actor_delta_deg\": -180.0, \"mesh_axis_delta_deg\": 179.998, \"mesh_delta_abs_error_deg\": 0.002, \"settled_time_2deg_s\": 0.4, \"settled_time_0_5deg_s\": 0.5, \"steady_window_s\": 0.5667, \"steady_window_samples\": 10, \"steady_max_abs_error_deg\": 0.1587, \"steady_median_abs_error_deg\": 0.02, \"final_abs_error_deg\": 0.0024, \"final_actor_control_error_deg\": 0.0, \"angular_peak_deg_s\": 687.62, \"angular_peak_step_deg\": 22.918, \"overshoot_deg\": 0.0, \"raw_samples\": 27} current={\"start_s\": 7.2667, \"duration_s\": 0.8667, \"start_actor_yaw_deg\": -90.0, \"start_mesh_axis_yaw_deg\": -90.0, \"target_actor_yaw_deg\": 90.0, \"expected_actor_delta_deg\": -180.0, \"mesh_axis_delta_deg\": 179.998, \"mesh_delta_abs_error_deg\": 0.002, \"settled_time_2deg_s\": 0.4, \"settled_time_0_5deg_s\": 0.5, \"steady_window_s\": 0.5667, \"steady_window_samples\": 10, \"steady_max_abs_error_deg\": 0.1587, \"steady_median_abs_error_deg\": 0.02, \"final_abs_error_deg\": 0.0024, \"final_actor_control_error_deg\": 0.0, \"angular_peak_deg_s\": 687.62, \"angular_peak_step_deg\": 22.918, \"overshoot_deg\": 0.0, \"raw_samples\": 27}"
+      },
+      {
+        "name": "baseline turn180 completion/peak/overshoot telemetry",
+        "ok": true,
+        "detail": "baseline_completion=0.4 current_completion=0.4 baseline_peak=687.62 current_peak=687.62 baseline_overshoot=0.0 current_overshoot=0.0"
+      },
+      {
+        "name": "baseline turn180 input duration is comparable",
+        "ok": true,
+        "detail": "current=0.867, baseline=0.867"
+      },
+      {
+        "name": "baseline turn180 direction telemetry is comparable",
+        "ok": true,
+        "detail": "forward current/base=0.000/0.000, right current/base=0.000/0.000"
+      },
+      {
+        "name": "baseline walk_after_turn input duration is comparable",
+        "ok": true,
+        "detail": "current=1.167, baseline=1.167"
+      },
+      {
+        "name": "baseline walk_after_turn direction telemetry is comparable",
+        "ok": true,
+        "detail": "forward current/base=1.800/1.800, right current/base=0.000/0.000"
+      },
+      {
+        "name": "baseline diag_forward_right input duration is comparable",
+        "ok": true,
+        "detail": "current=1.167, baseline=1.167"
+      },
+      {
+        "name": "baseline diag_forward_right direction telemetry is comparable",
+        "ok": true,
+        "detail": "forward current/base=1.273/1.273, right current/base=1.273/1.273"
+      },
+      {
+        "name": "baseline diag_stop input duration is comparable",
+        "ok": true,
+        "detail": "current=0.633, baseline=0.633"
+      },
+      {
+        "name": "baseline diag_stop direction telemetry is comparable",
+        "ok": true,
+        "detail": "forward current/base=0.000/0.000, right current/base=0.000/0.000"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="512" viewBox="0 0 1024 512">
+<!-- Original single-ink drawings. The upper-left plate is a pointed chapel light;
+     the bottom register holds six different tools of the watch, in inventory order. -->
+<defs>
+  <g id="wing" fill="none" stroke="white" stroke-linejoin="round">
+    <path stroke-width="2.8" d="M124 23C112 39 86 44 76 65C66 85 70 111 70 147L62 154V180M117 41C97 54 82 64 80 88V151L73 159V173"/>
+    <path stroke-width="1.7" d="M72 83L64 77V119L60 124V158M61 104L55 98V139M78 180L60 188L49 185M75 186L62 194L58 194M111 207L89 199L84 200"/>
+    <path stroke-width="2.1" d="M65 174L48 162L41 144M52 162Q41 162 35 153Q46 152 52 162ZM46 152Q35 145 35 133Q44 138 46 152ZM55 165Q51 154 55 145Q61 153 55 165Z"/>
+    <path stroke-width="1.4" d="M80 169L86 164M80 174L90 167M81 179L92 171M84 182L95 175M90 184L99 178"/>
+  </g>
+</defs>
+<g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+ <use href="#wing"/><use href="#wing" transform="translate(256 0) scale(-1 1)"/>
+ <path stroke-width="3.4" d="M128 12L134 22L128 31L122 22Z M128 32V51 M122 55Q123 46 128 46Q133 46 134 55 M107 73L121 62H135L149 73L154 77H102Z M100 82H156L148 91H108Z M107 88L112 141L117 148H139L144 141L149 88 M110 149H146L141 156H115Z M114 160H142L137 165H119Z"/>
+ <path stroke-width="2" d="M114 89L119 137M142 89L137 137M119 65V59H137V65M126 166V178L128 183L130 178V166 M87 193L128 212L169 193M99 205L128 220L157 205M128 222V231"/>
+ <path fill="white" stroke="none" d="M128 138C112 134 122 124 125 118C124 124 127 126 129 126C135 119 126 112 131 103C131 114 144 124 134 135Z M128 190L132 196L128 202L124 196Z"/>
+ <path stroke-width="1.8" d="M98 103L89 99M98 115L85 115M99 125L89 129M158 103L167 99M158 115L171 115M157 125L167 129"/>
+</g>
+<!-- Silhouettes have a different outer contour even at 16px: logs, a forged
+     staple, a fat oil flask, a footed bowl, a caged lantern and a bell clapper. -->
+<g fill="none" stroke="white" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round">
+ <g transform="translate(0 256) scale(4)"><path d="M4 19L19 7Q24 5 25 11L12 24Q6 28 4 22Z M5 18Q10 16 12 22 M14 24L25 14Q30 16 26 20L18 26Q15 28 12 26"/><path stroke-width="1.2" d="M11 17L20 10M15 17L22 11"/></g>
+ <g transform="translate(128 256) scale(4)"><path d="M5 18L18 8L27 12L25 19L13 26L4 22Z M6 18L14 21L26 13M14 21L13 25"/><path stroke-width="1.3" d="M10 18L19 12M16 17L22 13"/></g>
+ <g transform="translate(256 256) scale(4)"><path d="M11 5H19V9H17V12Q25 16 25 22Q25 27 16 27Q7 27 7 22Q7 16 14 12V9H11Z M19 11Q26 10 24 16"/><path stroke-width="1.4" d="M10 21Q12 18 16 20T22 20"/></g>
+ <g transform="translate(384 256) scale(4)"><path d="M4 16Q16 12 28 16Q27 23 20 24L20 26H12L12 24Q6 23 4 16Z M5 16Q15 20 27 16"/><path stroke-width="1.65" d="M13 12C16 9 10 8 14 5M19 12C22 9 17 8 21 4"/></g>
+ <g transform="translate(512 256) scale(4)"><path d="M13 8Q11 2 16 2Q21 2 19 8 M6 12L12 8H20L26 12L23 14L21 25L19 28H13L11 25L9 14Z M8 13H24M11 24H21"/><path fill="white" stroke="none" d="M16 23Q10 20 15 16Q14 20 17 18Q19 16 17 14Q24 21 16 23Z"/></g>
+ <g transform="translate(640 256) scale(4)"><path d="M19 9L12 20Q7 19 6 24Q6 29 11 28Q16 27 15 23L23 11 M19 9Q17 6 20 4Q23 2 25 5Q27 9 23 11Z"/><path stroke-width="1.4" d="M8 24L10 22M20 8L22 6"/></g>
+</g></svg>

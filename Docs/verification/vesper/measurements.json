@@ -1,0 +1,129 @@
+{
+  "note": "sRGB screenshot code values, Rec.601 luma; not physical lux",
+  "views": {
+    "night": {
+      "court": {
+        "old": {
+          "luma_mean": 26.64,
+          "luma_median": 26,
+          "pct_luma_0_to_5": 4.44,
+          "pct_luma_245_to_255": 0.0
+        },
+        "new": {
+          "luma_mean": 16.03,
+          "luma_median": 15,
+          "pct_luma_0_to_5": 10.77,
+          "pct_luma_245_to_255": 0.0
+        }
+      },
+      "home": {
+        "old": {
+          "luma_mean": 1.49,
+          "luma_median": 0,
+          "pct_luma_0_to_5": 97.19,
+          "pct_luma_245_to_255": 0.0
+        },
+        "new": {
+          "luma_mean": 14.46,
+          "luma_median": 8,
+          "pct_luma_0_to_5": 34.3,
+          "pct_luma_245_to_255": 0.0
+        }
+      },
+      "nave": {
+        "old": {
+          "luma_mean": 4.76,
+          "luma_median": 4,
+          "pct_luma_0_to_5": 73.52,
+          "pct_luma_245_to_255": 0.0
+        },
+        "new": {
+          "luma_mean": 17.92,
+          "luma_median": 16,
+          "pct_luma_0_to_5": 10.21,
+          "pct_luma_245_to_255": 0.0
+        }
+      },
+      "votive": {
+        "old": {
+          "luma_mean": 54.59,
+          "luma_median": 33,
+          "pct_luma_0_to_5": 9.38,
+          "pct_luma_245_to_255": 0.72
+        },
+        "new": {
+          "luma_mean": 72.64,
+          "luma_median": 56,
+          "pct_luma_0_to_5": 3.91,
+          "pct_luma_245_to_255": 0.31
+        }
+      }
+    },
+    "day": {
+      "court": {
+        "old": {
+          "luma_mean": 92.51,
+          "luma_median": 76,
+          "pct_luma_0_to_5": 0.04,
+          "pct_luma_245_to_255": 0.0
+        },
+        "new": {
+          "luma_mean": 90.81,
+          "luma_median": 77,
+          "pct_luma_0_to_5": 0.01,
+          "pct_luma_245_to_255": 0.0
+        }
+      },
+      "home": {
+        "old": {
+          "luma_mean": 19.38,
+          "luma_median": 10,
+          "pct_luma_0_to_5": 34.31,
+          "pct_luma_245_to_255": 0.0
+        },
+        "new": {
+          "luma_mean": 35.1,
+          "luma_median": 25,
+          "pct_luma_0_to_5": 10.1,
+          "pct_luma_245_to_255": 0.0
+        }
+      },
+      "nave": {
+        "old": {
+          "luma_mean": 29.09,
+          "luma_median": 17,
+          "pct_luma_0_to_5": 7.43,
+          "pct_luma_245_to_255": 0.0
+        },
+        "new": {
+          "luma_mean": 52.17,
+          "luma_median": 39,
+          "pct_luma_0_to_5": 0.63,
+          "pct_luma_245_to_255": 0.04
+        }
+      },
+      "votive": {
+        "old": {
+          "luma_mean": 95.5,
+          "luma_median": 74,
+          "pct_luma_0_to_5": 2.29,
+          "pct_luma_245_to_255": 2.06
+        },
+        "new": {
+          "luma_mean": 105.91,
+          "luma_median": 94,
+          "pct_luma_0_to_5": 0.73,
+          "pct_luma_245_to_255": 1.25
+        }
+      }
+    }
+  },
+  "capture_frames": 241,
+  "automation": {
+    "succeeded": 78,
+    "succeededWithWarnings": 1,
+    "failed": 0,
+    "notRun": 0
+  },
+  "normal_encounter": "PASS natural dusk-to-night, AI windup and real raised-lantern recoil"
+}

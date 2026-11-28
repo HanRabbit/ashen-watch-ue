@@ -1,0 +1,39 @@
+
+[REFERENCE] /Users/han/Projects/Software/JavaScript/ashen-watch-ue/SourceArt/three/well.glb
+  sha256   cbe391c14534fe30d45573d86f3bac1e782f74110f22ab273aa1aa869a47d6f8
+  counts   tris=13,400 verts=40,200 nodes=1 meshes=1 prims=8 materials=8 images=23
+  bounds   min=(174.650, -1425.085, -8.508) cm
+           max=(425.179, -1174.487, 265.340) cm
+           size=(250.529 x 250.598 x 273.849) cm
+           center=(299.915, -1299.786, 128.416) cm
+  pivot    SM_well: (0.000, 0.000, 0.000) cm
+  aspect   height/mean_plan=1.093 full_well_candidate=True
+  material 0 'well_0': roles=['base_color', 'metallic_roughness', 'normal', 'occlusion'] double_sided=False problems=[]
+  material 1 'well_1': roles=['base_color', 'metallic_roughness', 'normal', 'occlusion'] double_sided=False problems=[]
+  material 2 'well_2': roles=[] double_sided=False problems=['no texture roles; constant-only material', 'missing baseColorTexture', 'missing normalTexture', 'missing metallicRoughnessTexture']
+  material 3 'well_3': roles=['base_color', 'metallic_roughness', 'normal', 'occlusion'] double_sided=False problems=[]
+  material 4 'well_4': roles=['base_color', 'metallic_roughness', 'normal'] double_sided=False problems=['base_color texture below 512px', 'normal texture below 512px']
+  material 5 'well_5': roles=['base_color', 'metallic_roughness', 'normal', 'occlusion'] double_sided=False problems=[]
+  material 6 'well_6': roles=['base_color', 'metallic_roughness', 'normal'] double_sided=False problems=['base_color texture below 512px', 'normal texture below 512px']
+  material 7 'well_7': roles=['base_color', 'metallic_roughness', 'normal'] double_sided=False problems=['base_color texture below 512px', 'normal texture below 512px']
+  WARNING  No TANGENT attribute; Unreal must derive tangents from UV0
+  WARNING  One or more PBR material roles are missing or undersized
+
+[TARGET] /Users/han/Projects/Software/JavaScript/ashen-watch-ue/SourceArt/cinematic_hero/Well.glb
+  sha256   c2642b3c5d446892338c07575bba417ef2206b932a3a7e6645f33c52ca57a401
+  counts   tris=300,000 verts=290,883 nodes=1 meshes=1 prims=1 materials=1 images=3
+  bounds   min=(-70.484, -65.506, -95.292) cm
+           max=(70.571, 65.191, 94.986) cm
+           size=(141.055 x 130.697 x 190.277) cm
+           center=(0.043, -0.158, -0.153) cm
+  pivot    model: (0.000, 0.000, 0.000) cm
+  aspect   height/mean_plan=1.400 full_well_candidate=True
+  material 0 'model': roles=['base_color', 'metallic_roughness', 'normal'] double_sided=True problems=[]
+  WARNING  No TANGENT attribute; Unreal must derive tangents from UV0
+
+[FIT TO LEGACY VISUAL]
+  uniform scale by height: 1.43920791
+  scaled size: (203.007 x 188.100 x 273.849) cm
+  relative delta: x=-19.0% y=-24.9% z=+0.0%
+  planar_fit=accept height_fit=accept
+WROTE Tools/cinematic_hero/well_inspection.json

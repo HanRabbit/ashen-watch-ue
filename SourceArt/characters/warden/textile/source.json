@@ -1,0 +1,16 @@
+{
+  "source": "ambientCG Fabric030, CC0; same scans as Web wardrobe",
+  "source_hashes": {
+    "normal": "c6dd0438f7a27d97aaa2a072d45985a3cac6cc0a5c4e7aef4be6e308cb938db1",
+    "color": "aa67b1aada3ef439a815c4d135b6052d430f38a707755b0ef341d80a6db096d4",
+    "rough": "0d489d0cd07396a7fdfe7ce9ffb418e884b8de1bc3fff1c37b629195c4a88768"
+  },
+  "unique_atlas": "R textile, G signed 6 mm skinned relief (128=0), B wear; separate 2K RGBA reinforcement, drape slopes and stitch atlas",
+  "swatch": "R/G tangent slope (UE convention), B yarn value, A roughness",
+  "mask_stats": {
+    "hood": 0.9022213934916633,
+    "boots": 0.0,
+    "hide": 7.574187823898099e-05,
+    "metal": null
+  }
+}

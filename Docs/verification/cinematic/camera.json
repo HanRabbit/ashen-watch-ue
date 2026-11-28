@@ -1,0 +1,128 @@
+{
+  "before": {
+    "spring": {
+      "report": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/camera-before-211739",
+      "tests": {
+        "Ashen.Presentation.Camera.StepAndBlockedSprint": {
+          "result": "Fail",
+          "observations": [
+            "ASH_CAMERA_SAMPLE hz=30 step_cm=58.1060 expected_cm=51.6344 blocked_fov_delta_deg=3.5939 sprint_fov_delta_deg=3.5940",
+            "ASH_CAMERA_SAMPLE hz=60 step_cm=89.4960 expected_cm=51.6344 blocked_fov_delta_deg=3.5939 sprint_fov_delta_deg=3.5939",
+            "ASH_CAMERA_SAMPLE hz=120 step_cm=95.0153 expected_cm=51.6344 blocked_fov_delta_deg=3.5939 sprint_fov_delta_deg=3.5939"
+          ]
+        }
+      }
+    },
+    "round": {
+      "report": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/camera-round-before-224730",
+      "tests": {
+        "Ashen.Presentation.Camera.CircularObstructions": {
+          "result": "Fail",
+          "observations": [
+            "ASH_CAMERA_OCCLUSION prop=well near_side_clearance_m=-2.1000 boom_m=3.1500",
+            "ASH_CAMERA_OCCLUSION prop=column near_side_clearance_m=-1.8500 boom_m=3.1500"
+          ]
+        },
+        "Ashen.Presentation.Camera.StepAndBlockedSprint": {
+          "result": "Success",
+          "observations": [
+            "ASH_CAMERA_SAMPLE hz=30 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5826",
+            "ASH_CAMERA_SAMPLE hz=60 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5820",
+            "ASH_CAMERA_SAMPLE hz=120 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5818"
+          ]
+        }
+      }
+    },
+    "look": {
+      "report": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/camera-look-before-234726",
+      "tests": {
+        "Ashen.Presentation.Camera.CircularObstructions": {
+          "result": "Success",
+          "observations": [
+            "ASH_CAMERA_OCCLUSION prop=well near_side_clearance_m=0.2500 boom_m=0.8000",
+            "ASH_CAMERA_OCCLUSION prop=column near_side_clearance_m=0.2500 boom_m=1.0500"
+          ]
+        },
+        "Ashen.Presentation.Camera.LookTracking": {
+          "result": "Fail",
+          "observations": [
+            "ASH_LOOK_TRACKING hz=30 pan_deg_s=120 mean_lag_deg=13.083 flick_deg=150 at200ms_error_deg=102.745 t90_ms=566.67 overshoot_deg=0.000",
+            "ASH_LOOK_TRACKING hz=60 pan_deg_s=120 mean_lag_deg=14.331 flick_deg=150 at200ms_error_deg=103.497 t90_ms=566.67 overshoot_deg=0.000",
+            "ASH_LOOK_TRACKING hz=120 pan_deg_s=120 mean_lag_deg=14.976 flick_deg=150 at200ms_error_deg=103.878 t90_ms=566.67 overshoot_deg=0.000"
+          ]
+        },
+        "Ashen.Presentation.Camera.StepAndBlockedSprint": {
+          "result": "Success",
+          "observations": [
+            "ASH_CAMERA_SAMPLE hz=30 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5826",
+            "ASH_CAMERA_SAMPLE hz=60 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5820",
+            "ASH_CAMERA_SAMPLE hz=120 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5818"
+          ]
+        }
+      }
+    }
+  },
+  "after": {
+    "spring": {
+      "report": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/camera-after-211912",
+      "tests": {
+        "Ashen.Presentation.Camera.StepAndBlockedSprint": {
+          "result": "Success",
+          "observations": [
+            "ASH_CAMERA_SAMPLE hz=30 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5826",
+            "ASH_CAMERA_SAMPLE hz=60 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5820",
+            "ASH_CAMERA_SAMPLE hz=120 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5818"
+          ]
+        }
+      }
+    },
+    "round": {
+      "report": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/camera-round-after-225029",
+      "tests": {
+        "Ashen.Presentation.Camera.CircularObstructions": {
+          "result": "Success",
+          "observations": [
+            "ASH_CAMERA_OCCLUSION prop=well near_side_clearance_m=0.2500 boom_m=0.8000",
+            "ASH_CAMERA_OCCLUSION prop=column near_side_clearance_m=0.2500 boom_m=1.0500"
+          ]
+        },
+        "Ashen.Presentation.Camera.StepAndBlockedSprint": {
+          "result": "Success",
+          "observations": [
+            "ASH_CAMERA_SAMPLE hz=30 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5826",
+            "ASH_CAMERA_SAMPLE hz=60 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5820",
+            "ASH_CAMERA_SAMPLE hz=120 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5818"
+          ]
+        }
+      }
+    },
+    "look": {
+      "report": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/CinematicReview/camera-look-after-234846",
+      "tests": {
+        "Ashen.Presentation.Camera.CircularObstructions": {
+          "result": "Success",
+          "observations": [
+            "ASH_CAMERA_OCCLUSION prop=well near_side_clearance_m=0.2500 boom_m=0.8000",
+            "ASH_CAMERA_OCCLUSION prop=column near_side_clearance_m=0.2500 boom_m=1.0500"
+          ]
+        },
+        "Ashen.Presentation.Camera.LookTracking": {
+          "result": "Success",
+          "observations": [
+            "ASH_LOOK_TRACKING hz=30 pan_deg_s=120 mean_lag_deg=6.935 flick_deg=150 at200ms_error_deg=44.339 t90_ms=300.00 overshoot_deg=0.000",
+            "ASH_LOOK_TRACKING hz=60 pan_deg_s=120 mean_lag_deg=8.098 flick_deg=150 at200ms_error_deg=47.292 t90_ms=316.67 overshoot_deg=0.000",
+            "ASH_LOOK_TRACKING hz=120 pan_deg_s=120 mean_lag_deg=8.723 flick_deg=150 at200ms_error_deg=48.739 t90_ms=308.33 overshoot_deg=0.000"
+          ]
+        },
+        "Ashen.Presentation.Camera.StepAndBlockedSprint": {
+          "result": "Success",
+          "observations": [
+            "ASH_CAMERA_SAMPLE hz=30 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5826",
+            "ASH_CAMERA_SAMPLE hz=60 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5820",
+            "ASH_CAMERA_SAMPLE hz=120 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5818"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "name": "ref",
+    "phase": "dusk",
+    "clock": 2,
+    "position": [
+      -9.35,
+      1.75,
+      26.5
+    ],
+    "look": [
+      15.8,
+      5.2,
+      15.3
+    ],
+    "quality": "high",
+    "vfov": 55,
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)"
+  },
+  {
+    "name": "court",
+    "phase": "dusk",
+    "clock": 4,
+    "position": [
+      4,
+      2,
+      1.2
+    ],
+    "look": [
+      0.5,
+      3,
+      19.2
+    ],
+    "quality": "high",
+    "vfov": 55,
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)"
+  },
+  {
+    "name": "profile",
+    "phase": "dusk",
+    "clock": 5,
+    "position": [
+      2.1,
+      1.05,
+      4.92
+    ],
+    "look": [
+      -0.35,
+      0.95,
+      4.5
+    ],
+    "quality": "high",
+    "vfov": 55,
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)"
+  },
+  {
+    "name": "keep",
+    "phase": "dusk",
+    "clock": 13,
+    "position": [
+      58,
+      46,
+      -18
+    ],
+    "look": [
+      120,
+      72,
+      -70
+    ],
+    "quality": "high",
+    "vfov": 55,
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)"
+  },
+  {
+    "name": "panorama",
+    "phase": "dusk",
+    "clock": 15,
+    "position": [
+      -30,
+      70,
+      70
+    ],
+    "look": [
+      60,
+      45,
+      -50
+    ],
+    "quality": "high",
+    "vfov": 55,
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)"
+  },
+  {
+    "name": "night-keep",
+    "phase": "night",
+    "clock": 4,
+    "position": [
+      58,
+      46,
+      -18
+    ],
+    "look": [
+      120,
+      72,
+      -70
+    ],
+    "quality": "high",
+    "vfov": 55,
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)"
+  }
+]

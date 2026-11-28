@@ -1,0 +1,5 @@
+# Eye and target in centimetres from the live Warden's feet: forward, right, up. Native new-game light.
+warden-hood,88,10,166,0,0,158,44
+warden-profile,56,93,152,0,0,146,49
+warden-robe,286,88,103,0,0,90,65
+warden-back,-247,-69,126,0,0,91,69

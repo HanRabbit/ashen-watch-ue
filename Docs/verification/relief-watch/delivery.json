@@ -1,0 +1,19 @@
+{
+  "archive_bytes": 1212826625,
+  "zip_sha256": "642b3bf9874a3559644cbb001dc5ea5a6c976943764b69966efdcf8df4ffcba6",
+  "verified_runtime_payloads": {
+    "AshenWatch.app/Contents/MacOS/AshenWatch": "d9139462c68a5ea5e7a76f3db8863d55fff765f0cb06322bcf74994f50edbac5",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.pak": "63eb982c280573199078a92e48788ec6d2fab991956da381310d6a907deff638",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.ucas": "7d902af4304bad6faed8e6398263d25992b3d836de019c75b95daa0c1d90fc35",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/AshenWatch-Mac.utoc": "1c001fff9d6ba7c38e53c4970b4e24b3feaff13f91796b0ba3716514c0007e24",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.ucas": "82733773e6f9c75c698832ebd0b4c5cfed0772cbe1c69f6762ee66bf3432bd4c",
+    "AshenWatch.app/Contents/UE/AshenWatch/Content/Paks/global.utoc": "22e94560f2fae40a5c91aa49047721c3aca709767f0eb5c8fbf2f98ccfc8d1a1",
+    "Play-ThreePlayable.command": "a6ce99b34646465a7f6c356dd6330e2bd4d8fae7dbc13c72f098809fc30243a3"
+  },
+  "extras": {
+    "Play-Relief.command": "d9dd3a9a955c186816c973f25cb28dcaa3ab71d2c65bfe1c59c602550fb5c2d6",
+    "second-dusk.json": "8519e3c97f2331631b6da5890bbe112da3a99ea640afef3162ed9e4a18a7cb54",
+    "游玩说明.txt": "b0b93da18f350b6502b98231ce23cf9fa6ace5aaeb031c5e385e350544f33db8"
+  },
+  "packaged_result": "PASS both errands via real controller input; night return, ledger first, active_s=120.28 hp=100.0"
+}

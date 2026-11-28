@@ -1,0 +1,18 @@
+{
+  "telemetry_sha256": "a39bb398e20ec6c3c0674a7d79ee4fb84e5970adf0f8791ec57efade49e5d5dd",
+  "frames": 969,
+  "near_cm": 10,
+  "aspect": "16:9",
+  "portals": {
+    "gatehouse": {
+      "reference_triangles": 20228,
+      "nearby_frames": 32,
+      "hit_frames": []
+    },
+    "chapel": {
+      "reference_triangles": 1776,
+      "nearby_frames": 27,
+      "hit_frames": []
+    }
+  }
+}

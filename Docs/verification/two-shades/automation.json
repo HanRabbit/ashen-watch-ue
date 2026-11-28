@@ -1,0 +1,1422 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "Hans-MacBook-Pro-2.local",
+			"instance": "05C949498C4A9C4905CF3491AFA83FBC",
+			"instanceName": "Hans-MacBook-Pro-2.local-77065",
+			"platform": "MacEditor",
+			"oSVersion": "macOS 27.3 26C5047e",
+			"model": "Default",
+			"gPU": "Apple M3 Max",
+			"cPUModel": "Apple M3 Max",
+			"rAMInGB": 36,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.11.27-16.00.35",
+	"succeeded": 75,
+	"succeededWithWarnings": 1,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 21.187965393066406,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "TripoShadePerformance",
+			"fullTestPath": "Ashen.Art.TripoShadePerformance",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.14932683110237122,
+			"dateTime": "2026.11.27-16.00.13",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "NorthArchWindWindow",
+			"fullTestPath": "Ashen.FullRun.NorthArchWindWindow",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0049368329346179962,
+			"dateTime": "2026.11.27-16.00.13",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OriginalInputToMorningBell",
+			"fullTestPath": "Ashen.FullRun.OriginalInputToMorningBell",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.069541081786155701,
+			"dateTime": "2026.11.27-16.00.13",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Source route ended at (1.19959, 1.37661); phase=5 hp=100.000 oil=0.000 played=521.6333 night=360.0167",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.13"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ThreeWatchesToMorningBell",
+			"fullTestPath": "Ashen.FullRun.ThreeWatchesToMorningBell",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.20408499240875244,
+			"dateTime": "2026.11.27-16.00.13",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "WATCH_REPLAY tier=0 bell=1 clapper_oil=208.49 peak_cold=29.35 final_hp=100.00",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.13"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "WATCH_REPLAY tier=1 bell=1 clapper_oil=187.70 peak_cold=37.40 final_hp=100.00",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.13"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "WATCH_REPLAY tier=2 bell=1 clapper_oil=166.91 peak_cold=45.45 final_hp=100.00",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.13"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "DuskDiskToLiveNight",
+			"fullTestPath": "Ashen.Playable.DuskDiskToLiveNight",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 2.5274410247802734,
+			"dateTime": "2026.11.27-16.00.13",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Warning",
+						"message": "LogHttp: HTTP request timed out after 3.00 seconds URL=https://www.google.com/generate_204",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.14"
+				}
+			],
+			"warnings": 1,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RealInput",
+			"fullTestPath": "Ashen.Playable.RealInput",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 17.574541091918945,
+			"dateTime": "2026.11.27-16.00.16",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Spawn framing: eye X=78.000 Y=775.180 Z=189.152 rot P=-6.875493 Y=-90.000000 R=0.000000, pawn X=0.000 Y=550.000 Z=0.000, mesh X=-5.581 Y=547.876 Z=89.719 (extent X=40.809 Y=32.858 Z=92.351), control P=-6.875494 Y=-90.000000 R=0.000000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.18"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CircularObstructions",
+			"fullTestPath": "Ashen.Presentation.Camera.CircularObstructions",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0078660808503627777,
+			"dateTime": "2026.11.27-16.00.33",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "ASH_CAMERA_OCCLUSION prop=well near_side_clearance_m=0.2500 boom_m=0.8000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.33"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "ASH_CAMERA_OCCLUSION prop=column near_side_clearance_m=0.2500 boom_m=1.0500",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.33"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "DoorwayLens",
+			"fullTestPath": "Ashen.Presentation.Camera.DoorwayLens",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.039384208619594574,
+			"dateTime": "2026.11.27-16.00.33",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "ASH_DOORWAY_LENS samples=3780 volume_points=18900 intrusions=0 minimum_leaf_clearance_cm=5.557 outside_boom_m=3.636",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.33"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "LookTracking",
+			"fullTestPath": "Ashen.Presentation.Camera.LookTracking",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083521232008934021,
+			"dateTime": "2026.11.27-16.00.33",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "ASH_LOOK_TRACKING hz=30 pan_deg_s=120 mean_lag_deg=6.935 flick_deg=150 at200ms_error_deg=44.339 t90_ms=300.00 overshoot_deg=0.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.33"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "ASH_LOOK_TRACKING hz=60 pan_deg_s=120 mean_lag_deg=8.098 flick_deg=150 at200ms_error_deg=47.292 t90_ms=316.67 overshoot_deg=0.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.33"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "ASH_LOOK_TRACKING hz=120 pan_deg_s=120 mean_lag_deg=8.723 flick_deg=150 at200ms_error_deg=48.739 t90_ms=308.33 overshoot_deg=0.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.33"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RampartSightline",
+			"fullTestPath": "Ashen.Presentation.Camera.RampartSightline",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083072930574417114,
+			"dateTime": "2026.11.27-16.00.33",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "ASH_RAMPART_SIGHTLINE eye_z_cm=553.66 rail_top_cm=505 boom_m=2.94",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.33"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "StepAndBlockedSprint",
+			"fullTestPath": "Ashen.Presentation.Camera.StepAndBlockedSprint",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083680003881454468,
+			"dateTime": "2026.11.27-16.00.33",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "ASH_CAMERA_SAMPLE hz=30 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5826",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.33"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "ASH_CAMERA_SAMPLE hz=60 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5820",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.33"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "ASH_CAMERA_SAMPLE hz=120 step_cm=51.6344 expected_cm=51.6344 blocked_fov_delta_deg=0.0000 sprint_fov_delta_deg=3.5818",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.33"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SprintContact",
+			"fullTestPath": "Ashen.Presentation.Gait.SprintContact",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0080477483570575714,
+			"dateTime": "2026.11.27-16.00.33",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "StopAndPivot",
+			"fullTestPath": "Ashen.Presentation.Gait.StopAndPivot",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0084734149277210236,
+			"dateTime": "2026.11.27-16.00.33",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "WalkContact",
+			"fullTestPath": "Ashen.Presentation.Gait.WalkContact",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0082712918519973755,
+			"dateTime": "2026.11.27-16.00.33",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "LanternGrip",
+			"fullTestPath": "Ashen.Presentation.LanternGrip",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0082213729619979858,
+			"dateTime": "2026.11.27-16.00.33",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Opt-in real-input lantern grip review; run Tools/lantern_review/run_baseline_mac.sh",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.33"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MotionAndCourt",
+			"fullTestPath": "Ashen.Presentation.MotionAndCourt",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0080474168062210083,
+			"dateTime": "2026.11.27-16.00.33",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Opt-in GPU review; run verify-presentation-mac.sh",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.33"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MotionReplay",
+			"fullTestPath": "Ashen.Presentation.MotionReplay",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083503350615501404,
+			"dateTime": "2026.11.27-16.00.33",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Opt-in real-input motion replay; run Tools/motion_review/run_mac.sh",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.33"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "EngineCanvasFontChinese",
+			"fullTestPath": "Ashen.UI.EngineCanvasFontChinese",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.008340831845998764,
+			"dateTime": "2026.11.27-16.00.33",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "FolioPrintMasters",
+			"fullTestPath": "Ashen.UI.FolioPrintMasters",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0084658339619636536,
+			"dateTime": "2026.11.27-16.00.33",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OriginalReplay",
+			"fullTestPath": "Ashen.Walk.OriginalReplay",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0081822089850902557,
+			"dateTime": "2026.11.27-16.00.33",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "WardenPatrolResponse",
+			"fullTestPath": "Ashen.Walk.WardenPatrolResponse",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0084294974803924561,
+			"dateTime": "2026.11.27-16.00.33",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Data",
+			"fullTestPath": "AshenSim.Collision.Data",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083847492933273315,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Movement",
+			"fullTestPath": "AshenSim.Collision.Movement",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0081960000097751617,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Primitives",
+			"fullTestPath": "AshenSim.Collision.Primitives",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0076700001955032349,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Visibility",
+			"fullTestPath": "AshenSim.Collision.Visibility",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0076346658170223236,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Collision",
+			"fullTestPath": "AshenSim.CourtDressing.Collision",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.008044164627790451,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AllOriginalInteractionPoints",
+			"fullTestPath": "AshenSim.Day.AllOriginalInteractionPoints",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0084736645221710205,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "BeginEndSameFrameOrder",
+			"fullTestPath": "AshenSim.Day.BeginEndSameFrameOrder",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0078083351254463196,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "DoorsBodyBlockAndLineOfSight",
+			"fullTestPath": "AshenSim.Day.DoorsBodyBlockAndLineOfSight",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0082082077860832214,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "DuskBoundaryAndSameFrameActions",
+			"fullTestPath": "AshenSim.Day.DuskBoundaryAndSameFrameActions",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0088316276669502258,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "LanternRefuelAndFixedBurns",
+			"fullTestPath": "AshenSim.Day.LanternRefuelAndFixedBurns",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0085171237587928772,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SuppliesRepairConfirmation",
+			"fullTestPath": "AshenSim.Day.SuppliesRepairConfirmation",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0082727894186973572,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TutorialBoardAndPause",
+			"fullTestPath": "AshenSim.Day.TutorialBoardAndPause",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0090477913618087769,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ThreeWatches",
+			"fullTestPath": "AshenSim.Difficulty.ThreeWatches",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0079492516815662384,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "DayOwnership",
+			"fullTestPath": "AshenSim.Ghost.DayOwnership",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0078838728368282318,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "HitEvents",
+			"fullTestPath": "AshenSim.Ghost.HitEvents",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.00757637619972229,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "LightNoiseWindChain",
+			"fullTestPath": "AshenSim.Ghost.LightNoiseWindChain",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0072499588131904602,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PatrolParity",
+			"fullTestPath": "AshenSim.Ghost.PatrolParity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0082954615354537964,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Reset",
+			"fullTestPath": "AshenSim.Ghost.Reset",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083013735711574554,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SharedPermit",
+			"fullTestPath": "AshenSim.Ghost.SharedPermit",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083697102963924408,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OriginalAnchors",
+			"fullTestPath": "AshenSim.Level.OriginalAnchors",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083559565246105194,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "OriginalDenseParity",
+			"fullTestPath": "AshenSim.Level.OriginalDenseParity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.056928832083940506,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Matched 16021 dense TS/C++ level samples",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.27-16.00.34"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Graph",
+			"fullTestPath": "AshenSim.Nav.Graph",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083663724362850189,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Paths",
+			"fullTestPath": "AshenSim.Nav.Paths",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083478726446628571,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ChestQuestChestNoiseAndReturn",
+			"fullTestPath": "AshenSim.Night.ChestQuestChestNoiseAndReturn",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0082634985446929932,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ColdHurtAndFailureOwnership",
+			"fullTestPath": "AshenSim.Night.ColdHurtAndFailureOwnership",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083985812962055206,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "DawnBellDoorsNoiseAndWindIds",
+			"fullTestPath": "AshenSim.Night.DawnBellDoorsNoiseAndWindIds",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083167478442192078,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "DuskAdvancesIntoNight",
+			"fullTestPath": "AshenSim.Night.DuskAdvancesIntoNight",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083222910761833191,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "HearthFastForwardAndPlayed",
+			"fullTestPath": "AshenSim.Night.HearthFastForwardAndPlayed",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0082939602434635162,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PlayedPauseAndHurtFlash",
+			"fullTestPath": "AshenSim.Night.PlayedPauseAndHurtFlash",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0082742497324943542,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "StepRunOwnsClockAndGhostLifecycle",
+			"fullTestPath": "AshenSim.Night.StepRunOwnsClockAndGhostLifecycle",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0082106664776802063,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "WindChainAfterFixedTargets",
+			"fullTestPath": "AshenSim.Night.WindChainAfterFixedTargets",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.008193042129278183,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "DeterministicFireFlicker",
+			"fullTestPath": "AshenWatch.Atmosphere.DeterministicFireFlicker",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0082938335835933685,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PackageAssetsPresent",
+			"fullTestPath": "AshenWatch.Atmosphere.PackageAssetsPresent",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083246231079101562,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SkyEvaluationAndHandoff",
+			"fullTestPath": "AshenWatch.Atmosphere.SkyEvaluationAndHandoff",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0080536231398582458,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "WindChainAudioGateAndSite",
+			"fullTestPath": "AshenWatch.Atmosphere.WindChainAudioGateAndSite",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0081698745489120483,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CaptureApplyMapping",
+			"fullTestPath": "AshenWatch.Checkpoint.CaptureApplyMapping",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0082653313875198364,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CompletedPersists",
+			"fullTestPath": "AshenWatch.Checkpoint.CompletedPersists",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083835422992706299,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CorruptionAndVersion",
+			"fullTestPath": "AshenWatch.Checkpoint.CorruptionAndVersion",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0080156661570072174,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "DuskOnly",
+			"fullTestPath": "AshenWatch.Checkpoint.DuskOnly",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083145387470722198,
+			"dateTime": "2026.11.27-16.00.34",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MemoryOnlyFallback",
+			"fullTestPath": "AshenWatch.Checkpoint.MemoryOnlyFallback",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0082466267049312592,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RestoreWorldPositionRepair",
+			"fullTestPath": "AshenWatch.Checkpoint.RestoreWorldPositionRepair",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0082810819149017334,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RoundTrip",
+			"fullTestPath": "AshenWatch.Checkpoint.RoundTrip",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0084334574639797211,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SessionContinueRetry",
+			"fullTestPath": "AshenWatch.Checkpoint.SessionContinueRetry",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0084497071802616119,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "V2Migration",
+			"fullTestPath": "AshenWatch.Checkpoint.V2Migration",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0084107071161270142,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "WatchDifficulty",
+			"fullTestPath": "AshenWatch.Checkpoint.WatchDifficulty",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0082255415618419647,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "WindChainMigrationAndFallback",
+			"fullTestPath": "AshenWatch.Checkpoint.WindChainMigrationAndFallback",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0081456229090690613,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ComponentOwnershipDefaults",
+			"fullTestPath": "AshenWatch.Film.ComponentOwnershipDefaults",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0084664598107337952,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "DisplaySpaceLUT",
+			"fullTestPath": "AshenWatch.Film.DisplaySpaceLUT",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0084371231496334076,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "LowSuppressionRestoresOwnedFields",
+			"fullTestPath": "AshenWatch.Film.LowSuppressionRestoresOwnedFields",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0085637904703617096,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PackageAssetsPresent",
+			"fullTestPath": "AshenWatch.Film.PackageAssetsPresent",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0085599161684513092,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SourcePresetParity",
+			"fullTestPath": "AshenWatch.Film.SourcePresetParity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083263367414474487,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SourceQualityBudgets",
+			"fullTestPath": "AshenWatch.Film.SourceQualityBudgets",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0085499994456768036,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "FootprintPoolDefaults",
+			"fullTestPath": "AshenWatch.Yard.FootprintPoolDefaults",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083898305892944336,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MudContactAndCoordinateMapping",
+			"fullTestPath": "AshenWatch.Yard.MudContactAndCoordinateMapping",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083192065358161926,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PackageAssetsAndTriangleBudget",
+			"fullTestPath": "AshenWatch.Yard.PackageAssetsAndTriangleBudget",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"05C949498C4A9C4905CF3491AFA83FBC"
+			],
+			"duration": 0.0083776675164699554,
+			"dateTime": "2026.11.27-16.00.35",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}
