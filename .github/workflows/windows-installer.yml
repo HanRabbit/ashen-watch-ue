@@ -1,0 +1,29 @@
+name: Windows installer
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Windows, X64, ue-5.8]
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Cook Win64 Shipping and build the installer
+        id: package
+        shell: powershell
+        run: ./Tools/windows/package.ps1
+      - name: Upload setup, any data slices, and checksums together
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: AshenWatch-Win64-${{ github.sha }}
+          path: ${{ steps.package.outputs.installer }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
