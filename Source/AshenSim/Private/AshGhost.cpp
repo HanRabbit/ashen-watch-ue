@@ -125,12 +125,49 @@ double Dist3(const FGhostState& Ghost, const FWalker& Player)
 	return std::hypot(Player.X - Ghost.X, Player.Z - Ghost.Z, Player.Y - Ghost.Y);
 }
 
-bool HasLineOfSightToPlayer(const FDayState& Day, const FGhostState& Ghost, const FWalker& Player)
+bool HasLineOfSightToPlayer(const FDayState& Day, const FGhostState& Ghost, const FWalker& Player, const FCollisionBoxes* Dressing)
 {
+    if (Dressing) for (const auto& B:*Dressing)
+        if (B.bBlocksSight && std::isfinite(SegBox3T(Ghost.X,Ghost.Y+EyeHeight,Ghost.Z,Player.X,Player.Y+EyeHeight,Player.Z,B))) return false;
 	return HasLineOfSight(
 		Ghost.X, Ghost.Y + EyeHeight, Ghost.Z,
 		Player.X, Player.Y + EyeHeight, Player.Z,
 		Day.Doors);
+}
+
+// Same mounted obstacles as the player's walker and shoulder camera. Never borrow a box
+// from a room directly above/below this ghost, or retain a world pointer across a step.
+FCollisionBoxes GhostSolids(const FDoors& Doors,double Y,const FCollisionBoxes* Dressing)
+{
+    auto Boxes=SolidBoxes(Doors,Y);
+    if (Dressing) for (const auto& B:*Dressing)
+        if (B.Y0 < Y+1.7 && B.H > Y+.1) Boxes.push_back(B);
+    return Boxes;
+}
+
+// Recovery is a lock on the next attack, not a lock on awareness or locomotion.
+// A miss can flow into one guarded pursuit step. Never close into striking distance,
+// push the player, cut a corner through a wall, step off a ledge or enter a safe light.
+void RecoverFooting(FGhostState& G, const FWalker& Player, const FDayState& Day,
+                    const TArray<FGhostLightZone>& Lit, const FGhostKindConfig& Config, double Dt, const FCollisionBoxes* Dressing)
+{
+    if (!G.bCanSee || G.Floor!=Player.Floor || !HasLineOfSightToPlayer(Day,G,Player,Dressing)) return;
+    const double DX=Player.X-G.X, DZ=Player.Z-G.Z, Distance=std::hypot(DX,DZ);
+    if (Distance<1.e-4) return;
+    const double T=G.T/Config.Recover;
+    // Commit the initial sweep to the old heading; pick the opponent back up with the exit.
+    const double Gather=FMath::SmoothStep(.12,.42,T);
+    FaceTo(G,Player.X,Player.Z,Dt,.45+3.25*Gather);
+    const double Gap=Distance-(Config.AttackRange+.40);
+    if (Gap<=0. || Gather<=0.) return;
+    const double Step=std::min(Gap,Config.PatrolSpeed*.67*Gather*Dt);
+    double X=G.X,Z=G.Z;
+    MoveCircle(X,Z,DX*Step/Distance,DZ*Step/Distance,GhostData::GhostConfigData.Radius,
+               GhostSolids(Day.Doors,G.Y,Dressing),CylindersAt(G.Y));
+    const auto Support=SupportY(X,Z,G.Y);
+    if (!Support.IsSet() || Support->Floor!=G.Floor || std::abs(Support->Y-G.Y)>.22 ||
+        GhostInAnyLightZone(Lit,X,Z,0.,true,G.Floor)) return;
+    G.X=X; G.Z=Z; G.Y=Support->Y;
 }
 
 bool PlayerIsLit(
@@ -153,7 +190,7 @@ bool SeesPlayer(
 	const FDayState& Day,
 	const FWalker& Player,
 	const FGhostState& Ghost,
-	const TArray<FGhostLightZone>& Lit)
+	const TArray<FGhostLightZone>& Lit, const FCollisionBoxes* Dressing=nullptr)
 {
 	const FGhostKindConfig& Config = ConfigFor(Ghost.Kind);
 	const double DX = Player.X - Ghost.X;
@@ -177,7 +214,7 @@ bool SeesPlayer(
 			}
 		}
 	}
-	return bSee && HasLineOfSightToPlayer(Day, Ghost, Player);
+	return bSee && HasLineOfSightToPlayer(Day, Ghost, Player, Dressing);
 }
 
 void Sense(
@@ -185,9 +222,9 @@ void Sense(
 	const FDayState& Day,
 	const FWalker& Player,
 	const TArray<FGhostLightZone>& Lit,
-	const bool bPlayerSprinting)
+	const bool bPlayerSprinting, const FCollisionBoxes* Dressing)
 {
-	Ghost.bCanSee = SeesPlayer(Day, Player, Ghost, Lit);
+	Ghost.bCanSee = SeesPlayer(Day, Player, Ghost, Lit, Dressing);
 	if (Ghost.bCanSee)
 	{
 		Ghost.bHasLastKnown = true;
@@ -228,7 +265,7 @@ bool StepAlong(
 	FGhostState& Ghost,
 	const FDayState& Day,
 	const double Speed,
-	const double Dt)
+	const double Dt, const FCollisionBoxes* Dressing)
 {
 	const double Reach = std::max(0.3, Speed * Dt);
 	while (Ghost.Path.Num() > 0
@@ -247,7 +284,7 @@ bool StepAlong(
 		: 1e-4;
 	const double BeforeX = Ghost.X;
 	const double BeforeZ = Ghost.Z;
-	const FCollisionBoxes Boxes = SolidBoxes(Day.Doors, Ghost.Y);
+	const FCollisionBoxes Boxes = GhostSolids(Day.Doors,Ghost.Y,Dressing);
 	MoveCircle(
 		Ghost.X,
 		Ghost.Z,
@@ -278,7 +315,7 @@ bool StepAlong(
 void KeepOutOfLight(
 	FGhostState& Ghost,
 	const TArray<FGhostLightZone>& Lit,
-	const FDayState& Day)
+	const FDayState& Day, const FCollisionBoxes* Dressing)
 {
 	if (Ghost.Mode == EGhostMode::Flee)
 	{
@@ -306,7 +343,7 @@ void KeepOutOfLight(
 		}
 		Ghost.X = NX;
 		Ghost.Z = NZ;
-		const FCollisionBoxes Boxes = SolidBoxes(Day.Doors, Ghost.Y);
+		const FCollisionBoxes Boxes = GhostSolids(Day.Doors,Ghost.Y,Dressing);
 		MoveCircle(Ghost.X, Ghost.Z, 0.0, 0.0, GhostData::GhostConfigData.Radius, Boxes, CylindersAt(Ghost.Y));
 	}
 }
@@ -443,7 +480,7 @@ void UpdateGhost(
 	const TArray<FGhostNoise>& Noises,
 	const TArray<FGhostLightZone>& Lit,
 	const FGhostNavContext& Context,
-	const bool bPlayerSprinting)
+	const bool bPlayerSprinting, const FCollisionBoxes* Dressing)
 {
 	if (Ghost.Mode == EGhostMode::Gone)
 	{
@@ -468,7 +505,7 @@ void UpdateGhost(
 	if (Ghost.SenseT <= 0.0)
 	{
 		Ghost.SenseT = 1.0 / GhostData::GhostConfigData.PerceiveHz;
-		Sense(Ghost, Day, Player, Lit, bPlayerSprinting);
+		Sense(Ghost, Day, Player, Lit, bPlayerSprinting, Dressing);
 	}
 	if (!Ghost.bCanSee)
 	{
@@ -496,7 +533,7 @@ void UpdateGhost(
 	}
 
 	const bool bRaised = Day.LanternRaised && Day.LanternOn && Day.LanternOil > 0.0;
-	const bool bRepelled = bRaised && Dist < Config.RepelRange && HasLineOfSightToPlayer(Day, Ghost, Player);
+	const bool bRepelled = bRaised && Dist < Config.RepelRange && HasLineOfSightToPlayer(Day, Ghost, Player, Dressing);
 	const bool bRepellable = Ghost.Mode == EGhostMode::Chase
 		|| Ghost.Mode == EGhostMode::Windup
 		|| Ghost.Mode == EGhostMode::Alert
@@ -541,7 +578,7 @@ void UpdateGhost(
 			}
 			Ghost.RepathT = 1.0;
 		}
-		if (StepAlong(Ghost, Day, Config.PatrolSpeed, Dt))
+		if (StepAlong(Ghost, Day, Config.PatrolSpeed, Dt, Dressing))
 		{
 			const FGhostPatrolDef Patrol = PatrolFor(Ghost.Kind);
 			Ghost.PatrolIdx = (Ghost.PatrolIdx + 1) % Patrol.Count;
@@ -563,7 +600,7 @@ void UpdateGhost(
 			SetGoal(Ghost, Context, Goal);
 			Ghost.RepathT = 1.0;
 		}
-		const bool bArrived = StepAlong(Ghost, Day, Config.PatrolSpeed * 1.35, Dt);
+		const bool bArrived = StepAlong(Ghost, Day, Config.PatrolSpeed * 1.35, Dt, Dressing);
 		if (!bArrived)
 		{
 			Ghost.T = 0.0;
@@ -604,7 +641,7 @@ void UpdateGhost(
 			{
 				SetGoal(Ghost, Context, FGhostNavPoint::XZ(DoorFrontX, DoorFrontZ));
 			}
-			StepAlong(Ghost, Day, Config.ChaseSpeed, Dt);
+			StepAlong(Ghost, Day, Config.ChaseSpeed, Dt, Dressing);
 			break;
 		}
 
@@ -684,14 +721,14 @@ void UpdateGhost(
 				}
 			}
 		}
-		StepAlong(Ghost, Day, Config.ChaseSpeed, Dt);
+		StepAlong(Ghost, Day, Config.ChaseSpeed, Dt, Dressing);
 		break;
 	}
 	case EGhostMode::Windup:
 		FaceTo(Ghost, Player.X, Player.Z, Dt, 3.0);
 		if (Ghost.T >= Config.Windup * WatchRules(Day.Difficulty).StrikeWarning)
 		{
-			const bool bHit = Dist <= GhostData::GhostConfigData.HitRange && HasLineOfSightToPlayer(Day, Ghost, Player);
+			const bool bHit = Dist <= GhostData::GhostConfigData.HitRange && HasLineOfSightToPlayer(Day, Ghost, Player, Dressing);
 			EmitSfx(World, Ghost.Kind == EGhostKind::Grey ? TEXT("greyStrike") : TEXT("wraithStrike"), Ghost);
 			if (bHit)
 			{
@@ -719,6 +756,7 @@ void UpdateGhost(
 		}
 		break;
 	case EGhostMode::Recover:
+		RecoverFooting(Ghost, Player, Day, Lit, Config, Dt, Dressing);
 		if (Ghost.T >= Config.Recover)
 		{
 			SetMode(Ghost, Ghost.bCanSee ? EGhostMode::Chase : EGhostMode::Patrol);
@@ -728,7 +766,7 @@ void UpdateGhost(
 	{
 		const bool bHeld = bRepelled
 			|| (bRaised && Dist < Config.RepelRange + GhostData::GhostConfigData.RepelHoldMargin
-				&& HasLineOfSightToPlayer(Day, Ghost, Player));
+				&& HasLineOfSightToPlayer(Day, Ghost, Player, Dressing));
 		if (bHeld)
 		{
 			Ghost.T = 0.0;
@@ -749,7 +787,7 @@ void UpdateGhost(
 		const double Speed = Config.ChaseSpeed * 0.8;
 		if (Dist < Config.RepelRange)
 		{
-			const FCollisionBoxes Boxes = SolidBoxes(Day.Doors, Ghost.Y);
+			const FCollisionBoxes Boxes = GhostSolids(Day.Doors,Ghost.Y,Dressing);
 			MoveCircle(
 				Ghost.X,
 				Ghost.Z,
@@ -775,7 +813,7 @@ void UpdateGhost(
 	}
 	case EGhostMode::Flee:
 	{
-		const bool bDone = StepAlong(Ghost, Day, Config.ChaseSpeed, Dt);
+		const bool bDone = StepAlong(Ghost, Day, Config.ChaseSpeed, Dt, Dressing);
 		if (!GhostInAnyLightZone(Lit, Ghost.X, Ghost.Z, 0.3, true, Ghost.Floor) || bDone)
 		{
 			Ghost.Path.Reset();
@@ -831,7 +869,7 @@ void UpdateGhost(
 		break;
 	}
 
-	KeepOutOfLight(Ghost, Lit, Day);
+	KeepOutOfLight(Ghost, Lit, Day, Dressing);
 }
 
 } // namespace
@@ -911,7 +949,7 @@ void UpdateGhosts(
 	FGhostWorld& World,
 	FDayState& Day,
 	const FWalker& Walker,
-	const double Dt)
+	const double Dt, const FCollisionBoxes* Dressing)
 {
 	// NightT/SafeT, HurtFlash decay and the Failed commit are owned by
 	// BeginDayStep/TickNightSurvival/EndDayStep. Ghost writes only strike effects.
@@ -966,7 +1004,7 @@ void UpdateGhosts(
 
 	for (FGhostState& Ghost : World.Ghosts)
 	{
-		UpdateGhost(World, Day, Walker, Ghost, Dt, Noises, Lit, Context, bSprinting);
+		UpdateGhost(World, Day, Walker, Ghost, Dt, Noises, Lit, Context, bSprinting, Dressing);
 	}
 
 	if (World.Attack.bHasHolder)

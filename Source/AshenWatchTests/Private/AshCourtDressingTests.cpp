@@ -101,6 +101,16 @@ bool FAshCourtDressingCollisionTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("lectern dressing does not alter the parallel bypass"),
 		Near(LecternBypassNoDressing.X, LecternBypassWithDressing.X));
 
+	// The shoulder solver formerly ignored both mounted pieces even though the body stopped.
+	const Ashen::FDoors Doors{};
+	TestTrue(TEXT("lectern intercepts the boom before it enters the book stand"),
+		Ashen::ShoulderCameraClearT(29.5, 13.9, 1.65, 29.5, 14.9, 1.65, Doors, &Lectern) < .49);
+	TestTrue(TEXT("low lens stops against the cooper's bench"),
+		Ashen::ShoulderCameraClearT(-8.72, 26.9, 1.05, -8.72, 28.0, 1.05, Doors, &Bench) < .49);
+	TestTrue(TEXT("bench does not catch a lens on the walkway above"),
+		Near(Ashen::ShoulderCameraClearT(-8.72, 26.9, 5., -8.72, 28., 5., Doors, &Bench),
+		     Ashen::ShoulderCameraClearT(-8.72, 26.9, 5., -8.72, 28., 5., Doors)));
+
 	// A raised box must not block a player on the lower floor.
 	Ashen::FCollisionBox RaisedFake = LecternBox();
 	RaisedFake.X0 = -9.0;

@@ -176,7 +176,14 @@ void UAshCharactersPresentationComponent::LoadPresentationAssets()
 
     const FString Rig=TEXT("/Game/ThreePlayable/Characters/VeiledWarden/AW_VeiledWarden/SkeletalMeshes/AW_VeiledWarden");
     WardenSkin=LoadObject<USkeletalMesh>(nullptr,*Rig);
-    WardenIdle=LoadObject<UAnimSequence>(nullptr,*(Rig+TEXT("Idle")));
+    WardenIdle=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/ThreePlayable/Characters/WardenLocomotion/AW_WardenVigil"));
+    if (!WardenIdle)
+    {
+        UE_LOG(LogTemp, Warning, TEXT("Warden vigil missing; using single-pose fallback"));
+        WardenIdle=LoadObject<UAnimSequence>(nullptr,*(Rig+TEXT("Idle")));
+    }
+    else
+        UE_LOG(LogTemp, Display, TEXT("ASH_WARDEN_VIGIL %.2fs"), WardenIdle->GetPlayLength());
     const FString Patrol=TEXT("/Game/ThreePlayable/Characters/WardenLocomotion/AW_Patrol");
     WardenWalk=LoadObject<UAnimSequence>(nullptr,*(Patrol+TEXT("Walk")));
     WardenRun=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/ThreePlayable/Characters/WardenLocomotion/AW_WardenFieldRun"));

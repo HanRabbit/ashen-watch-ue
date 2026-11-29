@@ -9,9 +9,9 @@ class UStaticMesh;
 class UWorld;
 
 /**
- * Runtime-only presentation of the two authored Hyper3D dressing props.
+ * Runtime-only presentation of the authored Hyper3D dressing props.
  *
- * The subsystem never edits or saves ThreePlayable. It loads the two imported
+ * The subsystem never edits or saves ThreePlayable. It loads the imported
  * mesh packages once, seats them from their actual bounds, and builds a small
  * map-scoped collision set that the pawn passes into the normal fixed-step
  * movement solver. Existing level collision, routes and map packages remain

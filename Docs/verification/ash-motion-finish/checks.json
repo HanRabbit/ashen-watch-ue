@@ -1,0 +1,78 @@
+{
+  "new-on-a": {
+    "result": "PASS opened chapel door and crossed threshold on foot",
+    "vsm_queue_warnings": 0
+  },
+  "new-on-b": {
+    "result": "PASS opened chapel door and crossed threshold on foot",
+    "vsm_queue_warnings": 0
+  },
+  "new-off-a": {
+    "result": "PASS opened chapel door and crossed threshold on foot",
+    "vsm_queue_warnings": 0
+  },
+  "new-off-b": {
+    "result": "PASS opened chapel door and crossed threshold on foot",
+    "vsm_queue_warnings": 0
+  },
+  "new-1080": {
+    "result": "PASS opened chapel door and crossed threshold on foot",
+    "vsm_queue_warnings": 0
+  },
+  "new-1080-b": {
+    "result": "PASS opened chapel door and crossed threshold on foot",
+    "vsm_queue_warnings": 0
+  },
+  "new-1080-c": {
+    "result": "PASS opened chapel door and crossed threshold on foot",
+    "vsm_queue_warnings": 0
+  },
+  "new-1080-off": {
+    "result": "PASS opened chapel door and crossed threshold on foot",
+    "vsm_queue_warnings": 0
+  },
+  "new-lit-gate-backlit": {
+    "result": "PASS captured gallery in new game",
+    "vsm_queue_warnings": 0
+  },
+  "new-lit-west-air": {
+    "result": "PASS captured gallery in new game",
+    "vsm_queue_warnings": 0
+  },
+  "global": {
+    "result": "PASS opened chapel door and crossed threshold on foot",
+    "vsm_queue_warnings": 0
+  },
+  "final/day-on": {
+    "result": "PASS captured gallery in new game",
+    "vsm_queue_warnings": 0
+  },
+  "final/day-off": {
+    "result": "PASS captured gallery in new game",
+    "vsm_queue_warnings": 0
+  },
+  "final/grey-after": {
+    "result": "PASS staged live Tripo poses and bounded live particles",
+    "vsm_queue_warnings": 0
+  },
+  "final/entry-after": {
+    "result": "PASS captured gallery in new game",
+    "vsm_queue_warnings": 0
+  },
+  "final/live": {
+    "result": "PASS natural dusk-to-night, AI windup and real raised-lantern recoil",
+    "vsm_queue_warnings": 0
+  },
+  "final/walk": {
+    "result": "PASS opened chapel door and crossed threshold on foot",
+    "vsm_queue_warnings": 0
+  },
+  "final/craft-on": {
+    "result": "PASS captured gallery in new game",
+    "vsm_queue_warnings": 0
+  },
+  "final/craft-off": {
+    "result": "PASS captured gallery in new game",
+    "vsm_queue_warnings": 0
+  }
+}

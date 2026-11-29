@@ -1,0 +1,124 @@
+{
+  "gallery": {
+    "reference": {
+      "runtimeHWRT": 1,
+      "gpu_passes": [
+        "ShortRangeAO_ScreenSpace_HorizonSearch(Rays=2, Steps=3, DownsampleFactor:1, BentNormal:1)"
+      ],
+      "views": 7
+    },
+    "film": {
+      "runtimeHWRT": 1,
+      "gpu_passes": [],
+      "views": 7
+    },
+    "profile-rt": {
+      "runtimeHWRT": 1,
+      "gpu_passes": [
+        "ShortRangeAO_ScreenSpace_VisibilityBitmask(Rays=3, Steps=4, DownsampleFactor:1, BentNormal:1)",
+        "RayTracedShadow (INLINE) (spp=1) 1280x720"
+      ],
+      "views": 7
+    },
+    "software": {
+      "runtimeHWRT": 0,
+      "gpu_passes": [
+        "ShortRangeAO_ScreenSpace_VisibilityBitmask(Rays=3, Steps=4, DownsampleFactor:1, BentNormal:1)"
+      ],
+      "views": 7
+    },
+    "high": {
+      "runtimeHWRT": 0,
+      "gpu_passes": [
+        "ShortRangeAO_ScreenSpace_VisibilityBitmask(Rays=2, Steps=3, DownsampleFactor:2, BentNormal:1)"
+      ],
+      "views": 7
+    }
+  },
+  "routes": {
+    "run-old": {
+      "frames": 706,
+      "gpu_ms_p50_p95_p99": [
+        19.28,
+        22.74,
+        25.82
+      ],
+      "wall_ms_p50_p95_p99": [
+        21.25,
+        25.64,
+        29.31
+      ]
+    },
+    "run-new": {
+      "frames": 716,
+      "gpu_ms_p50_p95_p99": [
+        19.07,
+        22.61,
+        23.68
+      ],
+      "wall_ms_p50_p95_p99": [
+        21.2,
+        25.07,
+        26.26
+      ]
+    }
+  },
+  "scatter": {
+    "Litter": {
+      "grounded": 352,
+      "total": 379,
+      "original_gap_cm_min_max": [
+        -10.19,
+        6.6
+      ]
+    },
+    "Grass1": {
+      "grounded": 5,
+      "total": 5,
+      "original_gap_cm_min_max": [
+        0.703,
+        4.337
+      ]
+    },
+    "Grass2": {
+      "grounded": 5,
+      "total": 5,
+      "original_gap_cm_min_max": [
+        2.757,
+        4.344
+      ]
+    },
+    "Grass3": {
+      "grounded": 11,
+      "total": 11,
+      "original_gap_cm_min_max": [
+        -0.263,
+        3.32
+      ]
+    },
+    "Grass4": {
+      "grounded": 33,
+      "total": 34,
+      "original_gap_cm_min_max": [
+        -0.918,
+        3.904
+      ]
+    },
+    "Grass5": {
+      "grounded": 53,
+      "total": 53,
+      "original_gap_cm_min_max": [
+        -1.485,
+        3.872
+      ]
+    },
+    "Grass6": {
+      "grounded": 45,
+      "total": 45,
+      "original_gap_cm_min_max": [
+        -1.89,
+        3.813
+      ]
+    }
+  }
+}

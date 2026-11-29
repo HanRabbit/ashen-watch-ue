@@ -13,7 +13,7 @@ class USoundBase;
  * Package-safe source audio layer.
  *
  * - Real USoundWave assets are referenced from /Game/ThreePlayable/Atmosphere/Audio.
- * - Ambience is a small set of always-alive 2D loops with threat ducking.
+ * - Ambience is a small set of crossfaded field recordings with threat ducking.
  * - Cues are one-shots; positional cues use a runtime sphere attenuation object.
  * - Every cue can be vetoed with bAudible. The wind-chain trio uses this to keep
  *   inaudible wind motion out of the audio mixer.
@@ -77,7 +77,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Ash Atmosphere|Audio")
 	bool PlayWindChain(EAshWindChainCue Cue, bool bAudible = true);
 
-	/** Three variants per surface; sprint raises level and opens the filter. */
+	/** Three separate walking and running takes per surface, with a quiet cloth layer. */
 	UFUNCTION(BlueprintCallable, Category = "Ash Atmosphere|Audio")
 	bool PlayFootstep(bool bWood, bool bSprint, bool bMud = false);
 
@@ -114,13 +114,12 @@ private:
 	float Threat = 0.0f;
 	float GreyNear = 0.0f;
 	float WraithNear = 0.0f;
-	int32 FootstepIndex = 0;
-	double AmbientPulseTime = 0.0;
+	int32 LastFootTake[6] = {};
+	uint32 ClothStep = 0;
 
 	void EnsureLoopPlayers();
 	void ApplyLoopTargets();
 	void AutoSampleAshDay();
-	void SetLoopVolume(FName CueId, float Target01) const;
 	UAudioComponent* CreateLoopPlayer(FName CueId, USoundBase* Sound);
 	void CreateAttenuation();
 };

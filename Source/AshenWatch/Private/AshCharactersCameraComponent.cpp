@@ -1,6 +1,7 @@
 #include "AshCharactersCameraComponent.h"
 
 #include "AshCollision.h"
+#include "AshCourtDressing.h"
 #include "AshPortalCameraHull.h"
 #include "Components/StaticMeshComponent.h"
 #include "EngineGlobals.h"
@@ -20,6 +21,12 @@ float Clamp01(const float Value)
 {
     return FMath::Clamp(Value, 0.0f, 1.0f);
 }
+
+// A short clear sample at a jamb must not start the boom back out only to
+// collapse it again on the next look update. A final clip also resets this
+// timer, so its safe length can feed back before release resumes.
+constexpr float BoomReleaseDeadbandM = 0.025f;
+constexpr float BoomReleaseHoldSeconds = 0.14f;
 }
 
 UAshCharactersCameraComponent::UAshCharactersCameraComponent()
@@ -52,12 +59,12 @@ float UAshCharactersCameraComponent::SweepClearT(
     const float Dir,
     const float Len,
     const float BY,
-    const Ashen::FDoors& Doors) const
+    const Ashen::FDoors& Doors, const Ashen::FCollisionBoxes* Dressing) const
 {
     if (!Settings.bUseSimulationCollision) return 1.f;
     const float BX = AX + FMath::Sin(Dir) * Len;
     const float BZ = AZ + FMath::Cos(Dir) * Len;
-    return static_cast<float>(Ashen::ShoulderCameraClearT(AX, AZ, AY, BX, BZ, BY, Doors));
+    return static_cast<float>(Ashen::ShoulderCameraClearT(AX, AZ, AY, BX, BZ, BY, Doors, Dressing));
 }
 
 TPair<float, float> UAshCharactersCameraComponent::SweepFan(
@@ -67,11 +74,11 @@ TPair<float, float> UAshCharactersCameraComponent::SweepFan(
     const float Dir,
     const float Len,
     const float BY,
-    const Ashen::FDoors& Doors) const
+    const Ashen::FDoors& Doors, const Ashen::FCollisionBoxes* Dressing) const
 {
     const auto Cast = [&](const float Offset)
     {
-        return SweepClearT(AX, AZ, AY, Dir + Offset, Len, BY, Doors);
+        return SweepClearT(AX, AZ, AY, Dir + Offset, Len, BY, Doors, Dressing);
     };
 
     const int32 FanCount = FMath::Max(1, Settings.FanRaysPerSide);
@@ -157,6 +164,8 @@ float UAshCharactersCameraComponent::UpdateOverShoulderCamera(
     }
 
     const float Dt = FMath::Clamp(DeltaSeconds, 0.0f, 0.1f);
+    LastFinalClipCorrectionM = 0.0f;
+    LastPreFeedbackBoomTargetM = 0.0f;
     const FVector Foot = Walk.LocationMeters;
     const Ashen::FDoors Doors{Day.bGatehouseDoorOpen, Day.bGateDoorOpen, Day.bChapelFrontDoorOpen};
 
@@ -167,6 +176,8 @@ float UAshCharactersCameraComponent::UpdateOverShoulderCamera(
     const bool bTeleport = !bHasPreviousFoot || FMath::Square(Foot.X - PreviousFoot.X) + FMath::Square(Foot.Z - PreviousFoot.Z) > FMath::Square(1.25);
     if (bTeleport || !bSprung)
     {
+        bConstrainClippedSpring = false;
+        ShoulderHold = BoomReleaseElapsed = 0.f;
         CameraDistance = Settings.DistanceM;
         CameraShoulder = Settings.ShoulderOffsetM;
         SmoothedYaw = Walk.ViewYawRadians;
@@ -210,6 +221,7 @@ float UAshCharactersCameraComponent::UpdateOverShoulderCamera(
     const float PivotY = static_cast<float>(Foot.Y) + Settings.PivotHeightM;
 
     const float Reach = Settings.ShoulderOffsetM + 0.3f;
+    const auto* Dressing = AshCourtDressingPlayerBoxes(this);
     const TPair<float, float> Side = SweepFan(
         static_cast<float>(Foot.X),
         static_cast<float>(Foot.Z),
@@ -217,14 +229,18 @@ float UAshCharactersCameraComponent::UpdateOverShoulderCamera(
         SmoothedYaw + PI * 0.5f,
         Reach,
         PivotY,
-        Doors);
+        Doors, Dressing);
     const float ShoulderHard = FMath::Max(0.0f, FMath::Min(Settings.ShoulderOffsetM, Side.Key * Reach - 0.3f));
     const float ShoulderWant = FMath::Max(0.0f, FMath::Min(Settings.ShoulderOffsetM, Side.Value * Reach - 0.3f));
-    CameraShoulder = FMath::Min(
-        ShoulderHard,
-        ShoulderWant < CameraShoulder
-            ? ShoulderWant
-            : DampValue(CameraShoulder, ShoulderWant, 6.0f, Dt));
+    const float Room = FMath::Min(ShoulderHard,ShoulderWant);
+    if (Room < CameraShoulder)
+    {
+        CameraShoulder = Room;
+        ShoulderHold = BoomReleaseHoldSeconds;
+    }
+    else if (ShoulderHold > 0.f)
+        ShoulderHold = FMath::Max(0.f,ShoulderHold-Dt);
+    else CameraShoulder = DampValue(CameraShoulder,Room,6.f,Dt);
 
     // The near plane has area. A clear ray through the original traversal rectangle does not
     // guarantee that its corners fit between a jamb, a tilted arch and a swinging door.
@@ -245,6 +261,7 @@ float UAshCharactersCameraComponent::UpdateOverShoulderCamera(
         {
             double Lo=0.,Hi=CameraShoulder;
             for(int I=0;I<7;++I){ const double Mid=(Lo+Hi)*.5; if(CanFrame(Mid)) Lo=Mid; else Hi=Mid; }
+            ShoulderHold=BoomReleaseHoldSeconds;
             CameraShoulder=Lo; // Prefer moving off the shoulder over losing the character in the doorway.
         }
     }
@@ -265,7 +282,7 @@ float UAshCharactersCameraComponent::UpdateOverShoulderCamera(
         SmoothedYaw + PI,
         Cp * Dist,
         AnchorY + BoomRise * Dist,
-        Doors);
+        Doors, Dressing);
 
     float Hard = FMath::Max(0.0f, Back.Key * Dist - Settings.CollisionMarginM);
     const double Top = Ashen::CeilingY(Foot.X, Foot.Z, AshCharactersFloorToSim(Walk.Floor));
@@ -281,9 +298,24 @@ float UAshCharactersCameraComponent::UpdateOverShoulderCamera(
     }
 
     const float Want = FMath::Min(Hard, FMath::Max(0.0f, Back.Value * Dist - Settings.CollisionMarginM));
-    CameraDistance = FMath::Min(
-        Hard,
-        Want < CameraDistance ? Want : DampValue(CameraDistance, Want, 4.5f, Dt));
+    if (Want < CameraDistance)
+    {
+        CameraDistance = Want;
+        BoomReleaseElapsed = 0.0f;
+    }
+    else if (Want > CameraDistance + BoomReleaseDeadbandM)
+    {
+        BoomReleaseElapsed += Dt;
+        if (BoomReleaseElapsed >= BoomReleaseHoldSeconds)
+        {
+            bConstrainClippedSpring = false;
+            CameraDistance = DampValue(CameraDistance, Want, 4.5f, Dt);
+        }
+    }
+    else
+    {
+        BoomReleaseElapsed = 0.0f;
+    }
     const float D = CameraDistance;
 
     const FVector Target(
@@ -316,8 +348,18 @@ float UAshCharactersCameraComponent::UpdateOverShoulderCamera(
         SpringVelocity = (SpringVelocity - Impulse * (Omega * Dt)) * Decay;
     }
 
+    const float PreFinalClipBoomDistanceM = FVector::Dist(Anchor, SpringPosition);
+    bool bFinalClipped = false;
+    // The shoulder anchor itself moves on a turn. Constraining the target alone does not
+    // constrain the old, world-space spring: at 30 Hz it could rebound 27 cm on the next frame.
+    // Apply the latch BEFORE the mandatory near-plane sweeps, so safety always has the last word.
+    if (bConstrainClippedSpring && FVector::DistSquared(Anchor,SpringPosition)>FMath::Square(double(D)))
+    {
+        SpringPosition=Anchor+(SpringPosition-Anchor).GetClampedToMaxSize(D);
+        SpringVelocity=FVector::ZeroVector;
+    }
     const float ClearT = Settings.bUseSimulationCollision
-        ? static_cast<float>(Ashen::ShoulderCameraClearT(Anchor.X, Anchor.Z, Anchor.Y, SpringPosition.X, SpringPosition.Z, SpringPosition.Y, Doors))
+        ? static_cast<float>(Ashen::ShoulderCameraClearT(Anchor.X, Anchor.Z, Anchor.Y, SpringPosition.X, SpringPosition.Z, SpringPosition.Y, Doors, Dressing))
         : 1.f;
     if (ClearT < 1.0f)
     {
@@ -325,6 +367,7 @@ float UAshCharactersCameraComponent::UpdateOverShoulderCamera(
         const float PullBack = FMath::Max(0.0f, ClearT - 0.18f / FMath::Max(0.18f, Length));
         SpringPosition = FMath::Lerp(Anchor, SpringPosition, PullBack);
         SpringVelocity = FVector::ZeroVector;
+        bFinalClipped = true;
     }
 
     FVector CameraWorld = AshCharactersSimToWorld(SpringPosition);
@@ -336,6 +379,7 @@ float UAshCharactersCameraComponent::UpdateOverShoulderCamera(
         {
             CameraWorld = SweptWorld;
             SpringVelocity = FVector::ZeroVector;
+            bFinalClipped = true;
         }
     }
 
@@ -344,10 +388,27 @@ float UAshCharactersCameraComponent::UpdateOverShoulderCamera(
         // Clip the actual spring, not just its target. Also keep the head-to-eye sightline on
         // the near side when orbiting around a reveal. Remove momentum into the obstruction.
         const FVector Safe=Portal.Limit(Start,Portal.Limit(PivotWorld,CameraWorld));
-        if (!Safe.Equals(CameraWorld,.001)) SpringVelocity=FVector::ZeroVector;
+        if (!Safe.Equals(CameraWorld,.001))
+        {
+            SpringVelocity=FVector::ZeroVector;
+            bFinalClipped = true;
+        }
         CameraWorld=Safe;
     }
-    if (AtPortal || Settings.bUseWorldSweep) SpringPosition=ToSim(CameraWorld);
+    SpringPosition=ToSim(CameraWorld);
+    const float FinalBoomDistanceM = FVector::Dist(Anchor, SpringPosition);
+    LastFinalClipCorrectionM = bFinalClipped
+        ? FMath::Max(0.0f, PreFinalClipBoomDistanceM - FinalBoomDistanceM)
+        : 0.0f;
+    if (bFinalClipped)
+    {
+        // The target must know about post-spring clamps. Otherwise the spring
+        // keeps accelerating beyond the safe point and clips again next frame.
+        LastPreFeedbackBoomTargetM = CameraDistance;
+        CameraDistance = FMath::Min(CameraDistance, FinalBoomDistanceM);
+        bConstrainClippedSpring = true;
+        BoomReleaseElapsed = 0.0f;
+    }
 
     float KickX = 0.0f;
     float KickY = 0.0f;
@@ -378,19 +439,26 @@ float UAshCharactersCameraComponent::UpdateOverShoulderCamera(
         FMath::Tan(FMath::DegreesToRadians(DesiredVerticalFov * 0.5f))
         * FMath::Max(0.1f, Settings.ReferenceAspectRatio));
     FieldOfView = DampValue(FieldOfView, FMath::RadiansToDegrees(2.0f * HorizontalHalf), 6.0f, Dt);
-    LastBoomDistanceM = FVector::Dist(Anchor, SpringPosition);
+    LastBoomDistanceM = FinalBoomDistanceM;
+    LastBoomTargetM = CameraDistance;
     return LastBoomDistanceM;
 }
 
 void UAshCharactersCameraComponent::ResetCamera()
 {
     bSprung = false;
+    bConstrainClippedSpring = false;
     bHasPreviousFoot = false;
+    ShoulderHold = 0.f;
     CameraDistance = Settings.DistanceM;
     CameraShoulder = Settings.ShoulderOffsetM;
+    BoomReleaseElapsed = 0.0f;
     SmoothedSpeed = 0.0f;
     KickTime = 0.0f;
     LastBoomDistanceM = Settings.DistanceM;
+    LastFinalClipCorrectionM = 0.0f;
+    LastBoomTargetM = Settings.DistanceM;
+    LastPreFeedbackBoomTargetM = 0.0f;
     SpringVelocity = FVector::ZeroVector;
 }
 

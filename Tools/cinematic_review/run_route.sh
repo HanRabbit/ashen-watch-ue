@@ -27,6 +27,8 @@ trap 'cp -R "$scratch/." "$out/"; rm -rf "$scratch"' EXIT
 case "${ASH_REVIEW_PERCENT:-100}" in profile|67|75|83|100) ;; *) echo 'unsupported screen percentage' >&2; exit 2;; esac
 cmds="t.MaxFPS 0,r.VSync 0"
 if [[ "${ASH_REVIEW_PERCENT:-100}" != profile ]]; then cmds+=",r.ScreenPercentage ${ASH_REVIEW_PERCENT:-100}"; fi
+# Keep the window reservoirs, incident light, exposure and quality identical for dust A/Bs.
+case "${ASH_REVIEW_DUST:-default}" in default) ;; off) cmds+=',ash.AshFall.Scale 0';; *) echo 'ASH_REVIEW_DUST must be default or off' >&2; exit 2;; esac
 case "${ASH_REVIEW_RT:-default}" in default) ;; on) cmds+=',r.RayTracing.Enable 1';; off) cmds+=',r.RayTracing.Enable 0';; *) echo 'ASH_REVIEW_RT must be default, on or off' >&2; exit 2;; esac
 case "${ASH_REVIEW_PINNED_LODS:-default}" in default) ;; 0|1) cmds+=",r.RayTracing.NumAlwaysResidentLODs $ASH_REVIEW_PINNED_LODS";; *) echo 'ASH_REVIEW_PINNED_LODS must be default, 0 or 1' >&2; exit 2;; esac
 case "${ASH_REVIEW_GI:-project}" in
@@ -41,14 +43,19 @@ esac
 # simulation or touching a save. The screenshot log must confirm the live director received it.
 case "${ASH_GALLERY_SKY:-game}" in
  game) ;;
- midday) [[ " $* " == *" -AshReviewGallery "* ]] || { echo 'midday requires gallery' >&2; exit 2; }
-    cmds+=',ke AshAtmosphereDirector SetManualPhase Day 180 0';;
+ midday|dusk|night) [[ " $* " == *" -AshReviewGallery "* ]] || { echo 'lighting override requires gallery' >&2; exit 2; }
+    case "$ASH_GALLERY_SKY" in midday) phase='Day 180';; dusk) phase='Dusk 40';; night) phase='Night 60';; esac
+    cmds+=",ke AshAtmosphereDirector SetManualPhase $phase 0";;
  *) echo 'invalid gallery sky key' >&2; exit 2;;
 esac
 film_args=(-NoSplash); max_seconds=120
 case "${ASH_ROUTE_SHOTS:-1}" in 1) film_args+=(-AshReviewShots);; 0) ;; *) echo 'ASH_ROUTE_SHOTS must be 0/1' >&2; exit 2;; esac
 case " $* " in *" -AshReviewRelief "*) max_seconds=280;; *" -AshReviewShades "*|*" -AshReviewLiveShades "*) film_args+=(-UseFixedTimeStep -FPS=30); max_seconds=200;; *" -AshReviewRouteFilm "*) film_args+=(-UseFixedTimeStep -FPS=30); max_seconds=300;; *" -AshReviewGallery "*) max_seconds=210;; esac
-"$game" "${film_args[@]}" -windowed "-ResX=${ASH_WIDTH:-1280}" "-ResY=${ASH_HEIGHT:-720}" -ForceRes -unattended -nosound -novsync -AshIsolatedTest "-AshCineReview=$scratch" "-AshProfile=$scratch/profile" "-seconds=$max_seconds" -stdout -FullStdOutLogOutput "-ExecCmds=$cmds" "$@" >"$out/game.log" 2>&1 || { tail -30 "$out/game.log"; exit 1; }
+case " $* " in
+ *" -AshReviewSound "*) film_args+=(-EnableSound '-ini:Engine:[Audio]:UnfocusedVolumeMultiplier=1.0');;
+ *) film_args+=(-nosound);;
+esac
+"$game" "${film_args[@]}" -windowed "-ResX=${ASH_WIDTH:-1280}" "-ResY=${ASH_HEIGHT:-720}" -ForceRes -unattended -novsync -AshIsolatedTest "-AshCineReview=$scratch" "-AshProfile=$scratch/profile" "-seconds=$max_seconds" -stdout -FullStdOutLogOutput "-ExecCmds=$cmds" "$@" >"$out/game.log" 2>&1 || { tail -30 "$out/game.log"; exit 1; }
 python3 "$here/archive_identity.py" "$app" | cmp -s - "$out/archive-identity.json" || { echo 'archive changed while running' >&2; exit 1; }
-if [[ "${ASH_GALLERY_SKY:-game}" = midday ]]; then grep -F "Called 'SetManualPhase Day 180 0'" "$out/game.log" | grep -Fq '(1 succeeded)' || { echo 'no live director acknowledged the midday key' >&2; exit 1; }; fi
+if [[ "${ASH_GALLERY_SKY:-game}" != game ]]; then grep -F "Called 'SetManualPhase $phase 0'" "$out/game.log" | grep -Fq '(1 succeeded)' || { echo 'no live director acknowledged the gallery sky key' >&2; exit 1; }; fi
 test -f "$scratch/result.txt" && cat "$scratch/result.txt" && grep -q '^PASS ' "$scratch/result.txt"

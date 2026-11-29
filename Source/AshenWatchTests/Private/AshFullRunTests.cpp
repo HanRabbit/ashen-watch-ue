@@ -35,7 +35,14 @@ void ReplayWatch(EWatchDifficulty Tier,FReplayResult& R)
         switch (Span.Action)
         {
         case 1:
-            I.Actions.Add(ERunAction::Use);
+            if (Day.UsesHearthHold() && WatchHoldAt(Day,P,I.Yaw)==EWatchHold::Hearth)
+            {
+                // Adapt the single historical hearth press to the new explicit input, at the same pose.
+                I.UseHeld=true;
+                for (int T=0;T<FMath::CeilToInt(HearthHoldSeconds/FixedDt)+1; ++T) StepRun(Day,P,G,I);
+                I.UseHeld=false;
+            }
+            else I.Actions.Add(ERunAction::Use);
             break;
         case 2:
             I.Actions.Add(ERunAction::Light);

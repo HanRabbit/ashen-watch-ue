@@ -1,5 +1,7 @@
 #include "AshAtmosphereTypes.h"
 
+#include "AshAtmosphereAudioComponent.h"
+#include "Sound/SoundWave.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/PackageName.h"
 
@@ -31,7 +33,7 @@ bool FAshShelterMeterTest::RunTest(const FString&)
     const FVector NaveEye(2080,-1600,220);
     TestTrue(TEXT("daylit nave cannot open its iris as far as the shuttered gatehouse"),
         ShelterMeterTarget(NaveEye,0.f) > 1.65f * Gate);
-    TestTrue(TEXT("night nave keeps its navigation floor"), FMath::IsNearlyEqual(ShelterMeterTarget(NaveEye,1.f),.064f));
+    TestTrue(TEXT("night nave does not lift black stone to gatehouse levels"), ShelterMeterTarget(NaveEye,1.f)>2.f*ShelterMeterTarget({0,380,165},1.f));
     float LastNave = Exterior;
     for (int Step = 0; Step <= 100; ++Step)
     {
@@ -39,6 +41,12 @@ bool FAshShelterMeterTest::RunTest(const FString&)
         if (Current > LastNave+.0001f || (Step && LastNave-Current > .004f)) {AddError(TEXT("nave iris jumps during twilight")); break;}
         LastNave=Current;
     }
+    const FVector GateEye(0,340,157);
+    const FVector AtDoor = (FVector(0,-48,137) - GateEye).GetSafeNormal();
+    TestTrue(TEXT("open leaf admits the exterior to the meter"), GatehouseExteriorView(GateEye,AtDoor,1.f) > .95f);
+    TestTrue(TEXT("closed leaf shields the central meter"), GatehouseExteriorView(GateEye,AtDoor,0.f) < .15f);
+    TestTrue(TEXT("turn toward the hearth restores the room meter"), GatehouseExteriorView(GateEye,FVector(-1,0,0),1.f) < .01f);
+    TestTrue(TEXT("courtyard camera is independent of gatehouse openings"), GatehouseExteriorView({0,-460,157},-AtDoor,1.f) == 0.f);
     float Previous = Exterior;
     for (int Y=-180;Y<=165;++Y)
     {
@@ -52,7 +60,7 @@ bool FAshShelterMeterTest::RunTest(const FString&)
     TestTrue(TEXT("night exterior protects legibility"), ShelterMeterTarget({0,-480,165},1.f) < Exterior);
     const float MoonCourt=ShelterMeterTarget({0,-480,165},1.f);
     TestTrue(TEXT("moonlit courtyard cannot eye-adapt to indoor sensitivity"),MoonCourt >= .40f &&
-        MoonCourt/ShelterMeterTarget({0,380,165},1.f)>6.f && MoonCourt/ShelterMeterTarget({2080,-1600,220},1.f)>5.f);
+        MoonCourt/ShelterMeterTarget({0,380,165},1.f)>6.f && MoonCourt/ShelterMeterTarget({2080,-1600,220},1.f)>3.f);
     return true;
 }
 
@@ -133,6 +141,30 @@ bool FAshAtmosphereWindChainAudioTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("wind chain south coordinate"), AshNear(Site.Y, -2714.0, 0.001));
 	TestTrue(TEXT("wind chain height"), AshNear(Site.Z, 145.0, 0.001));
 	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAshFieldAudioBankTest, "AshenWatch.Atmosphere.FieldRecordings",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAshFieldAudioBankTest::RunTest(const FString&)
+{
+    const auto* Bank = GetDefault<UAshAtmosphereAudioComponent>();
+    TestEqual(TEXT("All room beds"), Bank->LoopCues.Num(), 7);
+    TestEqual(TEXT("All action takes"), Bank->SfxCues.Num(), 51);
+    TSet<const USoundWave*> Unique;
+    for (const bool Loop : {false, true})
+    {
+        for (const auto& Pair : (Loop ? Bank->LoopCues : Bank->SfxCues))
+        {
+            const auto* Wave = Cast<USoundWave>(Pair.Value);
+            if (!TestNotNull(*Pair.Key.ToString(), Wave)) continue;
+            TestEqual(*Pair.Key.ToString(), bool(Wave->bLooping), Loop);
+            TestTrue(TEXT("Real duration and channel layout"), Wave->Duration > (Loop ? 6.f : .1f)
+                && (Wave->NumChannels == 1 || (Loop && Wave->NumChannels == 2)));
+            Unique.Add(Wave);
+        }
+    }
+    TestEqual(TEXT("Each binding has its own edited master"), Unique.Num(), 58);
+    return true;
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(

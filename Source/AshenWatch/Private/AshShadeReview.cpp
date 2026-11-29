@@ -2,6 +2,8 @@
 #if !UE_BUILD_SHIPPING
 #include "AshPlayPawn.h"
 #include "AshTripoShade.h"
+#include "AshCharactersPresentationComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "AshAtmosphereWorldSubsystem.h"
 #include "AshAtmosphereDirector.h"
 #include "Camera/CameraActor.h"
@@ -21,6 +23,7 @@ void FAshShadeReview::Tick(AAshPlayPawn &P, APlayerController &PC, const FString
 {
     static const bool Board = FParse::Param(FCommandLine::Get(), TEXT("AshReviewBoard"));
     static const bool GreyStudy=FParse::Param(FCommandLine::Get(),TEXT("AshReviewGreyFlight"));
+    static const bool BlackStudy=FParse::Param(FCommandLine::Get(),TEXT("AshReviewBlackPatrol"));
     static int Step = 0, N = 0, Index = 0, Peak = 0;
     static TWeakObjectPtr<ACameraActor> Cine;
     static double Start = FPlatformTime::Seconds(), Next = Start + 2.;
@@ -128,6 +131,47 @@ void FAshShadeReview::Tick(AAshPlayPawn &P, APlayerController &PC, const FString
         }
         if (P.Day.Phase != Ashen::EDayPhase::Night)
             return;
+        if (FParse::Param(FCommandLine::Get(), TEXT("AshReviewCellarStrike")))
+        {
+            // Only the initial dusk save places the listener. Let the black shade
+            // acquire its own permit and hit a stationary, unguarded player.
+            static bool bWarn = false;
+            static double HitAt = 0.;
+            for (const auto& G : P.Ghosts.Ghosts)
+            {
+                if (G.Kind != Ashen::EGhostKind::Wraith) continue;
+                bWarn |= G.Mode == M::Windup;
+                if (bWarn && G.Mode == M::Recover && P.Day.Health < 100. && !HitAt) HitAt = Now;
+            }
+            if (HitAt && Now - HitAt > 1.35) End(TEXT("PASS cellar windup, live wraith strike and player hurt"));
+            else if (++LiveFrame > 30*30) End(TEXT("FAIL no live cellar strike"));
+            return;
+        }
+        // Natural AI and actual input: retreat during the first warning. The unlocked
+        // follow step must be visible before Recover ends without awarding a second hit.
+        if (FParse::Param(FCommandLine::Get(),TEXT("AshReviewEvade")))
+        {
+            static bool Retreat=false, Entered=false, Released=false; static double HP=0., Travel=0.;
+            static FVector2D Contact=FVector2D::ZeroVector;
+            const auto Key=[&](EInputEvent E){PC.InputKey(FInputKeyEventArgs(nullptr,FInputDeviceId::CreateFromInternalId(0),EKeys::S,E,FPlatformTime::Cycles64()));};
+            for(const auto& G:P.Ghosts.Ghosts) if(G.Kind==Ashen::EGhostKind::Grey)
+            {
+                if(!Retreat && G.Mode==M::Windup && G.T>.16){HP=P.Day.Health; Key(IE_Pressed); Retreat=true;}
+                if(Retreat && G.Mode==M::Recover)
+                {
+                    if(!Entered){Contact=FVector2D(G.X,G.Z);Entered=true; Shot(TEXT("miss"));}
+                    Travel=FMath::Max(Travel,FVector2D::Distance(Contact,FVector2D(G.X,G.Z)));
+                    if(!Released && G.T>.58){Key(IE_Released);Released=true;}
+                    if(G.T>1.20 && Travel>.27 && P.Day.Health==HP){
+                        if(IFileManager::Get().FileSize(*(Dir/TEXT("follow.png")))>0)
+                            End(FString::Printf(TEXT("PASS live dodged strike, %.2fm of recovery travel, hp %.0f unchanged"),Travel,HP));
+                        else if(!FScreenshotRequest::IsScreenshotRequested()) Shot(TEXT("follow"));
+                    }
+                }
+            }
+            if(++LiveFrame>30*30){if(Retreat && !Released) Key(IE_Released); End(FString::Printf(TEXT("FAIL miss study: retreat=%d recover=%d travel=%.2f HP=%.0f/%.0f"),Retreat,Entered,Travel,P.Day.Health,HP));}
+            return;
+        }
         auto Mouse = [&](EInputEvent E) {
             PC.InputKey(FInputKeyEventArgs(nullptr, FInputDeviceId::CreateFromInternalId(0),
                                            EKeys::RightMouseButton, E, FPlatformTime::Cycles64()));
@@ -162,6 +206,49 @@ void FAshShadeReview::Tick(AAshPlayPawn &P, APlayerController &PC, const FString
             if (Held)
                 Mouse(IE_Released);
             End(FString::Printf(TEXT("FAIL live: warn=%d repel=%d"), SawWarn, SawRepel));
+        }
+        return;
+    }
+    // One uninterrupted loop on the same mesh, animation instance, grip and lantern as play.
+    // The separate development camera is the only override. Use the courtyard daylight so
+    // both soles and the unlit side of the cloak can be read, not an exposure boost in post.
+    static const bool Vigil=FParse::Param(FCommandLine::Get(),TEXT("AshReviewWardenRest"));
+    if (Vigil)
+    {
+        if (Step==2)
+        {
+            P.Day.Phase=Ashen::EDayPhase::Day; P.Day.Clock=170; P.Day.bExternalPause=true;
+            P.Walker.X=-.44; P.Walker.Z=9.50; P.Walker.Y=0; P.Previous=P.Walker;
+            P.Yaw=0; PC.SetControlRotation(FRotator(0,-90,0)); PC.SetIgnoreLookInput(true);
+            P.Day.HasLantern=P.Day.LanternOn=true; P.Day.LanternOil=60;
+            Cine=P.GetWorld()->SpawnActor<ACameraActor>();
+            if (!Cine.IsValid()){End(TEXT("FAIL vigil camera"));return;}
+            if (auto* HUD=PC.GetHUD()) HUD->bShowHUD=false;
+            PC.SetViewTarget(Cine.Get()); IFileManager::Get().MakeDirectory(*(Dir/TEXT("film")),true);
+            Csv=TEXT("time,hips_x,hips_y,hips_z,head_yaw,left_ankle_z,right_ankle_z,right_wrist_z\n");
+            ++Step;
+        }
+        const auto* Ch=P.FindComponentByClass<UAshCharactersPresentationComponent>();
+        const auto* Skin=Ch?Ch->GetWatchmanMeshComponent():nullptr;
+        if (!Skin || !Ch->UsesWarden()){End(TEXT("FAIL Warden mesh"));return;}
+        const FRotator Body(0,Skin->GetComponentRotation().Yaw-Ch->GetMeshForwardOffset(),0);
+        const FVector Feet=P.GetActorLocation();
+        const FVector Eye=Feet+Body.RotateVector(FVector(283,108,119)), Look=Feet+FVector(0,0,91);
+        Cine->SetActorLocationAndRotation(Eye,(Look-Eye).Rotation()); Cine->GetCameraComponent()->SetFieldOfView(64);
+        FMinimalViewInfo Real; P.CalcCamera(1/30.f,Real); Cine->GetCameraComponent()->PostProcessSettings=Real.PostProcessSettings;
+        if (N>=45 && (N-45)%2==0 && Index<181)
+        {
+            Shot(FString::Printf(TEXT("film/%04d"),Index));
+            const auto Hip=Skin->GetSocketLocation(TEXT("Hips"));
+            Csv+=FString::Printf(TEXT("%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f\n"),Index/15.,Hip.X,Hip.Y,Hip.Z,
+                Skin->GetSocketRotation(TEXT("Head")).Yaw,Skin->GetSocketLocation(TEXT("LeftFoot")).Z,
+                Skin->GetSocketLocation(TEXT("RightFoot")).Z,Skin->GetSocketLocation(TEXT("RightHand")).Z);
+            ++Index;
+        }
+        ++N;
+        if (Index==181 && IFileManager::Get().FileSize(*(Dir/TEXT("film/0180.png")))>0)
+        {
+            FFileHelper::SaveStringToFile(Csv,*(Dir/TEXT("poses.csv"))); End(TEXT("PASS captured uninterrupted live Warden vigil"));
         }
         return;
     }
@@ -252,7 +339,38 @@ void FAshShadeReview::Tick(AAshPlayPawn &P, APlayerController &PC, const FString
         if(T>6.8f){G.Mode=M::Patrol;G.T=T-6.8f;}
         P.Ghosts.Ghosts[1].Mode=M::Gone;
     }
-    P.Day.LanternRaised = T > 5.6 && T < 6.5;
+    if (BlackStudy)
+    {
+        auto& G=P.Ghosts.Ghosts[1];
+        const float First=FMath::SmoothStep(0.f,2.45f,T), Turn=FMath::SmoothStep(2.18f,3.16f,T);
+        const float Approach=FMath::SmoothStep(2.61f,4.33f,T),Back=FMath::SmoothStep(6.92f,7.9f,T);
+        G.X=-1.95+2.45*First+.12*Approach+.13*Back;
+        G.Z=15.65-.64*First-1.05*Approach+.40*Back;
+        G.Yaw=PI*(.57+.41*Turn); G.Mode=M::Patrol; G.T=T;
+        const float CastAt=4.35f,ReleasedAt=CastAt+Ashen::GetGhostConfig().Wraith.Windup;
+        if(T>CastAt){G.Mode=M::Windup;G.T=T-CastAt;}
+        if(T>ReleasedAt){G.Mode=M::Recover;G.T=T-ReleasedAt;}
+        if(T>ReleasedAt+.78f){G.Mode=M::Recoil;G.T=T-ReleasedAt-.78f;}
+        if(T>6.92f){G.Mode=M::Flee;G.T=T-6.92f;}
+        P.Ghosts.Ghosts[0].Mode=M::Gone;
+    }
+    // Unlike the lantern study, let the entire strike play out. Hold the sim root still
+    // through recovery to expose a static pose even if actual pursuit would mask it.
+    static const bool FullRecover=FParse::Param(FCommandLine::Get(),TEXT("AshReviewFullRecover"));
+    if (FullRecover && (GreyStudy || BlackStudy))
+    {
+        auto& G=P.Ghosts.Ghosts[BlackStudy?1:0];
+        const auto& Cfg=BlackStudy?Ashen::GetGhostConfig().Wraith:Ashen::GetGhostConfig().Grey;
+        const float Walk=FMath::SmoothStep(0.f,1.5f,T), CastAt=1.85f;
+        G.X=-.65+1.0*Walk; G.Z=15.65-.62*Walk; G.Yaw=PI*(.79+.16*Walk);
+        const double Contact=CastAt+Cfg.Windup, Exit=Contact+Cfg.Recover;
+        G.bWaiting=T>=Exit && T<Exit+1.0;
+        if(T<CastAt){G.Mode=M::Patrol;G.T=T;}
+        else if(T<Contact){G.Mode=M::Windup;G.T=T-CastAt;}
+        else if(T<Exit){G.Mode=M::Recover;G.T=T-Contact;}
+        else {G.Mode=M::Chase;G.T=T-Exit;G.Z-=.84*FMath::SmoothStep(0.,1.1,T-Exit-1.);}
+    }
+    P.Day.LanternRaised = !FullRecover && T > 5.6 && T < 6.5;
     auto *C = Cine->GetCameraComponent();
     // Keep the lifted cowl AND the flags below both feet in the isolated review frame.
     const FVector Eye(25, -1015, 156), Look(-8, -1460, 130);
@@ -263,12 +381,20 @@ void FAshShadeReview::Tick(AAshPlayPawn &P, APlayerController &PC, const FString
     const FVector Centre(100*Hero.X,-100*Hero.Z,184);
     const FVector FilmEye=Hands ? Centre+FVector(-143,204,6) : GreyStudy?FVector(-90,-1060,140):Eye;
     const FVector FilmLook=Hands ? Centre+FVector(0,9,0) : GreyStudy?FVector(1,-1478,141):Look;
-    Cine->SetActorLocationAndRotation(FilmEye, (FilmLook-FilmEye).Rotation());
-    C->SetFieldOfView(Hands ? 48 : GreyStudy?66:73);
+    if (BlackStudy || (GreyStudy && FullRecover))
+    {
+        const auto& G=P.Ghosts.Ghosts[BlackStudy?1:0]; const FVector Target(100*G.X,-100*G.Z,BlackStudy?86:145);
+        const FVector Track=Target+(BlackStudy?FVector(-164,321,26):FVector(127,372,10));
+        Cine->SetActorLocationAndRotation(Track,(Target-Track).Rotation()); C->SetFieldOfView(59);
+    }
+    else
+    {
+        Cine->SetActorLocationAndRotation(FilmEye,(FilmLook-FilmEye).Rotation()); C->SetFieldOfView(Hands?48:GreyStudy?66:73);
+    }
     FMinimalViewInfo Real;
     P.CalcCamera(1 / 30.f, Real);
     C->PostProcessSettings = Real.PostProcessSettings;
-    if (N >= 45 && (N - 45) % (GreyStudy ? 1 : 2) == 0)
+    if (N >= 45 && (N - 45) % ((GreyStudy || BlackStudy) ? 1 : 2) == 0)
     {
         Shot(FString::Printf(TEXT("film/%04d"), Index));
         auto *D = UAshAtmosphereFunctionLibrary::GetAshAtmosphereDirector(&P);
@@ -295,7 +421,7 @@ void FAshShadeReview::Tick(AAshPlayPawn &P, APlayerController &PC, const FString
                                *Wr[0].ToCompactString(), *Wr[1].ToCompactString(),ToeL,ToeR);
         ++Index;
     }
-    if (++N > 45 + 30 * 8 + (GreyStudy ? 0 : 1))
+    if (++N > 45 + 30 * 8 + ((GreyStudy || BlackStudy) ? 0 : 1))
     {
         FFileHelper::SaveStringToFile(Csv, *(Dir / TEXT("poses.csv")));
         End(Peak > 10 && Peak <= 224 ? TEXT("PASS staged live Tripo poses and bounded live particles")

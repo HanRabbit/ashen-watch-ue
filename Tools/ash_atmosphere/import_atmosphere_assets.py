@@ -6,7 +6,6 @@ Run (does not load or save a map):
 """
 from __future__ import annotations
 
-import json
 import os
 from pathlib import Path
 
@@ -15,25 +14,8 @@ import unreal as ue
 ROOT = Path(__file__).resolve().parent
 GENERATED = ROOT / "generated"
 DEST = "/Game/ThreePlayable/Atmosphere"
-AUDIO_DEST = DEST + "/Audio"
 TEXTURE_DEST = DEST + "/Textures"
 MATERIAL_DEST = DEST + "/Materials"
-EXPECTED_LOOPS = {
-    "AMB_Wind", "AMB_Fire", "AMB_Chapel", "AMB_Tension",
-    "AMB_GreyDrone", "AMB_WraithScrape",
-}
-EXPECTED_CUES = {
-    "SFX_Pickup", "SFX_Deny", "SFX_Repair", "SFX_Door", "SFX_Gate", "SFX_Bolt",
-    "SFX_Pour", "SFX_Light", "SFX_Snuff", "SFX_Eat", "SFX_Chest", "SFX_DuskWarn",
-    "SFX_Ring", "SFX_Bell", "SFX_GreyAlert", "SFX_GreyWindup", "SFX_GreyStrike",
-    "SFX_WraithAlert", "SFX_WraithWindup", "SFX_WraithStrike", "SFX_Recoil",
-    "SFX_Bang", "SFX_DoorBurst", "SFX_Hurt", "SFX_WindChain_Rattle",
-    "SFX_WindChain_Gust", "SFX_WindChain_Hook",
-    "SFX_Footstep_Stone_01", "SFX_Footstep_Stone_02", "SFX_Footstep_Stone_03",
-    "SFX_Footstep_Wood_01", "SFX_Footstep_Wood_02", "SFX_Footstep_Wood_03",
-    "SFX_Footstep_Mud_01", "SFX_Footstep_Mud_02", "SFX_Footstep_Mud_03",
-}
-
 EDITOR = ue.EditorAssetLibrary
 ASSET_TOOLS = ue.AssetToolsHelpers.get_asset_tools()
 
@@ -193,27 +175,6 @@ def make_vfx_materials() -> None:
 
 
 def main() -> None:
-    manifest_path = GENERATED / "manifest.json"
-    require(manifest_path.is_file(), f"missing generated manifest: {manifest_path}")
-    manifest = json.loads(manifest_path.read_text())
-    require(set(manifest.get("loops", [])) == EXPECTED_LOOPS, "loop manifest is incomplete")
-
-    audio_names = set(manifest.get("audio", {}).keys())
-    require(EXPECTED_LOOPS | EXPECTED_CUES <= audio_names, "audio manifest is incompatible with C++ cue map")
-
-    imported = 0
-    for name in sorted(EXPECTED_LOOPS | EXPECTED_CUES):
-        src = GENERATED / "Audio" / f"{name}.wav"
-        require(src.is_file(), f"missing generated wave {src}")
-        path = import_file(src, AUDIO_DEST, name)
-        sound = ue.load_asset(path)
-        require(isinstance(sound, ue.SoundWave), f"{name} is not a SoundWave")
-        if name in EXPECTED_LOOPS:
-            sound.set_editor_property("looping", True)
-        sound.set_editor_property("compression_quality", 90)
-        require(EDITOR.save_loaded_asset(sound, False), f"failed to save {name}")
-        imported += 1
-
     texture_names = [
         "T_AshAtmosphereStars",
         "T_AshAtmosphereSmoke",
@@ -238,7 +199,6 @@ def main() -> None:
 
     make_star_material()
     make_vfx_materials()
-    require(EDITOR.does_asset_exist(AUDIO_DEST + "/AMB_Wind"), "wind asset missing after import")
     for material_name in (
         "M_AshAtmosphereStarDome", "M_AshAtmosphereFlame",
         "M_AshAtmosphereSmoke", "M_AshAtmosphereGlow"):
@@ -250,7 +210,7 @@ def main() -> None:
             require(bool(material.get_editor_property("used_with_instanced_static_meshes")),
                     f"{material_name}: readback has no InstancedStaticMeshes usage flag")
             ue.log("ASH_ATMOSPHERE_INSTANCED_USAGE_OK " + material_name)
-    ue.log(f"ASH_ATMOSPHERE_IMPORT_OK audio={imported} texture={len(texture_names)} material=4 instanced=3")
+    ue.log(f"ASH_ATMOSPHERE_IMPORT_OK texture={len(texture_names)} material=4 instanced=3")
 
 
 if __name__ == "__main__":

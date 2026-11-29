@@ -50,7 +50,7 @@ struct FDriver
         case EBeat::North: case EBeat::East:
             I.Yaw = M.Beat == EBeat::North ? 0. : 1.5707963267948966;
             Done = S.Relief.Signal >= (M.Beat == EBeat::North ? 2 : 3);
-            I.Raise = !Done;
+            I.UseHeld = !Done;
             break;
         case EBeat::Snuff:
             Done = !S.LanternOn;
@@ -58,7 +58,8 @@ struct FDriver
             break;
         case EBeat::Listen:
             Done = S.Relief.Ledger >= 2;
-            if (!Done && Retry <= 0. && (S.LanternOn || S.Relief.Listen >= ListenSeconds)) { I.Actions.Add(S.LanternOn ? ERunAction::Light : ERunAction::Use); Retry = .35; }
+            I.UseHeld = !Done && !S.LanternOn;
+            if (!Done && Retry<=0. && S.LanternOn) { I.Actions.Add(ERunAction::Light); Retry=.35; }
             break;
         default:
             switch (M.Beat)

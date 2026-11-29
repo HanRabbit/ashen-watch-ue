@@ -1,0 +1,56 @@
+{
+  "shaft_gap_cm_before_after": [
+    0.5,
+    -0.1
+  ],
+  "platform_underside_cm_before_after": [
+    15,
+    -6
+  ],
+  "ribbons": [
+    {
+      "source_top_ue_cm": [
+        1255.3299560546875,
+        -1518.3800048828125,
+        330.45001220703125
+      ],
+      "anchor_x_shift_cm": -3.33,
+      "lateral_cm": 5.0,
+      "up_cm": 0,
+      "seat_depth_cm": 0.2
+    },
+    {
+      "source_top_ue_cm": [
+        1255.3299560546875,
+        -1718.3800048828125,
+        355.45001220703125
+      ],
+      "anchor_x_shift_cm": 24.67,
+      "lateral_cm": 6.0,
+      "up_cm": 0,
+      "seat_depth_cm": 0.2
+    },
+    {
+      "source_top_ue_cm": [
+        1254.75,
+        -1588.3699951171875,
+        360.45001220703125
+      ],
+      "anchor_x_shift_cm": 10.25,
+      "lateral_cm": 7.0,
+      "up_cm": 7.5,
+      "seat_depth_cm": 0.2
+    },
+    {
+      "source_top_ue_cm": [
+        1254.75,
+        -1788.3699951171875,
+        325.45001220703125
+      ],
+      "anchor_x_shift_cm": -2.75,
+      "lateral_cm": 0.0,
+      "up_cm": 0,
+      "seat_depth_cm": 0.2
+    }
+  ]
+}

@@ -182,12 +182,16 @@ namespace
 		Bounce->SetAffectDistanceFieldLighting(true);
 		Bounce->SetAffectDynamicIndirectLighting(true);
 		Bounce->SetAffectIndirectLightingWhileHidden(true);
+		// The coarse software-GI solid is not the visible receiver for a direct shadow ray.
+		Bounce->SetVisibleInRayTracing(false);
 		Bounce->SetHiddenInGame(true);
 		Bounce->ComponentTags.Add(TEXT("AshArchitectureIndirectOnly"));
 		Bounce->RegisterComponent();
 		if (!Bounce->IsRegistered()) { Bounce->DestroyComponent(); return false; }
 		Visible.SetAffectDistanceFieldLighting(false);
-		Visible.SetAffectDynamicIndirectLighting(false);
+		// SW traces the macro proxy; HW traces the detailed visible surface. Without its
+		// cache cards a triangle hit can return black, especially inside the nave.
+		Visible.SetAffectDynamicIndirectLighting(true);
 		return true;
 	}
 
@@ -300,7 +304,15 @@ namespace
 							UMaterialInterface* NewMaterial = bUnmodified ? Mesh->GetMaterial(SlotIndex) : *Resolved;
 							if (bRestoreGlazing && bUnmodified && Tag == TEXT("AshSectionNonOpaque"))
 							{
-								if (Canonical == TEXT("/Game/ThreeOriginal/landmarks/landmarks/Materials/landmarks_1"))
+                                // Both gatehouse windows were exported with emissive paint. Use the
+                                // neutral field of the quarry glass; its ornament is scoped to the west nave.
+                                if (Canonical == TEXT("/Game/ThreeOriginal/architecture/architecture/Materials/architecture_0") ||
+                                    Canonical == TEXT("/Game/ThreeOriginal/architecture/architecture/Materials/architecture_1"))
+                                {
+                                    NewMaterial = Glass;
+                                    UE_LOG(LogTemp, Display, TEXT("ASH_GATE_CLEAR_GLASS %s"), *Canonical);
+                                }
+                                else if (Canonical == TEXT("/Game/ThreeOriginal/landmarks/landmarks/Materials/landmarks_1"))
 								{
 									NewMaterial = Cames;
 									UE_LOG(LogTemp, Display, TEXT("ASH_QUARRY_CAMES_BOUND mask_slot=%d mesh=%s"), SlotIndex, *Mesh->GetName());
@@ -331,6 +343,14 @@ namespace
 						return nullptr;
 					}
 
+#if PLATFORM_MAC && RHI_RAYTRACING
+					// In the inline TLAS this masked sheet is a complete triangle, not the thin
+					// lead between quarries. The pair contains only the window panes and came
+					// masks; masonry/tracery remains solid. Raster and VSM still see both.
+					if (bRestoreGlazing && Tag == TEXT("AshSectionNonOpaque") &&
+						SourcePackage == TEXT("/Game/ThreeOriginal/landmarks/landmarks/StaticMeshes/landmarks"))
+						Renderer->SetVisibleInRayTracing(false);
+#endif
 					Renderer->RegisterComponent();
 					return Renderer->IsRegistered() ? Renderer : nullptr;
 				};

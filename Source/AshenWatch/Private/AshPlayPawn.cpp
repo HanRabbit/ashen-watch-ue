@@ -1,5 +1,7 @@
 #include "AshPlayPawn.h"
+#include "AshMorningBell.h"
 #include "AshCollision.h"
+#include "AshNight.h"
 #include "AshCourtDressing.h"
 #include "AshInteriorFinish.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -54,9 +56,10 @@ AAshPlayPawn::AAshPlayPawn()
     Lantern->SetSoftSourceRadius(19.f);
     Lantern->SetSourceLength(0.f); // A compact diffuse emitter, not a ten-centimetre tube.
     Lantern->SetSpecularScale(.23f);
-    Lantern->SetVolumetricScatteringIntensity(.36f);
-    Lantern->SetIntensity(470.f);
-    Lantern->SetAttenuationRadius(700.f);
+    Lantern->SetVolumetricScatteringIntensity(.13f);
+    // Give the shoulder-height wick enough diffuse reach to read the next few flags.
+    Lantern->SetIntensity(1440.f);
+    Lantern->SetAttenuationRadius(820.f);
     Lantern->SetVisibility(false);
 }
 
@@ -72,6 +75,29 @@ void AAshPlayPawn::CalcCamera(float Dt, FMinimalViewInfo &Out)
             auto& PP=Out.PostProcessSettings; PP.bOverride_ColorGainShadows=true;
             PP.ColorGainShadows=FVector4(1-.034f*SpectralSilver+.024f*SpectralSoot,1+.013f*SpectralSilver-.017f*SpectralSoot,1+.068f*SpectralSilver-.041f*SpectralSoot,1);
             PP.bOverride_BloomThreshold=true; PP.BloomThreshold=1.10f-.20f*FMath::Max(SpectralSilver,SpectralSoot);
+        }
+        // Vitals read through the lens, not only the HUD: cold drains colour and
+        // closes the frame edge, a ghost strike flashes and smears, low health narrows
+        // the view. Additive to this view only; no exposure change, no gameplay effect.
+        if (!MenuOpen() && Quality>0 && !IsTitleScene())
+        {
+            auto& PP=Out.PostProcessSettings;
+            const float Chill=VitalsCold, Strike=VitalsHurt, Weak=VitalsWeak;
+            if (Chill+Strike+Weak>.002f)
+            {
+                PP.bOverride_ColorSaturation=true;
+                const float Sat=(1.f-.42f*Chill)*(1.f-.30f*Weak);
+                PP.ColorSaturation=FVector4(PP.ColorSaturation.X*Sat,PP.ColorSaturation.Y*Sat*(1.f+.02f*Chill),
+                                            PP.ColorSaturation.Z*Sat*(1.f+.06f*Chill),PP.ColorSaturation.W);
+                PP.bOverride_ColorGainMidtones=true;
+                PP.ColorGainMidtones=FVector4(1.f-.05f*Chill+.10f*Strike,1.f-.01f*Chill-.04f*Strike,1.f+.07f*Chill-.06f*Strike,1.f);
+                PP.bOverride_VignetteIntensity=true;
+                PP.VignetteIntensity=FMath::Min(1.2f,PP.VignetteIntensity+.38f*Chill+.55f*Weak+.30f*Strike);
+                PP.bOverride_SceneFringeIntensity=true;
+                PP.SceneFringeIntensity=PP.SceneFringeIntensity+2.4f*Strike;
+                PP.bOverride_MotionBlurAmount=true;
+                PP.MotionBlurAmount=PP.MotionBlurAmount+.45f*Strike;
+            }
         }
         if (IsTitleScene())
         {
@@ -137,6 +163,17 @@ void AAshPlayPawn::BeginPlay()
     LocateSceneParts();
     if (GetWorld()->GetMapName().Contains(TEXT("ThreePlayable")))
     {
+        MorningBell=GetWorld()->SpawnActor<AAshMorningBell>(AAshMorningBell::GetAuthoredPivotWorldCm(),FRotator::ZeroRotator);
+        // Day-prop meshes have world coordinates baked into their vertices.
+        // Seat the bowl on the 30 cm prep stone and the supplies on the 111.765 cm rack plank.
+        if (AActor* MealBowl = Props.FindRef(TEXT("AW_Prop_mealBowl")).Get())
+            MealBowl->SetActorLocation(FVector(-40.0, 0.0, -2.05));
+        if (AActor* ShelfItems = Props.FindRef(TEXT("AW_Prop_shelfItems")).Get())
+            ShelfItems->SetActorLocation(FVector(0.0, 0.0, -0.30));
+        // Set only the loose board against the crate's far rim, with its foot on the 55 cm sill.
+        if (AActor* CrateLid = Props.FindRef(TEXT("AW_Prop_crateLid")).Get())
+            CrateLid->SetActorLocation(FVector(22.65, 0.0, -0.46));
+
         AshMountInteriorHistory(*GetWorld());
         FuelBed=AshBindFuelBed(Props.FindRef(TEXT("AW_Prop_hearthCoals")).Get());
     }
@@ -184,6 +221,7 @@ void AAshPlayPawn::LocateSceneParts()
 
 void AAshPlayPawn::EndPlay(const EEndPlayReason::Type Reason)
 {
+    if (IsValid(MorningBell) && Reason==EEndPlayReason::Destroyed) MorningBell->Destroy();
     FCoreDelegates::ApplicationWillDeactivateDelegate.RemoveAll(this);
     Super::EndPlay(Reason);
 }
@@ -208,6 +246,7 @@ void AAshPlayPawn::ResetSession(bool Restore, bool Retry)
     Subtitle.Reset();
     ToastSeconds = SubtitleTime = Threat = StepDist = 0;
     BellAge = 100;
+    if (MorningBell) MorningBell->ResetToRest();
     SpectralSoot=SpectralSilver=0;
     bNextLeft = true;
     if (auto* Yard = UAshYardFunctionLibrary::GetAshYardDetails(this))
@@ -232,6 +271,7 @@ void AAshPlayPawn::ResetSession(bool Restore, bool Retry)
         bWatchStarted = true;
         WritePreferences();
     }
+    Day.bPlayableHoldInput = true; // Old one-watch saves also use the current controls.
     Steering.Reset(Yaw);
     Previous = Walker;
     ChangePage({});
@@ -312,10 +352,14 @@ void AAshPlayPawn::PresentEvents()
                                          ? TEXT("在北拱听到铁碰石的声音。")
                                          : TEXT("在北拱听到风掠过的声音，铁链没有敲响。")));
         }
+        if (E.Kind == Ashen::EDayEventKind::Sfx && E.Id == TEXT("bell"))
+        {
+            BellAge = 0.;
+            if (MorningBell) MorningBell->RingBell();
+        }
         if (E.Kind == Ashen::EDayEventKind::Phase && E.Id == TEXT("ended"))
         {
             Session->Complete();
-            BellAge = 0;
         }
     }
     Day.PendingEvents.Reset();
@@ -347,6 +391,9 @@ void AAshPlayPawn::Tick(float DeltaSeconds)
     auto *PC = Cast<APlayerController>(Controller);
     if (!PC || !PC->IsLocalController() || !Session)
         return;
+#if PLATFORM_MAC
+    UpdateFogBudget(*PC, DeltaSeconds);
+#endif
     AshCourtyardReview::Tick(*this,*PC);
     SyncCursor();
     if (bAwaitAim)
@@ -377,12 +424,15 @@ void AAshPlayPawn::Tick(float DeltaSeconds)
     I.Strafe = int(Down(3)) - int(Down(2));
     I.Sprint = Down(4) || (Binds[4] == EKeys::LeftShift && PC->IsInputKeyDown(EKeys::RightShift)) || bSprintLock;
     I.Raise = RightSince >= 0 && (!bMouseOnly || FPlatformTime::Seconds() - RightSince >= .25);
+    I.UseHeld = Down(5);
+    if (bMouseHoldingTask && RightSince>=0.)
+    { I.UseHeld=true; I.Raise=false; }
     if (bIgnoreHeld)
     {
-        if (I.Forward == 0 && I.Strafe == 0 && !I.Raise)
+        if (I.Forward == 0 && I.Strafe == 0 && !I.Raise && !I.UseHeld)
             bIgnoreHeld = false;
         I.Forward = I.Strafe = 0;
-        I.Raise = false;
+        I.Raise = I.UseHeld = false;
     }
     auto *Director = UAshAtmosphereFunctionLibrary::GetAshAtmosphereDirector(this);
     if (Director && Director->GetAudioComponent())
@@ -430,9 +480,9 @@ void AAshPlayPawn::Tick(float DeltaSeconds)
         float Near =
             FMath::Max(0., 1. - FMath::Sqrt(FMath::Square(G.X - Walker.X) + FMath::Square(G.Z - Walker.Z)) / 16.);
         if (G.Kind == Ashen::EGhostKind::Grey)
-            Grey = Near;
+            Grey = G.Floor == Walker.Floor ? Near : 0.f;
         else if (G.Mode != Ashen::EGhostMode::Windup && G.Mode != Ashen::EGhostMode::Alert)
-            Wraith = Near;
+            Wraith = G.Floor == Walker.Floor ? Near : 0.f;
         const float Envelope=G.Mode==Ashen::EGhostMode::Windup?FMath::SmoothStep(0.f,.45f,float(G.T)):
             G.Mode==Ashen::EGhostMode::Recover?1.f-FMath::SmoothStep(.05f,.55f,float(G.T)):
             G.Mode==Ashen::EGhostMode::Recoil?.62f:0.f;
@@ -448,6 +498,15 @@ void AAshPlayPawn::Tick(float DeltaSeconds)
     SpectralSilver=FMath::Lerp(SpectralSilver,Grade[0],1-FMath::Exp(-Dt*(Grade[0]>SpectralSilver?5.:3.)));
     SpectralSoot=FMath::Lerp(SpectralSoot,Grade[1],1-FMath::Exp(-Dt*(Grade[1]>SpectralSoot?7.:3.)));
     Threat = FMath::Lerp(Threat, Danger, FMath::Min(1., Dt * 3.));
+    {
+        // Smooth the sim's vitals for the lens: the strike snaps in, everything eases out.
+        const float ColdT=FMath::SmoothStep(.55f,1.f,float(Day.Cold/Ashen::HearthColdThreshold));
+        const float HurtT=FMath::Clamp(float(Day.HurtFlash/Ashen::GhostHitFlashSeconds),0.f,1.f);
+        const float WeakT=1.f-FMath::SmoothStep(15.f,55.f,float(Day.Health));
+        VitalsCold=FMath::Lerp(VitalsCold,ColdT,float(1-FMath::Exp(-Dt*1.2)));
+        VitalsHurt=HurtT>VitalsHurt?HurtT:FMath::Lerp(VitalsHurt,HurtT,float(1-FMath::Exp(-Dt*6.)));
+        VitalsWeak=FMath::Lerp(VitalsWeak,WeakT,float(1-FMath::Exp(-Dt*2.)));
+    }
     if (Director)
         Director->SetDanger(Threat, Grey, Wraith);
     if (Day.WindChain.Active && !bSawChain && Walker.Floor == Ashen::EFloor::F1 &&
@@ -490,7 +549,10 @@ void AAshPlayPawn::Present(double Alpha, double Dt)
         O.YawRadians = G.Yaw;
         O.ModeSeconds = G.T;
         const auto& Config=Ashen::GetGhostConfig();
-        O.WarningSeconds=(G.Kind==Ashen::EGhostKind::Grey?Config.Grey:Config.Wraith).Windup*Ashen::WatchRules(Day.Difficulty).StrikeWarning;
+        const auto& Role=G.Kind==Ashen::EGhostKind::Grey?Config.Grey:Config.Wraith;
+        O.RecoverySeconds=Role.Recover;
+        O.bWaitingForAttack=G.bWaiting;
+        O.WarningSeconds=Role.Windup*Ashen::WatchRules(Day.Difficulty).StrikeWarning;
         O.Opacity = Ashen::GhostDissolveAlpha(G);
         O.bVisible = O.Opacity > 0;
     }
@@ -551,20 +613,7 @@ void AAshPlayPawn::Present(double Alpha, double Dt)
     const bool Unlocked = Day.Phase == Ashen::EDayPhase::Night || Day.Phase == Ashen::EDayPhase::Dawn;
     Show(TEXT("AW_Prop_chestLock"), !Unlocked && !Day.ChestTaken);
     Show(TEXT("AW_Prop_chestClapper"), Unlocked && !Day.ChestTaken);
-    Show(TEXT("AW_Prop_bellClapper"), Day.Installed);
-    const FVector Pivot(136., -104., 300.);
-    auto Swing = [&](FName Tag, double Angle)
-    {
-        if (auto *A = Props.Find(Tag); A && A->IsValid())
-        {
-            FQuat Q(FVector::ForwardVector, Angle);
-            A->Get()->SetActorLocationAndRotation(Pivot - Q.RotateVector(Pivot), Q);
-        }
-    };
-    const double SwingAmp = BellAge < 12 ? FMath::Exp(-BellAge * .55) : 0.;
-    double BellAngle = SwingAmp * FMath::Sin(BellAge * 4.2) * .38;
-    Swing(TEXT("AW_Prop_morningBell"), BellAngle);
-    Swing(TEXT("AW_Prop_bellClapper"), BellAngle + SwingAmp * FMath::Sin(BellAge * 4.2 - 1.2) * .5);
+    if (MorningBell && MorningBell->IsClapperInstalled()!=Day.Installed) MorningBell->SetClapperInstalled(Day.Installed);
 
 }
 

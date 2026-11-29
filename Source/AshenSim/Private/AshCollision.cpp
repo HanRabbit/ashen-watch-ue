@@ -923,9 +923,18 @@ double ShoulderRailEyeFloor(double AX, double AZ, double PivotY, double BX, doub
     return Floor;
 }
 
-double ShoulderCameraClearT(double AX, double AZ, double AY, double BX, double BZ, double BY, const FDoors& Doors)
+double ShoulderCameraClearT(double AX, double AZ, double AY, double BX, double BZ, double BY, const FDoors& Doors, const FCollisionBoxes* Dressing)
 {
     double Best = CameraClearT(AX, AZ, AY, BX, BZ, BY, Doors);
+    // Render-only meshes have no UE sweep response. Use the same world bounds as
+    // movement, plus near-plane clearance for oblique corner crossings.
+    if (Dressing) for (auto Box : *Dressing)
+    {
+        constexpr double LensPad = 0.12;
+        Box.X0 -= LensPad; Box.X1 += LensPad; Box.Z0 -= LensPad; Box.Z1 += LensPad;
+        Box.Y0 -= LensPad; Box.H += LensPad;
+        Best = std::min(Best, SegBox3T(AX, AY, AZ, BX, BY, BZ, Box));
+    }
     const double DX = BX-AX, DZ = BZ-AZ, DY = BY-AY, A = DX*DX+DZ*DZ;
     // A lens looking past a column must not pop out on its far side. Intersect the
     // horizontal ray interval with the vertical slab (important when aiming up stairs).
@@ -976,7 +985,10 @@ void MovePlayerCircle(
 			}
 		}
 	}
-	const FCylinders Cylinders = CylindersAt(Y);
+	FCylinders Cylinders = CylindersAt(Y);
+	// Forge basket + lip; body blockers, not eye-height occluders. Upper wall walk is above the courtyard.
+	static constexpr FCylinder Braziers[] = {{-9.2,14.,.34,0.,4.,5.14},{27.,18.5,.34,0.,.45,1.59}};
+	for (const auto& B : Braziers) if (B.Y0 < Y+1.7 && B.H > Y+.1) Cylinders.push_back(B);
 	MoveCircle(X, Z, DX, DZ, Radius, Boxes, Cylinders);
 	DoorAssist(X, Z, X0, Z0, DX, DZ, Radius, Boxes, Cylinders);
 }

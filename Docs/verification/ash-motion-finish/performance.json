@@ -1,0 +1,931 @@
+{
+  "capture_root": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/DustPerf-8i3YrvvU/selected",
+  "warm_numeric_slice": [
+    64,
+    140
+  ],
+  "percentiles": "median for P50, nearest rank for P95/P99",
+  "runs": {
+    "old-on-a": {
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/DustPerf-8i3YrvvU/selected/old-on-a",
+      "csv": "frames.csv",
+      "result": "PASS opened chapel door and crossed threshold on foot",
+      "pass": true,
+      "viewport": "1280x720",
+      "viewport_ok": true,
+      "quality": 2,
+      "quality_ok": true,
+      "renderer": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4"
+      },
+      "numeric_rows": 657,
+      "has_data": true,
+      "errors": [],
+      "ok": true,
+      "samples": 657,
+      "wall": {
+        "p50_ms": 21.67,
+        "p95_ms": 26.161,
+        "p99_ms": 72.19,
+        "max_ms": 242.112,
+        "over_50_ms": 9,
+        "over_100_ms": 4
+      },
+      "gpu": {
+        "p50_ms": 19.669,
+        "p95_ms": 23.315,
+        "p99_ms": 80.773,
+        "max_ms": 236.885,
+        "over_50_ms": 7,
+        "over_100_ms": 3
+      }
+    },
+    "old-on-b": {
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/DustPerf-8i3YrvvU/selected/old-on-b",
+      "csv": "frames.csv",
+      "result": "PASS opened chapel door and crossed threshold on foot",
+      "pass": true,
+      "viewport": "1280x720",
+      "viewport_ok": true,
+      "quality": 2,
+      "quality_ok": true,
+      "renderer": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4"
+      },
+      "numeric_rows": 693,
+      "has_data": true,
+      "errors": [],
+      "ok": true,
+      "samples": 693,
+      "wall": {
+        "p50_ms": 21.44,
+        "p95_ms": 25.714,
+        "p99_ms": 28.103,
+        "max_ms": 223.596,
+        "over_50_ms": 2,
+        "over_100_ms": 2
+      },
+      "gpu": {
+        "p50_ms": 19.696,
+        "p95_ms": 23.336,
+        "p99_ms": 24.689,
+        "max_ms": 332.656,
+        "over_50_ms": 1,
+        "over_100_ms": 1
+      }
+    },
+    "old-off-a": {
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/DustPerf-8i3YrvvU/selected/old-off-a",
+      "csv": "frames.csv",
+      "result": "PASS opened chapel door and crossed threshold on foot",
+      "pass": true,
+      "viewport": "1280x720",
+      "viewport_ok": true,
+      "quality": 2,
+      "quality_ok": true,
+      "renderer": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4"
+      },
+      "numeric_rows": 700,
+      "has_data": true,
+      "errors": [],
+      "ok": true,
+      "samples": 700,
+      "wall": {
+        "p50_ms": 21.424500000000002,
+        "p95_ms": 26.033,
+        "p99_ms": 28.53,
+        "max_ms": 80.136,
+        "over_50_ms": 1,
+        "over_100_ms": 0
+      },
+      "gpu": {
+        "p50_ms": 19.464,
+        "p95_ms": 23.507,
+        "p99_ms": 24.606,
+        "max_ms": 26.013,
+        "over_50_ms": 0,
+        "over_100_ms": 0
+      }
+    },
+    "old-off-b": {
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/DustPerf-8i3YrvvU/selected/old-off-b",
+      "csv": "frames.csv",
+      "result": "PASS opened chapel door and crossed threshold on foot",
+      "pass": true,
+      "viewport": "1280x720",
+      "viewport_ok": true,
+      "quality": 2,
+      "quality_ok": true,
+      "renderer": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4"
+      },
+      "numeric_rows": 653,
+      "has_data": true,
+      "errors": [],
+      "ok": true,
+      "samples": 653,
+      "wall": {
+        "p50_ms": 21.379,
+        "p95_ms": 26.15,
+        "p99_ms": 89.221,
+        "max_ms": 220.291,
+        "over_50_ms": 13,
+        "over_100_ms": 6
+      },
+      "gpu": {
+        "p50_ms": 19.594,
+        "p95_ms": 23.726,
+        "p99_ms": 75.666,
+        "max_ms": 237.076,
+        "over_50_ms": 9,
+        "over_100_ms": 4
+      }
+    },
+    "old-1080": {
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/DustPerf-8i3YrvvU/selected/old-1080",
+      "csv": "frames.csv",
+      "result": "PASS opened chapel door and crossed threshold on foot",
+      "pass": true,
+      "viewport": "1920x1080",
+      "viewport_ok": true,
+      "quality": 2,
+      "quality_ok": true,
+      "renderer": {
+        "viewport": "1920x1080",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4"
+      },
+      "numeric_rows": 446,
+      "has_data": true,
+      "errors": [],
+      "ok": true,
+      "samples": 446,
+      "wall": {
+        "p50_ms": 33.7005,
+        "p95_ms": 39.952,
+        "p99_ms": 43.5,
+        "max_ms": 151.88,
+        "over_50_ms": 2,
+        "over_100_ms": 1
+      },
+      "gpu": {
+        "p50_ms": 32.101,
+        "p95_ms": 38.262,
+        "p99_ms": 41.316,
+        "max_ms": 149.392,
+        "over_50_ms": 2,
+        "over_100_ms": 1
+      }
+    },
+    "old-lit-gate-backlit": {
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/DustPerf-8i3YrvvU/selected/old-lit-gate-backlit",
+      "csv": "geometry-residency.csv",
+      "result": "PASS captured gallery in new game",
+      "pass": true,
+      "viewport": "1280x720",
+      "viewport_ok": true,
+      "quality": 2,
+      "quality_ok": true,
+      "renderer": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4"
+      },
+      "numeric_rows": 160,
+      "has_data": true,
+      "errors": [],
+      "ok": true,
+      "samples": 76,
+      "wall": {
+        "p50_ms": 26.5734,
+        "p95_ms": 29.6235,
+        "p99_ms": 246.8328,
+        "max_ms": 246.8328,
+        "over_50_ms": 1,
+        "over_100_ms": 1
+      },
+      "gpu": {
+        "p50_ms": 24.9929,
+        "p95_ms": 28.4571,
+        "p99_ms": 73.4528,
+        "max_ms": 73.4528,
+        "over_50_ms": 3,
+        "over_100_ms": 0
+      }
+    },
+    "old-lit-west-air": {
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/DustPerf-8i3YrvvU/selected/old-lit-west-air",
+      "csv": "geometry-residency.csv",
+      "result": "PASS captured gallery in new game",
+      "pass": true,
+      "viewport": "1280x720",
+      "viewport_ok": true,
+      "quality": 2,
+      "quality_ok": true,
+      "renderer": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4"
+      },
+      "numeric_rows": 160,
+      "has_data": true,
+      "errors": [],
+      "ok": true,
+      "samples": 76,
+      "wall": {
+        "p50_ms": 18.8291,
+        "p95_ms": 21.7857,
+        "p99_ms": 225.5395,
+        "max_ms": 225.5395,
+        "over_50_ms": 1,
+        "over_100_ms": 1
+      },
+      "gpu": {
+        "p50_ms": 16.1238,
+        "p95_ms": 19.0645,
+        "p99_ms": 69.8982,
+        "max_ms": 69.8982,
+        "over_50_ms": 3,
+        "over_100_ms": 0
+      }
+    },
+    "new-on-a": {
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/DustPerf-8i3YrvvU/selected/new-on-a",
+      "csv": "frames.csv",
+      "result": "PASS opened chapel door and crossed threshold on foot",
+      "pass": true,
+      "viewport": "1280x720",
+      "viewport_ok": true,
+      "quality": 2,
+      "quality_ok": true,
+      "renderer": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4",
+        "fogPixelSize": "10",
+        "fogDepthSlices": "96",
+        "fogHistoryMissSamples": "2"
+      },
+      "numeric_rows": 792,
+      "has_data": true,
+      "errors": [],
+      "ok": true,
+      "samples": 792,
+      "wall": {
+        "p50_ms": 19.1645,
+        "p95_ms": 22.399,
+        "p99_ms": 23.971,
+        "max_ms": 27.047,
+        "over_50_ms": 0,
+        "over_100_ms": 0
+      },
+      "gpu": {
+        "p50_ms": 17.78,
+        "p95_ms": 21.192,
+        "p99_ms": 22.202,
+        "max_ms": 25.771,
+        "over_50_ms": 0,
+        "over_100_ms": 0
+      }
+    },
+    "new-on-b": {
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/DustPerf-8i3YrvvU/selected/new-on-b",
+      "csv": "frames.csv",
+      "result": "PASS opened chapel door and crossed threshold on foot",
+      "pass": true,
+      "viewport": "1280x720",
+      "viewport_ok": true,
+      "quality": 2,
+      "quality_ok": true,
+      "renderer": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4",
+        "fogPixelSize": "10",
+        "fogDepthSlices": "96",
+        "fogHistoryMissSamples": "2"
+      },
+      "numeric_rows": 762,
+      "has_data": true,
+      "errors": [],
+      "ok": true,
+      "samples": 762,
+      "wall": {
+        "p50_ms": 19.34,
+        "p95_ms": 22.146,
+        "p99_ms": 24.234,
+        "max_ms": 239.892,
+        "over_50_ms": 3,
+        "over_100_ms": 2
+      },
+      "gpu": {
+        "p50_ms": 17.759999999999998,
+        "p95_ms": 20.476,
+        "p99_ms": 23.889,
+        "max_ms": 265.838,
+        "over_50_ms": 3,
+        "over_100_ms": 2
+      }
+    },
+    "new-off-a": {
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/DustPerf-8i3YrvvU/selected/new-off-a",
+      "csv": "frames.csv",
+      "result": "PASS opened chapel door and crossed threshold on foot",
+      "pass": true,
+      "viewport": "1280x720",
+      "viewport_ok": true,
+      "quality": 2,
+      "quality_ok": true,
+      "renderer": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4",
+        "fogPixelSize": "10",
+        "fogDepthSlices": "96",
+        "fogHistoryMissSamples": "2"
+      },
+      "numeric_rows": 785,
+      "has_data": true,
+      "errors": [],
+      "ok": true,
+      "samples": 785,
+      "wall": {
+        "p50_ms": 19.305,
+        "p95_ms": 22.462,
+        "p99_ms": 23.681,
+        "max_ms": 55.869,
+        "over_50_ms": 1,
+        "over_100_ms": 0
+      },
+      "gpu": {
+        "p50_ms": 17.779,
+        "p95_ms": 20.946,
+        "p99_ms": 21.641,
+        "max_ms": 54.176,
+        "over_50_ms": 1,
+        "over_100_ms": 0
+      }
+    },
+    "new-off-b": {
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/DustPerf-8i3YrvvU/selected/new-off-b",
+      "csv": "frames.csv",
+      "result": "PASS opened chapel door and crossed threshold on foot",
+      "pass": true,
+      "viewport": "1280x720",
+      "viewport_ok": true,
+      "quality": 2,
+      "quality_ok": true,
+      "renderer": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4",
+        "fogPixelSize": "10",
+        "fogDepthSlices": "96",
+        "fogHistoryMissSamples": "2"
+      },
+      "numeric_rows": 764,
+      "has_data": true,
+      "errors": [],
+      "ok": true,
+      "samples": 764,
+      "wall": {
+        "p50_ms": 19.409,
+        "p95_ms": 22.504,
+        "p99_ms": 24.244,
+        "max_ms": 353.401,
+        "over_50_ms": 2,
+        "over_100_ms": 2
+      },
+      "gpu": {
+        "p50_ms": 17.8,
+        "p95_ms": 20.83,
+        "p99_ms": 21.862,
+        "max_ms": 351.737,
+        "over_50_ms": 2,
+        "over_100_ms": 2
+      }
+    },
+    "new-1080": {
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/DustPerf-8i3YrvvU/selected/new-1080",
+      "csv": "frames.csv",
+      "result": "PASS opened chapel door and crossed threshold on foot",
+      "pass": true,
+      "viewport": "1920x1080",
+      "viewport_ok": true,
+      "quality": 2,
+      "quality_ok": true,
+      "renderer": {
+        "viewport": "1920x1080",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4",
+        "fogPixelSize": "15",
+        "fogDepthSlices": "96",
+        "fogHistoryMissSamples": "2"
+      },
+      "numeric_rows": 514,
+      "has_data": true,
+      "errors": [],
+      "ok": true,
+      "samples": 514,
+      "wall": {
+        "p50_ms": 29.517,
+        "p95_ms": 33.686,
+        "p99_ms": 34.97,
+        "max_ms": 285.402,
+        "over_50_ms": 2,
+        "over_100_ms": 2
+      },
+      "gpu": {
+        "p50_ms": 27.8615,
+        "p95_ms": 32.014,
+        "p99_ms": 33.606,
+        "max_ms": 283.363,
+        "over_50_ms": 2,
+        "over_100_ms": 2
+      }
+    },
+    "new-lit-gate-backlit": {
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/DustPerf-8i3YrvvU/selected/new-lit-gate-backlit",
+      "csv": "geometry-residency.csv",
+      "result": "PASS captured gallery in new game",
+      "pass": true,
+      "viewport": "1280x720",
+      "viewport_ok": true,
+      "quality": 2,
+      "quality_ok": true,
+      "renderer": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4",
+        "fogPixelSize": "10",
+        "fogDepthSlices": "96",
+        "fogHistoryMissSamples": "2"
+      },
+      "numeric_rows": 160,
+      "has_data": true,
+      "errors": [],
+      "ok": true,
+      "samples": 76,
+      "wall": {
+        "p50_ms": 21.02355,
+        "p95_ms": 24.5385,
+        "p99_ms": 173.409,
+        "max_ms": 173.409,
+        "over_50_ms": 1,
+        "over_100_ms": 1
+      },
+      "gpu": {
+        "p50_ms": 20.727899999999998,
+        "p95_ms": 22.1472,
+        "p99_ms": 49.9241,
+        "max_ms": 49.9241,
+        "over_50_ms": 0,
+        "over_100_ms": 0
+      }
+    },
+    "new-lit-west-air": {
+      "path": "/Users/han/Projects/Software/JavaScript/ashen-watch-ue/Saved/DustPerf-8i3YrvvU/selected/new-lit-west-air",
+      "csv": "geometry-residency.csv",
+      "result": "PASS captured gallery in new game",
+      "pass": true,
+      "viewport": "1280x720",
+      "viewport_ok": true,
+      "quality": 2,
+      "quality_ok": true,
+      "renderer": {
+        "viewport": "1280x720",
+        "GI": "1",
+        "reflections": "1",
+        "HWRTCapable": "1",
+        "projectRayTracing": "1",
+        "lumenHWRTSetting": "0",
+        "LumenGIAllow": "1",
+        "LumenReflectionsAllow": "1",
+        "VolumetricFog": "1",
+        "ShadowQuality": "3",
+        "AAQuality": "3",
+        "ScreenPercentage": "100.0",
+        "VSync": "0",
+        "AntiAliasingMethod": "4",
+        "fogPixelSize": "10",
+        "fogDepthSlices": "96",
+        "fogHistoryMissSamples": "2"
+      },
+      "numeric_rows": 160,
+      "has_data": true,
+      "errors": [],
+      "ok": true,
+      "samples": 76,
+      "wall": {
+        "p50_ms": 15.9916,
+        "p95_ms": 18.4423,
+        "p99_ms": 185.2315,
+        "max_ms": 185.2315,
+        "over_50_ms": 1,
+        "over_100_ms": 1
+      },
+      "gpu": {
+        "p50_ms": 14.6105,
+        "p95_ms": 17.3817,
+        "p99_ms": 37.8166,
+        "max_ms": 37.8166,
+        "over_50_ms": 0,
+        "over_100_ms": 0
+      }
+    }
+  },
+  "combined": {
+    "old": {
+      "on": {
+        "runs": [
+          "old-on-a",
+          "old-on-b"
+        ],
+        "ok": true,
+        "samples": 1350,
+        "wall": {
+          "p50_ms": 21.5205,
+          "p95_ms": 25.862,
+          "p99_ms": 36.004,
+          "max_ms": 242.112,
+          "over_50_ms": 11,
+          "over_100_ms": 6
+        },
+        "gpu": {
+          "p50_ms": 19.692,
+          "p95_ms": 23.315,
+          "p99_ms": 26.821,
+          "max_ms": 332.656,
+          "over_50_ms": 8,
+          "over_100_ms": 4
+        }
+      },
+      "off": {
+        "runs": [
+          "old-off-a",
+          "old-off-b"
+        ],
+        "ok": true,
+        "samples": 1353,
+        "wall": {
+          "p50_ms": 21.409,
+          "p95_ms": 26.141,
+          "p99_ms": 52.893,
+          "max_ms": 220.291,
+          "over_50_ms": 14,
+          "over_100_ms": 6
+        },
+        "gpu": {
+          "p50_ms": 19.521,
+          "p95_ms": 23.67,
+          "p99_ms": 26.013,
+          "max_ms": 237.076,
+          "over_50_ms": 9,
+          "over_100_ms": 4
+        }
+      },
+      "1080": {
+        "runs": [
+          "old-1080"
+        ],
+        "ok": true,
+        "samples": 446,
+        "wall": {
+          "p50_ms": 33.7005,
+          "p95_ms": 39.952,
+          "p99_ms": 43.5,
+          "max_ms": 151.88,
+          "over_50_ms": 2,
+          "over_100_ms": 1
+        },
+        "gpu": {
+          "p50_ms": 32.101,
+          "p95_ms": 38.262,
+          "p99_ms": 41.316,
+          "max_ms": 149.392,
+          "over_50_ms": 2,
+          "over_100_ms": 1
+        }
+      },
+      "lit-gate-backlit": {
+        "runs": [
+          "old-lit-gate-backlit"
+        ],
+        "ok": true,
+        "samples": 76,
+        "wall": {
+          "p50_ms": 26.5734,
+          "p95_ms": 29.6235,
+          "p99_ms": 246.8328,
+          "max_ms": 246.8328,
+          "over_50_ms": 1,
+          "over_100_ms": 1
+        },
+        "gpu": {
+          "p50_ms": 24.9929,
+          "p95_ms": 28.4571,
+          "p99_ms": 73.4528,
+          "max_ms": 73.4528,
+          "over_50_ms": 3,
+          "over_100_ms": 0
+        }
+      },
+      "lit-west-air": {
+        "runs": [
+          "old-lit-west-air"
+        ],
+        "ok": true,
+        "samples": 76,
+        "wall": {
+          "p50_ms": 18.8291,
+          "p95_ms": 21.7857,
+          "p99_ms": 225.5395,
+          "max_ms": 225.5395,
+          "over_50_ms": 1,
+          "over_100_ms": 1
+        },
+        "gpu": {
+          "p50_ms": 16.1238,
+          "p95_ms": 19.0645,
+          "p99_ms": 69.8982,
+          "max_ms": 69.8982,
+          "over_50_ms": 3,
+          "over_100_ms": 0
+        }
+      }
+    },
+    "new": {
+      "on": {
+        "runs": [
+          "new-on-a",
+          "new-on-b"
+        ],
+        "ok": true,
+        "samples": 1554,
+        "wall": {
+          "p50_ms": 19.262999999999998,
+          "p95_ms": 22.342,
+          "p99_ms": 24.108,
+          "max_ms": 239.892,
+          "over_50_ms": 3,
+          "over_100_ms": 2
+        },
+        "gpu": {
+          "p50_ms": 17.7785,
+          "p95_ms": 20.735,
+          "p99_ms": 22.489,
+          "max_ms": 265.838,
+          "over_50_ms": 3,
+          "over_100_ms": 2
+        }
+      },
+      "off": {
+        "runs": [
+          "new-off-a",
+          "new-off-b"
+        ],
+        "ok": true,
+        "samples": 1549,
+        "wall": {
+          "p50_ms": 19.379,
+          "p95_ms": 22.504,
+          "p99_ms": 23.681,
+          "max_ms": 353.401,
+          "over_50_ms": 3,
+          "over_100_ms": 2
+        },
+        "gpu": {
+          "p50_ms": 17.787,
+          "p95_ms": 20.937,
+          "p99_ms": 21.73,
+          "max_ms": 351.737,
+          "over_50_ms": 3,
+          "over_100_ms": 2
+        }
+      },
+      "1080": {
+        "runs": [
+          "new-1080"
+        ],
+        "ok": true,
+        "samples": 514,
+        "wall": {
+          "p50_ms": 29.517,
+          "p95_ms": 33.686,
+          "p99_ms": 34.97,
+          "max_ms": 285.402,
+          "over_50_ms": 2,
+          "over_100_ms": 2
+        },
+        "gpu": {
+          "p50_ms": 27.8615,
+          "p95_ms": 32.014,
+          "p99_ms": 33.606,
+          "max_ms": 283.363,
+          "over_50_ms": 2,
+          "over_100_ms": 2
+        }
+      },
+      "lit-gate-backlit": {
+        "runs": [
+          "new-lit-gate-backlit"
+        ],
+        "ok": true,
+        "samples": 76,
+        "wall": {
+          "p50_ms": 21.02355,
+          "p95_ms": 24.5385,
+          "p99_ms": 173.409,
+          "max_ms": 173.409,
+          "over_50_ms": 1,
+          "over_100_ms": 1
+        },
+        "gpu": {
+          "p50_ms": 20.727899999999998,
+          "p95_ms": 22.1472,
+          "p99_ms": 49.9241,
+          "max_ms": 49.9241,
+          "over_50_ms": 0,
+          "over_100_ms": 0
+        }
+      },
+      "lit-west-air": {
+        "runs": [
+          "new-lit-west-air"
+        ],
+        "ok": true,
+        "samples": 76,
+        "wall": {
+          "p50_ms": 15.9916,
+          "p95_ms": 18.4423,
+          "p99_ms": 185.2315,
+          "max_ms": 185.2315,
+          "over_50_ms": 1,
+          "over_100_ms": 1
+        },
+        "gpu": {
+          "p50_ms": 14.6105,
+          "p95_ms": 17.3817,
+          "p99_ms": 37.8166,
+          "max_ms": 37.8166,
+          "over_50_ms": 0,
+          "over_100_ms": 0
+        }
+      }
+    }
+  },
+  "total_samples": 7070,
+  "ok": true
+}

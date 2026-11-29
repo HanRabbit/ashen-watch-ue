@@ -1,0 +1,37 @@
+{
+  "date_local": "2026-11-29",
+  "platform": "Mac arm64 / Metal",
+  "renderer": [
+    "viewport=1280x720",
+    "GI=1",
+    "reflections=1",
+    "HWRTCapable=1",
+    "projectRayTracing=1",
+    "lumenHWRTSetting=0",
+    "LumenGIAllow=1",
+    "LumenReflectionsAllow=1",
+    "VolumetricFog=1",
+    "ShadowQuality=3",
+    "AAQuality=3",
+    "ScreenPercentage=100.0",
+    "VSync=0",
+    "AntiAliasingMethod=4"
+  ],
+  "automation_passed": 83,
+  "automation_passed_with_warnings": 1,
+  "automation_failures": 0,
+  "packaged_runs": {
+    "day-on": "PASS captured gallery in new game",
+    "day-off": "PASS captured gallery in new game",
+    "entry-after": "PASS captured gallery in new game",
+    "grey-after": "PASS staged live Tripo poses and bounded live particles",
+    "live": "PASS natural dusk-to-night, AI windup and real raised-lantern recoil",
+    "walk": "PASS opened chapel door and crossed threshold on foot"
+  },
+  "source_contact_points": {
+    "Floors": 4,
+    "Landmarks": 52
+  },
+  "cold_read_remaining_moves": 0,
+  "zip_sha256": "bde4d2efc3439885012a677e867f10b957830ad7dcaeee68b381667b7225453c"
+}

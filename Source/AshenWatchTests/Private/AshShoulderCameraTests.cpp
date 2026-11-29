@@ -132,4 +132,162 @@ bool FAshShoulderLookTracking::RunTest(const FString&)
     }
     return true;
 }
+
+// A brief clear sample at a pillar edge is not enough evidence to release a
+// collapsed boom. A sustained clear view must still restore the full shot.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAshCollisionReleaseHysteresis, "Ashen.Presentation.Camera.CollisionReleaseHysteresis",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAshCollisionReleaseHysteresis::RunTest(const FString&)
+{
+    for (const int32 Hz : {30, 60, 120})
+    {
+        auto* Camera = NewObject<UAshCharactersCameraComponent>();
+        FAshCharactersWalkState Walk;
+        FAshCharactersDayObservation Day;
+        Walk.LocationMeters = FVector(3.78, 0., 10.9); // Narrow well-side stance.
+        Walk.ViewYawRadians = PI;
+        const float Dt = 1.f / Hz;
+        for (int32 I = 0; I < Hz * 2; ++I)
+            Camera->UpdateOverShoulderCamera(Walk, Day, Dt);
+        const float Blocked = Camera->GetLastBoomDistanceM();
+
+        Camera->Settings.bUseSimulationCollision = false;
+        for (int32 I = 0; I < FMath::Max(1, FMath::RoundToInt(Hz * 0.08f)); ++I)
+            Camera->UpdateOverShoulderCamera(Walk, Day, Dt);
+        const float PulsePeak = Camera->GetLastBoomDistanceM();
+
+        Camera->Settings.bUseSimulationCollision = true;
+        for (int32 I = 0; I < FMath::Max(1, FMath::RoundToInt(Hz * 0.25f)); ++I)
+            Camera->UpdateOverShoulderCamera(Walk, Day, Dt);
+        const float Returned = Camera->GetLastBoomDistanceM();
+
+        Camera->Settings.bUseSimulationCollision = false;
+        for (int32 I = 0; I < Hz; ++I)
+            Camera->UpdateOverShoulderCamera(Walk, Day, Dt);
+        const float Released = Camera->GetLastBoomDistanceM();
+
+        TestTrue(FString::Printf(TEXT("%d Hz fixture starts against the well"), Hz), Blocked < 1.2f);
+        TestTrue(FString::Printf(TEXT("%d Hz short clear pulse cannot release the boom"), Hz), PulsePeak < Blocked + 0.015f);
+        TestTrue(FString::Printf(TEXT("%d Hz re-obstruction returns to the same safe hold"), Hz), Returned < Blocked + 0.05f);
+        TestTrue(FString::Printf(TEXT("%d Hz sustained clearance still restores the shoulder shot"), Hz), Released > 2.5f);
+        AddInfo(FString::Printf(TEXT("ASH_CAMERA_RELEASE hz=%d blocked_m=%.4f pulse_peak_m=%.4f returned_m=%.4f released_m=%.4f"),
+            Hz, Blocked, PulsePeak, Returned, Released));
+    }
+    return true;
+}
+
+// Turning through the gatehouse jamb forces the post-spring clip. Its safe
+// length must become the next boom target, rather than letting the spring back
+// into stone and clip again on following frames.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAshFinalClipFeedback, "Ashen.Presentation.Camera.FinalClipFeedback",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAshFinalClipFeedback::RunTest(const FString&)
+{
+    for (const int32 Hz : {30, 60, 120})
+    {
+        const float Dt = 1.f / Hz;
+        struct FTurnSample
+        {
+            bool bSawFinalClip = false;
+            bool bSawNextTarget = false;
+            float MaxDropM = 0.f;
+            float MinBoomM = 3.4f;
+            float ClipBoomM = 0.f;
+            float ClipCorrectionM = 0.f;
+            float PreFeedbackTargetM = 0.f;
+            float FeedbackTargetM = 0.f;
+            float NextTargetM = 0.f;
+            float NextBoomM = 0.f;
+            float EndBoomM = 3.4f;
+        };
+        const auto RunTurn = [&](const FVector& Start, const TPair<float, float>& Turn)
+        {
+            FTurnSample Result;
+            auto* Camera = NewObject<UAshCharactersCameraComponent>();
+            FAshCharactersWalkState Walk;
+            FAshCharactersDayObservation Day;
+            Day.bGatehouseDoorOpen = true;
+            Walk.ViewYawRadians = Turn.Key;
+            Walk.LocationMeters = Start;
+            for (int32 I = 0; I < Hz; ++I)
+                Camera->UpdateOverShoulderCamera(Walk, Day, Dt);
+            float Previous = Camera->GetLastBoomDistanceM();
+            Result.MinBoomM = Previous;
+
+            Walk.ViewYawRadians = Turn.Value;
+            for (int32 I = 0; I < Hz * 3 && !Result.bSawNextTarget; ++I)
+            {
+                Camera->UpdateOverShoulderCamera(Walk, Day, Dt);
+                const float Boom = Camera->GetLastBoomDistanceM();
+                Result.MaxDropM = FMath::Max(Result.MaxDropM, Previous - Boom);
+                Result.MinBoomM = FMath::Min(Result.MinBoomM, Boom);
+                if (!Result.bSawFinalClip && Camera->GetLastFinalClipCorrectionM() > 0.01f)
+                {
+                    Result.bSawFinalClip = true;
+                    Result.ClipBoomM = Boom;
+                    Result.ClipCorrectionM = Camera->GetLastFinalClipCorrectionM();
+                    Result.PreFeedbackTargetM = Camera->GetLastPreFeedbackBoomTargetM();
+                    Result.FeedbackTargetM = Camera->GetLastBoomTargetM();
+                }
+                else if (Result.bSawFinalClip)
+                {
+                    Result.bSawNextTarget = true;
+                    Result.NextTargetM = Camera->GetLastBoomTargetM();
+                    Result.NextBoomM = Boom;
+                }
+                Previous = Boom;
+            }
+            Result.EndBoomM = Camera->GetLastBoomDistanceM();
+            return Result;
+        };
+
+        const FVector Starts[] = {
+            FVector(-1.2, 0., 1.0), FVector(-0.43, 0., 1.0), FVector(0., 0., 1.0),
+            FVector(0.43, 0., 1.0), FVector(-1.2, 0., 1.25), FVector(1.2, 0., 1.25)};
+        const TPair<float, float> Turns[] = {
+            TPair<float, float>(0.f, PI), TPair<float, float>(PI, 0.f),
+            TPair<float, float>(PI * .5f, -PI * .5f), TPair<float, float>(-PI * .5f, PI * .5f)};
+
+        FTurnSample Sample;
+        FTurnSample FirstClip;
+        bool bFoundFeedbackFixture = false;
+        bool bFoundAnyClip = false;
+        int32 Fixture = INDEX_NONE;
+        for (int32 StartIndex = 0; StartIndex < UE_ARRAY_COUNT(Starts) && !bFoundFeedbackFixture; ++StartIndex)
+        {
+            for (const TPair<float, float>& Turn : Turns)
+            {
+                const FTurnSample Candidate = RunTurn(Starts[StartIndex], Turn);
+                if (Candidate.bSawFinalClip)
+                {
+                    if (!bFoundAnyClip)
+                    {
+                        FirstClip = Candidate;
+                        bFoundAnyClip = true;
+                    }
+                    if (Candidate.PreFeedbackTargetM > Candidate.ClipBoomM + 0.005f)
+                    {
+                        Sample = Candidate;
+                        Fixture = StartIndex;
+                        bFoundFeedbackFixture = true;
+                        break;
+                    }
+                }
+            }
+        }
+        if (!bFoundFeedbackFixture && bFoundAnyClip)
+            Sample = FirstClip;
+
+        TestTrue(FString::Printf(TEXT("%d Hz turn exercises the final spring clip"), Hz), Sample.bSawFinalClip);
+        TestTrue(FString::Printf(TEXT("%d Hz fixture exposes a target that needs clipping"), Hz), bFoundFeedbackFixture);
+        TestTrue(FString::Printf(TEXT("%d Hz clip frame feeds the safe length back immediately"), Hz), Sample.FeedbackTargetM <= Sample.ClipBoomM + 0.001f);
+        TestTrue(FString::Printf(TEXT("%d Hz final clip records the next target"), Hz), Sample.bSawNextTarget);
+        TestTrue(FString::Printf(TEXT("%d Hz final clip is fed back before release"), Hz), Sample.NextTargetM <= Sample.ClipBoomM + 0.005f);
+        TestTrue(FString::Printf(TEXT("%d Hz camera does not spring back into the clipped surface"), Hz), Sample.NextBoomM <= Sample.ClipBoomM + 0.005f);
+        AddInfo(FString::Printf(TEXT("ASH_CAMERA_CLIP_FEEDBACK hz=%d fixture=%d clip_correction_m=%.4f pre_target_m=%.4f clip_boom_m=%.4f feedback_target_m=%.4f next_target_m=%.4f next_boom_m=%.4f max_drop_m=%.4f min_boom_m=%.4f boom_m=%.4f"),
+            Hz, Fixture, Sample.ClipCorrectionM, Sample.PreFeedbackTargetM, Sample.ClipBoomM,
+            Sample.FeedbackTargetM, Sample.NextTargetM, Sample.NextBoomM, Sample.MaxDropM, Sample.MinBoomM, Sample.EndBoomM));
+    }
+    return true;
+}
 #endif

@@ -1,0 +1,7 @@
+# Name, eye X/Y/Z, target X/Y/Z in UE cm, horizontal FOV in degrees. Doors closed.
+chapel-portal,886,-1675,181,1284,-1650,207,58
+chapel-arris,1084,-1610,191,1278,-1558,194,46
+chapel-iron,1160,-1672,174,1317,-1670,170,46
+gatehouse-oak,38,-207,145,8,-30,132,57
+gatehouse-rivets,-36,-142,141,-27,-31,171,41
+gatehouse-bolt,-67,176,150,34,-17,125,49

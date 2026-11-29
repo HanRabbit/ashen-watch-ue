@@ -1,0 +1,34 @@
+{
+  "trace_run": {
+    "wall_peak_ms": 69.155,
+    "LumenSceneUpdate_recorded_ms": 39.76,
+    "volumetric_fog_longest_label_ms": 1.76
+  },
+  "trace_second": {
+    "wall_peak_ms": 126.231,
+    "gpu_peak_ms": 125.069,
+    "RenderVirtualShadowMaps_recorded_ms": 88.72,
+    "volumetric_fog_longest_label_ms": 1.52,
+    "exit": "route completed. Trace-enabled shutdown faulted after Game engine shut down."
+  },
+  "resolution_bias_probe": {
+    "probe-ref": {
+      "samples": 519,
+      "max_ms": 109.856,
+      "p99_ms": 34.319,
+      "over50": 1
+    },
+    "probe-shadow-a": {
+      "samples": 519,
+      "max_ms": 300.254,
+      "p99_ms": 34.119,
+      "over50": 4
+    },
+    "probe-shadow-b": {
+      "samples": 529,
+      "max_ms": 39.004,
+      "p99_ms": 34.813,
+      "over50": 0
+    }
+  }
+}

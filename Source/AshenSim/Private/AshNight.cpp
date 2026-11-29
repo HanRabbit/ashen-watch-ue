@@ -146,7 +146,12 @@ FFastForwardStatus FastForwardStatus(const FDayState& State)
 			*FormatNightClock(Remain - State.Hearth.Burn));
 		return Status;
 	}
-	if (State.SafeT < HearthFastForwardSafeSecs)
+	if (State.UsesHearthHold() && State.SafeT <= 0.)
+	{
+		Status.Reason = TEXT("炉边不安全，先避开巡影");
+		return Status;
+	}
+	if (!State.UsesHearthHold() && State.SafeT < HearthFastForwardSafeSecs)
 	{
 		Status.Reason = FString::Printf(
 			TEXT("需在炉火旁安全停留 10 秒（已 %d 秒）"),

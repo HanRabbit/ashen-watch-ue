@@ -1,0 +1,152 @@
+ASHEN WATCH — FIELD RECORDINGS & FOLEY
+
+All performances below: CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/
+Downloaded from the public HQ renditions on Freesound. Game edits: excerpts, EQ, gain, channel layout, fades and loop overlaps. No affiliation or endorsement implied.
+
+ahamirikia — Pouring water into a glass
+https://freesound.org/s/710550/
+Game: SFX_Pour
+
+AkiYaSuShi — chain
+https://freesound.org/s/830322/
+Game: SFX_WindChain_Rattle
+
+Andreas.Mustola — 0005_Crystal Lamp with Swing Front.wav
+https://freesound.org/s/84526/
+Game: SFX_LanternRaise, SFX_LanternLower
+
+Artistic_Dragonborn — Keys Clinking and Jingling
+https://freesound.org/s/831456/
+Game: SFX_Pickup
+
+Artmasterrich — Male_Slow_Breathing_01
+https://freesound.org/s/345459/
+Game: SFX_GreyAlert, AMB_GreyDrone
+
+DDT197 — Bolt lock.WAV
+https://freesound.org/s/445774/
+Game: SFX_Bolt
+
+deleted_user_2104797 — Body fall 1.wav
+https://freesound.org/s/325270/
+Game: SFX_WraithStrike
+
+Fission9 — Hiking Boot Footsteps on Stone
+https://freesound.org/s/521590/
+Game: SFX_Footstep_Stone_01, SFX_Footstep_Stone_02, SFX_Footstep_Stone_03
+
+Flem0527 — Knocking on Wood Door (1)
+https://freesound.org/s/629987/
+Game: SFX_Bang
+
+giddster — Eating crispbread
+https://freesound.org/s/805674/
+Game: SFX_Eat
+
+gropkcor — St Mullion Church Door Internal Shut_sel.wav
+https://freesound.org/s/392240/
+Game: SFX_DoorClose
+
+Julien_Matthey — JM_TOOLS_Hammer 01 - Nail in Wood - In a Room.wav
+https://freesound.org/s/118341/
+Game: SFX_Repair
+
+kyles — room tone quiet low ceiling cellar unfinished basement drips and light water pipe hiss +some concrete shoe grit.flac
+https://freesound.org/s/454170/
+Game: AMB_Cellar
+
+LampEight — Door Open Close Heavy Wooden Medium Creak Seal Theatre
+https://freesound.org/s/402464/
+Game: SFX_Door
+
+marythewitch — female sharp inhale sounds
+https://freesound.org/s/535243/
+Game: SFX_GreyWindup
+
+melle_teich — Tearing pieces of wood
+https://freesound.org/s/628398/
+Game: SFX_DoorBurst
+
+MrFossy — Voice_AdultMale_PainGrunts_09.wav
+https://freesound.org/s/547209/
+Game: SFX_Hurt
+
+Mrthenoronha — Iron Hits.wav
+https://freesound.org/s/371353/
+Game: SFX_Ring, SFX_WindChain_Hook
+
+Mxsmanic — Largest bell ringing at Notre Dame de Paris Cathedral
+https://freesound.org/s/139110/
+Game: SFX_DuskWarn, SFX_Bell
+
+newagesoup — Mouth-swoosh-01.wav
+https://freesound.org/s/372520/
+Game: SFX_Recoil
+
+northern87 — Lid of chest hitting_northern87
+https://freesound.org/s/369988/
+Game: SFX_Chest
+
+Nox_Sound — Footsteps_Wood_Walk_Mono.wav
+https://freesound.org/s/543685/
+Game: SFX_Footstep_Wood_01, SFX_Footstep_Wood_02, SFX_Footstep_Wood_03
+
+Nox_Sound — Footsteps_Mountain_Boots_Mud_Mono.wav
+https://freesound.org/s/548384/
+Game: SFX_Footstep_Mud_01, SFX_Footstep_Mud_02, SFX_Footstep_Mud_03, SFX_Run_Mud_01, SFX_Run_Mud_02, SFX_Run_Mud_03
+
+Nox_Sound — Footsteps_Mountain_Boots_Rock_Run_Sequence_Mono.wav
+https://freesound.org/s/558471/
+Game: SFX_Run_Stone_01, SFX_Run_Stone_02, SFX_Run_Stone_03
+
+oldbean3 — crackling fire stereo.wav
+https://freesound.org/s/658872/
+Game: AMB_Fire
+
+peridactyloptrix — Slow wooden creaks x5
+https://freesound.org/s/218163/
+Game: SFX_WraithAlert
+
+RealSquink — Wooden Gate
+https://freesound.org/s/788015/
+Game: SFX_Gate, SFX_GateClose
+
+Reitanna — blowing out candle.wav
+https://freesound.org/s/242867/
+Game: SFX_Snuff
+
+rightaway — medium jacket ruffling running coat rubbing cloth.wav
+https://freesound.org/s/394026/
+Game: SFX_Cloth_01, SFX_Cloth_02
+
+SamsterBirdies — Heavy gusts of wind
+https://freesound.org/s/565140/
+Game: SFX_WindChain_Gust, AMB_Wind
+
+saturdaysoundguy — Shirt Whoosh 1.wav
+https://freesound.org/s/391448/
+Game: SFX_GreyStrike
+
+scalywhale — Match strike 03
+https://freesound.org/s/423811/
+Game: SFX_Light
+
+shelbyshark — RattlingLockedDoor.mp3
+https://freesound.org/s/444704/
+Game: SFX_Deny
+
+Tonmeister88 — AMB_Wind_Howling_empty Church close to window_48kHz.wav
+https://freesound.org/s/557380/
+Game: AMB_Chapel
+
+TRP — Thunder, single long rolling, distant, light rain, TORONTO, 2011.wav
+https://freesound.org/s/577315/
+Game: AMB_Tension
+
+VeronicaStratton — Metal Chain Dragging across Messy Floor.wav
+https://freesound.org/s/388489/
+Game: SFX_WraithWindup, AMB_WraithScrape
+
+Vrymaa — Footsteps Boots - Wood stairs, walk & run
+https://freesound.org/s/735343/
+Game: SFX_Run_Wood_01, SFX_Run_Wood_02, SFX_Run_Wood_03

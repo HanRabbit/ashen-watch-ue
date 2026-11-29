@@ -454,11 +454,30 @@ void DrawToast(FAshUIDraw& Draw, const FString& Message)
 void DrawPrompt(FAshUIDraw& Draw, AAshPlayPawn& Pawn, const FString& Prompt)
 {
     const float S = Draw.Scale();
-    if (Prompt.IsEmpty())
+    const auto& R=Pawn.DayState().Relief;
+    if (R.Hold!=Ashen::EWatchHold::None)
     {
+        using namespace Ashen;
+        const TCHAR* Label=TEXT(""); double Fraction=0.;
+        switch (R.Hold)
+        {
+        case EWatchHold::North: case EWatchHold::East: Label=R.Hold==EWatchHold::North ? TEXT("向北岗发信") : TEXT("向东岗发信"); Fraction=R.Beam/BeamSeconds; break;
+        case EWatchHold::Hatch: Label=TEXT("静听三叩 · 接取名册"); Fraction=R.Listen/ListenSeconds; break;
+        case EWatchHold::Bind: Label=TEXT("扎紧名册"); Fraction=R.Binding/BindSeconds; break;
+        case EWatchHold::Hearth: Label=TEXT("守炉至晨曦"); Fraction=R.HearthHold/HearthHoldSeconds; break;
+        default: break;
+        }
+        const FString Key=Pawn.MouseOnly()?TEXT("右键"):Pawn.BindingName(5);
+        const FString Words=FString::Printf(TEXT("长按　%s　%d%%"),Label,FMath::FloorToInt(FMath::Clamp(Fraction,0.,1.)*100.));
+        const float K=Draw.KeyBadgeSize(Key,27*S).X, W=Draw.Measure(Words,1.f).X+K+46*S, X=(Draw.Width()-W)*.5f, Y=Draw.Height()*.65f;
+        const float H=FMath::Max(42*S,Draw.LineHeight(1.f)+16*S);
+        Draw.Ink(X,Y,W,H,.94f,false); Draw.KeyBadge(Key,X+13*S,Y+(H-25*S)*.5f,27*S);
+        Draw.Text(Words,X+K+23*S,Y+(H-Draw.LineHeight(1.f))*.5f,AshUIStyle::Text,1.f);
+        Draw.Rect(AshUIStyle::Line,X,Y+H,W,3*S);
+        Draw.Rect(AshUIStyle::Amber,X,Y+H,W*float(FMath::Clamp(Fraction,0.,1.)),3*S);
         return;
     }
-
+    if (Prompt.IsEmpty()) return;
     const Ashen::FDayState& Day = Pawn.DayState();
     const Ashen::FWalker& Pose = Pawn.Pose();
     const double PawnYaw = FMath::DegreesToRadians(Pawn.GetActorRotation().Yaw + 90.0);
@@ -1026,8 +1045,8 @@ void DrawBoardOverlay(FAshUIDraw &D, const Ashen::FDayState &Day, const AAshPlay
     {
         Titles[0]=TEXT("北垛传灯"); Titles[1]=TEXT("封门接册"); Titles[2]=TEXT("鸣钟放行");
         Periods[0]=TEXT("二层 · 城墙"); Periods[1]=TEXT("地下 · 门房"); Periods[2]=TEXT("门外 · 钟架");
-        Copy[0]=TEXT("西步道火盆借火，去北垛站稳举灯。先向正北，再转向正东。先接通可领备用油。");
-        Copy[1]=TEXT("地下封门前熄灯，听足三叩后回叩接册。步行送回门房值簿；先送达领热食。");
+        Copy[0]=TEXT("西步道火盆借火，去北垛长按交互键发信。先向正北，再转向正东。先接通可领备用油。");
+        Copy[1]=TEXT("地下封门前熄灯，长按交互键，听足三叩接册。步行送回门房值簿；先送达领热食。");
         Copy[2]=TEXT("回灯和名册缺一不可。齐备即可敲钟，不必等晨曦；若天亮，仍可补办。");
         Status[0]=Day.Relief.Signal==3 ? TEXT("已接通") : (Day.Relief.Signal>0 ? TEXT("已取火") : TEXT("未取火"));
         Status[1]=Day.Relief.Ledger==3 ? TEXT("已登记") : (Day.Relief.Ledger==2 ? TEXT("护送中") : TEXT("待接应"));
@@ -1055,12 +1074,12 @@ void DrawBoardOverlay(FAshUIDraw &D, const Ashen::FDayState &Day, const AAshPlay
         FString::Printf(TEXT("门房可做热食、补油（每份平提 %s）。床铺可休息到黄昏，壁炉可等到入夜。"),
                         *FormatClock(Ashen::WickSeconds(Ashen::LanternOilPerUnit, Day.Difficulty))),
         TEXT("在外久留会冻伤，门房炉火可回暖。祭台、侧廊火盆各耗 1 油；火盆和修好的壁灯点亮时可避鬼。"),
-        TEXT("可自然等到天亮。带回钟舌、炉火足以撑到天亮、在炉边安全停留 10 秒，即可在壁炉快进。柴堆可添木。")};
+        TEXT("可自然等到天亮。带回钟舌、炉火足以撑到天亮、安全时面向壁炉长按交互键即可快进。柴堆可添木。")};
     if (Relief)
     {
         Notes[0]=TEXT("两条哨线可以交换次序。次日黄昏已经留档，失手不用重走第一夜。");
-        Notes[1]=TEXT("听见一叩便记住一叩。若鬼影逼近，可先举灯逼退，再熄灯继续听。");
-        Notes[2]=TEXT("束带被扯松时不必丢册：先躲开，再停稳两秒扎紧。北垛站灯可临时续芯。");
+        Notes[1]=TEXT("熄灯后长按交互键听三叩。松手或遭袭会中断；先避开鬼影，再从第一叩听起。");
+        Notes[2]=TEXT("束带被扯松时不必丢册：先躲开，再长按交互键扎紧。北垛站灯可临时续芯。");
     }
     Row += 38 * S;
     for (const FString &Note : Notes)

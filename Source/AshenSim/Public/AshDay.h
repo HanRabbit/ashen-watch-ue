@@ -144,6 +144,7 @@ struct FDayEvent
 	EDayEventKind Kind = EDayEventKind::Toast;
 	FString Id;
 	FString Text;
+	EDoorId DoorSource = EDoorId::None; // presentation anchor; not an AI noise
 };
 
 /** A noise generated after the frame's doors/chest/sprint resolution. */
@@ -264,6 +265,8 @@ struct FDayState
 	/** Wind-chain state owned by AshWindChain.h/.cpp. */
 	FWindChain WindChain;
 	FReliefWatch Relief;
+	bool bPlayableHoldInput = false; // transient; historical browser replays have no held-use channel
+	bool UsesHearthHold() const { return bPlayableHoldInput || Relief.Chapter != EReliefChapter::Legacy; }
 
 	ERepairId OpenRepair = ERepairId::None;
 

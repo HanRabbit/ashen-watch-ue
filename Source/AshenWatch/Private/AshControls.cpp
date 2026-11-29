@@ -3,6 +3,8 @@
 #include "Misc/ConfigCacheIni.h"
 #include "Misc/CoreDelegates.h"
 #include "HAL/IConsoleManager.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "HAL/FileManager.h"
 #include "GameFramework/PlayerController.h"
 #include "Components/InputComponent.h"
@@ -80,6 +82,33 @@ void AAshPlayPawn::WritePreferences()
         !IFileManager::Get().Move(*SettingsPath, *Temp, true))
         UE_LOG(LogTemp, Warning, TEXT("AshWatch could not write preferences: %s"), *SettingsPath);
 }
+#if PLATFORM_MAC
+void AAshPlayPawn::UpdateFogBudget(APlayerController& PC, float DeltaSeconds)
+{
+    if (Quality != 2 || GIsEditor)
+        return;
+    FogBudgetCheckSeconds -= DeltaSeconds;
+    if (FogBudgetCheckSeconds > 0.f)
+        return;
+    FogBudgetCheckSeconds = .5f;
+    int Width = 0, Height = 0;
+    PC.GetViewportSize(Width, Height);
+    if (Width <= 0 || Height <= 0)
+        return;
+    static auto* Grid = IConsoleManager::Get().FindConsoleVariable(TEXT("r.VolumetricFog.GridPixelSize"));
+    static auto* Percent = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"));
+    if (!Grid || !Percent || (Grid->GetFlags() & ECVF_SetByMask) > ECVF_SetByScalability)
+        return;
+    // Budget the fog by the number of internally rendered pixels. At native 720p
+    // and 1080p the resulting volume is 128 x 72 columns in both cases.
+    const float Scale = FMath::Clamp(Percent->GetFloat() * .01f, .5f, 1.f);
+    const float Columns = FMath::Sqrt(float(Width) * Height / (1280.f * 720.f)) * Scale;
+    const int32 PixelSize = FMath::Clamp(FMath::CeilToInt(10.f * Columns), 10, 32);
+    if (Grid->GetInt() != PixelSize)
+        Grid->Set(PixelSize, ECVF_SetByScalability);
+}
+#endif
+
 void AAshPlayPawn::ApplyPreferences(bool ChangeQuality)
 {
     Camera->PostProcessSettings.bOverride_AutoExposureBias = true;
@@ -92,7 +121,11 @@ void AAshPlayPawn::ApplyPreferences(bool ChangeQuality)
         IsRayTracingAllowed() && GRHISupportsInlineRayTracing)
     {
         static IConsoleVariable* const Rt = IConsoleManager::Get().FindConsoleVariable(TEXT("r.RayTracing.Enable"));
-        const int32 Desired = Quality == 2 ? 1 : 0;
+        // Streaming/building Metal BLAS for the whole yard just to shade two lamp shadows
+        // creates long tail frames. Keep the cinematic surfaces, software Lumen and VSM
+        // unchanged in normal play. Hardware shadows/global Lumen remain an explicit launch choice.
+        static const bool RequestHardware = FParse::Param(FCommandLine::Get(), TEXT("AshHardwareShadows"));
+        const int32 Desired = Quality == 2 && RequestHardware ? 1 : 0;
         if (Rt && Rt->GetInt() != Desired && (Rt->GetFlags() & ECVF_SetByMask) <= ECVF_SetByCode)
             Rt->Set(Desired, ECVF_SetByCode);
     }
@@ -181,6 +214,7 @@ void AAshPlayPawn::ChangePage(FString P)
     Selection = Page == TEXT("WatchOath") ? int32(PendingDifficulty) : 0;
     Rebind = INDEX_NONE;
     RightSince = -1;
+    bMouseHoldingTask = false;
     bIgnoreHeld = true;
     bSprintLock = false;
     Queued.Reset();
@@ -533,7 +567,10 @@ void AAshPlayPawn::KeyDown(FKey K)
     else if (K == Binds[7])
         Queued.Add(Ashen::ERunAction::Eat);
     else if (K == EKeys::RightMouseButton)
+    {
         RightSince = FPlatformTime::Seconds();
+        bMouseHoldingTask = bMouseOnly && Ashen::WatchHoldAt(Day,Walker,Yaw)!=Ashen::EWatchHold::None;
+    }
     else if (bMouseOnly && (K == EKeys::MouseScrollUp || K == EKeys::MouseScrollDown))
         bSprintLock = K == EKeys::MouseScrollUp;
 }
@@ -541,8 +578,9 @@ void AAshPlayPawn::KeyUp(FKey K)
 {
     if (K == EKeys::RightMouseButton)
     {
-        if (bMouseOnly && !Day.IsUiPaused() && RightSince >= 0 && FPlatformTime::Seconds() - RightSince < .25)
+        if (bMouseOnly && !bMouseHoldingTask && !Day.IsUiPaused() && RightSince >= 0 && FPlatformTime::Seconds() - RightSince < .25)
             Queued.Add(Ashen::ERunAction::Use);
         RightSince = -1;
+        bMouseHoldingTask=false;
     }
 }

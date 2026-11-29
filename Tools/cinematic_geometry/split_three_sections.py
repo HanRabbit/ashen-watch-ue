@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Create alpha-section GLB subsets for ThreePlayable's oversized meshes.
 
-This is an offline, deterministic tool. It retains every authored vertex
-attribute and triangle index from the selected source primitives by referencing
-the original accessors/bufferViews verbatim. Only placeholder glTF materials are
-emitted; UE rebinds the imported slots to the original ThreeOriginal MIs.
+This is an offline, deterministic tool. It retains the authored vertex
+attributes and triangle indices, except for the placement of the three chapel
+candlestick primitives. Only placeholder glTF materials are emitted; UE
+rebinds the imported slots to the original ThreeOriginal MIs.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import struct
@@ -19,6 +20,7 @@ SOURCE = PROJECT / "SourceArt/three"
 OUT = PROJECT / "Saved/CinematicGeometry/sections"
 MANIFEST = PROJECT / "Saved/CinematicGeometry/sections.json"
 TARGET_ROOT = "/Game/ThreePlayable/Scene/Nanite"
+CHAPEL_FURNITURE_OUT = PROJECT / "Saved/ChapelPropContact"
 
 LAYERS = {
     "architecture": {
@@ -145,7 +147,43 @@ def union_bounds(records: list[dict[str, Any]]) -> dict[str, list[float] | None]
     }
 
 
-def split_layer(layer: str, spec: dict[str, Any]) -> dict[str, Any]:
+def seat_chapel_candles(doc: dict[str, Any], binary: bytes) -> bytearray:
+    # The original cluster is outside the chapel and has no support. Place all
+    # three bases, wax and flame islands together on the free north end of the
+    # altar, away from the chest. glTF axes are UE (X,Z,Y) in metres.
+    delta = (11.05, -0.001, -8.38)
+    expected_counts = {"furniture_27": 34185, "furniture_28": 264, "furniture_29": 702}
+    primitives = doc["meshes"][0]["primitives"]
+    selected = {
+        doc["materials"][p["material"]]["name"]: p["attributes"]["POSITION"]
+        for p in primitives if doc["materials"][p["material"]]["name"] in expected_counts
+    }
+    require(selected.keys() == expected_counts.keys(), "Chapel candle material slots drifted")
+    result = bytearray(binary)
+    for name, index in selected.items():
+        require(sum(p["attributes"]["POSITION"] == index for p in primitives) == 1,
+                f"{name}: position accessor is shared")
+        a = doc["accessors"][index]
+        view = doc["bufferViews"][a["bufferView"]]
+        require(a["componentType"] == 5126 and a["type"] == "VEC3" and "sparse" not in a
+                and a["count"] == expected_counts[name] and view["buffer"] == 0
+                and view.get("byteStride", 12) == 12 and a.get("byteOffset", 0) == 0
+                and view["byteLength"] == 12 * a["count"]
+                and sum(acc.get("bufferView") == a["bufferView"] for acc in doc["accessors"]) == 1,
+                f"{name}: unexpected chapel candle accessor layout")
+        start = view.get("byteOffset", 0)
+        for offset in range(start, start + view["byteLength"], 12):
+            x, y, z = struct.unpack_from("<3f", result, offset)
+            require(17.99 <= x <= 18.61 and 1.54 <= y <= 2.04 and -9.11 <= z <= -8.89,
+                    f"{name}: position outside the original chapel candle bounds")
+            struct.pack_into("<3f", result, offset, x + delta[0], y + delta[1], z + delta[2])
+        for key in ("min", "max"):
+            a[key] = [struct.unpack("<f", struct.pack("<f", value + step))[0]
+                      for value, step in zip(a[key], delta)]
+    return result
+
+
+def split_layer(layer: str, spec: dict[str, Any], out: Path = OUT) -> dict[str, Any]:
     source_path = SOURCE / spec["glb"]
     doc, binary, raw = read_glb(source_path)
     require(len(doc.get("meshes", [])) == 1, f"{layer}: expected one source mesh")
@@ -154,6 +192,8 @@ def split_layer(layer: str, spec: dict[str, Any]) -> dict[str, Any]:
     require(node.get("mesh") == 0 and not node.get("children"), f"{layer}: unexpected node hierarchy")
     require(not any(k in node for k in ("matrix", "translation", "rotation", "scale")), f"{layer}: source node must remain untransformed")
     require(node.get("name") == spec["node"], f"{layer}: source node name drift {node.get('name')}")
+    if layer == "furniture":
+        binary = seat_chapel_candles(doc, binary)
 
     primitives = doc["meshes"][0]["primitives"]
     materials = doc.get("materials", [])
@@ -218,7 +258,7 @@ def split_layer(layer: str, spec: dict[str, Any]) -> dict[str, Any]:
         "bufferViews": doc["bufferViews"],
         "buffers": doc["buffers"],
     }
-    output_path = OUT / f"{layer}.sections.glb"
+    output_path = out / f"{layer}.sections.glb"
     write_glb(output_path, out_doc, binary)
     return {
         "layer": layer,
@@ -236,13 +276,22 @@ def split_layer(layer: str, spec: dict[str, Any]) -> dict[str, Any]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--chapel-candles-only", action="store_true",
+                        help="Prepare only the furniture GLB for the targeted chapel import")
+    if parser.parse_args().chapel_candles_only:
+        record = split_layer("furniture", LAYERS["furniture"], CHAPEL_FURNITURE_OUT)
+        report = CHAPEL_FURNITURE_OUT / "furniture.json"
+        report.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+        print(f"ASH_CHAPEL_FURNITURE_READY {report}")
+        return
     OUT.mkdir(parents=True, exist_ok=True)
     records = [split_layer(layer, spec) for layer, spec in LAYERS.items()]
     payload = {
         "version": 1,
         "well_untouched": True,
         "maps_untouched": ["/Game/Maps/ThreeOriginal", "/Game/Maps/ThreePlayable", "/Game/Maps/Blockout"],
-        "note": "Primitive accessors are copied by reference; no UV/normal/color/index data is rewritten.",
+        "note": "Only chapel candle positions are rewritten; UV/normal/color/index data is unchanged.",
         "layers": records,
     }
     MANIFEST.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

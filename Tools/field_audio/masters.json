@@ -1,0 +1,292 @@
+{
+  "AMB_Cellar": {
+    "sha256": "ee50843eec808296092bfe0822739370e14c0a9b0345716ffb50981f77557c46",
+    "frames": 1171200,
+    "channels": 2
+  },
+  "AMB_Chapel": {
+    "sha256": "1e8c339cf77277dbfd07e1742c4ac11f1d50cf2dc6dbe41e7973f30efa66ceef",
+    "frames": 1564320,
+    "channels": 2
+  },
+  "AMB_Fire": {
+    "sha256": "e39756c8a978367845f04618131216e03fdc48dd92bf88c1d15157f924706f05",
+    "frames": 799200,
+    "channels": 1
+  },
+  "AMB_GreyDrone": {
+    "sha256": "069500caa705edee1526c3dd6aaa667ab1ee8c775b408584c28cc7a1a8a18dc4",
+    "frames": 436560,
+    "channels": 1
+  },
+  "AMB_Tension": {
+    "sha256": "b968ce385ee4bfaccd7321a1e9f48352bc5bd1523d9e10e895a7bdceb2f3b2e7",
+    "frames": 1346400,
+    "channels": 2
+  },
+  "AMB_Wind": {
+    "sha256": "0eb5947c4c37f2442ec87f1d4c49acfc7d929cf8babc32d425605ed167cb7d33",
+    "frames": 1526400,
+    "channels": 2
+  },
+  "AMB_WraithScrape": {
+    "sha256": "4d2674606ce8f877cd4fab99fc5abec145f9ab133e09a2d1054d7984e15e7e4e",
+    "frames": 1004640,
+    "channels": 1
+  },
+  "SFX_Bang": {
+    "sha256": "e758aa23704808338a80520bceaf3a5d0db630eeddea908f5e689e4d2e61f94a",
+    "frames": 30240,
+    "channels": 1
+  },
+  "SFX_Bell": {
+    "sha256": "a4ea4086bd506d955b17fb3e8f5a6d849a22952c57c45f186de8cf1b0233deab",
+    "frames": 424320,
+    "channels": 1
+  },
+  "SFX_Bolt": {
+    "sha256": "8189af7dd89f8036d81388818292a22876877d8a4866e0009a329c4367779378",
+    "frames": 25920,
+    "channels": 1
+  },
+  "SFX_Chest": {
+    "sha256": "2e20df5c5fe539e249129aa9c747255cfb1141eac1622701f019e7ab39879b44",
+    "frames": 33600,
+    "channels": 1
+  },
+  "SFX_Cloth_01": {
+    "sha256": "6a35e535629965abb11d3d1e9e77da275bb27e856188bdd22c24c31bf6e41a94",
+    "frames": 26880,
+    "channels": 1
+  },
+  "SFX_Cloth_02": {
+    "sha256": "13d4a706031b1c1fd02014203e1beb4ef66fabc208664d9e171e7e838d9bb1f0",
+    "frames": 22560,
+    "channels": 1
+  },
+  "SFX_Deny": {
+    "sha256": "e11669474409f210294d2bff5c4d39566404447dfe9e6ef4aefb98778ec05105",
+    "frames": 23040,
+    "channels": 1
+  },
+  "SFX_Door": {
+    "sha256": "5c6d9d4e35f9cdb0bc0faf0b7a2ae6b6ca54bb79ab92e7d9c6487e8b690496d6",
+    "frames": 69600,
+    "channels": 1
+  },
+  "SFX_DoorBurst": {
+    "sha256": "fc7bc6926d62bcda70d8f2bbe24e6752e7f4be50fe9bc3681829d72b9210a454",
+    "frames": 40800,
+    "channels": 1
+  },
+  "SFX_DoorClose": {
+    "sha256": "525b51494896851bd7e244f0dc3c4e34bb7cdfc0736f89aa4f93ddacd6806d62",
+    "frames": 44160,
+    "channels": 1
+  },
+  "SFX_DuskWarn": {
+    "sha256": "965398cd8c5334630ce9af56d195c99ab567a6324a245b8836e9b55818980dd0",
+    "frames": 134400,
+    "channels": 1
+  },
+  "SFX_Eat": {
+    "sha256": "19b49aa7aac0f56e4ce01f0224dac4ab475d2e8f3826e312b7a83932eb4c284a",
+    "frames": 70080,
+    "channels": 1
+  },
+  "SFX_Footstep_Mud_01": {
+    "sha256": "4c000a8297c1f13a25220942e8bbe3af645fc39528c6634f125339d0b92a6f7d",
+    "frames": 27360,
+    "channels": 1
+  },
+  "SFX_Footstep_Mud_02": {
+    "sha256": "e733a333e270f430f4a428bf282d33d6bd363dffd81eab6c7a2047f748bb5218",
+    "frames": 29760,
+    "channels": 1
+  },
+  "SFX_Footstep_Mud_03": {
+    "sha256": "c08d7d96f9411dff09e9e2d76448300103584f53bb560c846645705d22810ea8",
+    "frames": 29760,
+    "channels": 1
+  },
+  "SFX_Footstep_Stone_01": {
+    "sha256": "a52acc7ec2178be4600d6dc819545ab2757a5715829cc36aab8a95d859698c29",
+    "frames": 18240,
+    "channels": 1
+  },
+  "SFX_Footstep_Stone_02": {
+    "sha256": "c3976ed3cbfad3528284f4732e2922983da3174bc11b50a54ab2dbe96c1d3b7d",
+    "frames": 18720,
+    "channels": 1
+  },
+  "SFX_Footstep_Stone_03": {
+    "sha256": "f92cafe87b2c8f81c0026e38b88cf6bdff0bfd04b39beb52d9882c08a647913e",
+    "frames": 18720,
+    "channels": 1
+  },
+  "SFX_Footstep_Wood_01": {
+    "sha256": "dfe90d7008d8c73175b1b2983f0404d844b6ec1fa0030f7c091a105190c2ced3",
+    "frames": 21600,
+    "channels": 1
+  },
+  "SFX_Footstep_Wood_02": {
+    "sha256": "0dbbed5246c743b30f0cfd1146901bda371971323b8e4ee0983b6e3265cf18df",
+    "frames": 24000,
+    "channels": 1
+  },
+  "SFX_Footstep_Wood_03": {
+    "sha256": "8a2991be1f7ae03af9d8292b8c645e1ada315fe23b438709980b20a24f185a3a",
+    "frames": 24480,
+    "channels": 1
+  },
+  "SFX_Gate": {
+    "sha256": "6f87a40d0c4f38ac00ee08ef595345f56bfd14e9b91564c7417e05b4fcfc0f95",
+    "frames": 33600,
+    "channels": 1
+  },
+  "SFX_GateClose": {
+    "sha256": "857c394c22f312a799455d76d8d6aa78c490d19968ee3fa7d57ea8b7be4a030a",
+    "frames": 32160,
+    "channels": 1
+  },
+  "SFX_GreyAlert": {
+    "sha256": "9c1aef7567d4d6d41c1cb1f8578fec543ade4b1f15c447c34a87c086b032e99c",
+    "frames": 36000,
+    "channels": 1
+  },
+  "SFX_GreyStrike": {
+    "sha256": "95cac55ed9c3ecfc51b7ba7eff7e9312472e65f9a24fc80b2c5a10ad80e55b1a",
+    "frames": 24480,
+    "channels": 1
+  },
+  "SFX_GreyWindup": {
+    "sha256": "35488c9380bb0925b99efa6f4fd405be2f5969ef96b58b865de91e7967f2801a",
+    "frames": 32640,
+    "channels": 1
+  },
+  "SFX_Hurt": {
+    "sha256": "59869af6b987e98291b6632152bffafa647c28c7029aae35a76a2138dd7a84a4",
+    "frames": 15120,
+    "channels": 1
+  },
+  "SFX_LanternLower": {
+    "sha256": "bd6b6e3d54feb0b0478bf77d8bc03cb362f9dcd1f32663c049eedf55f14ace6f",
+    "frames": 21600,
+    "channels": 1
+  },
+  "SFX_LanternRaise": {
+    "sha256": "a37f10670b031fa824b83e2fc6668b06a90b9b2c96b90551464bd7f031082c93",
+    "frames": 17760,
+    "channels": 1
+  },
+  "SFX_Light": {
+    "sha256": "420fd71ab5542430c215b850ed758484fc282427d4add4c61d47e541a26d7f97",
+    "frames": 59520,
+    "channels": 1
+  },
+  "SFX_Pickup": {
+    "sha256": "96d0667e577c7033fd2a2e3ac618f5371e4f34f7d37097021e2e1401b111a1f6",
+    "frames": 35040,
+    "channels": 1
+  },
+  "SFX_Pour": {
+    "sha256": "ebce2a29779aa95062b147c839e92c7d264659f49f88dea4d2b70dbcf821fa18",
+    "frames": 115200,
+    "channels": 1
+  },
+  "SFX_Recoil": {
+    "sha256": "dfc7d982a6689bc01b1d06f9902b605357520a5a7cca68f56870da55e9ed964f",
+    "frames": 54240,
+    "channels": 1
+  },
+  "SFX_Repair": {
+    "sha256": "0a526e5efb00daee49fa0d6d62d9d2fd9235e302886fe8d3ff771e0153b36134",
+    "frames": 45600,
+    "channels": 1
+  },
+  "SFX_Ring": {
+    "sha256": "451f224207ba9f7e675eaf6a462aab849b57f7272a2d08e6801c3d25c2a923e9",
+    "frames": 27360,
+    "channels": 1
+  },
+  "SFX_Run_Mud_01": {
+    "sha256": "f7d7197ca9ca5dc486ed13d032919f5efd3f37b9c719f0633ea87462a5103e96",
+    "frames": 23520,
+    "channels": 1
+  },
+  "SFX_Run_Mud_02": {
+    "sha256": "6c2f53c1464681044451fe9f599bd84fe914466472ed2d7a7d59a62d8d481c2d",
+    "frames": 23040,
+    "channels": 1
+  },
+  "SFX_Run_Mud_03": {
+    "sha256": "2ea14a2e3dd260e6224c8c5bf3f21f50523312fa9031c055537b2389d3f85f57",
+    "frames": 27360,
+    "channels": 1
+  },
+  "SFX_Run_Stone_01": {
+    "sha256": "144c0d8164c960a5939504476f2b81d5102fa56dbccf22374f72cd9735c9d873",
+    "frames": 16800,
+    "channels": 1
+  },
+  "SFX_Run_Stone_02": {
+    "sha256": "2efd6f75f2c8fe42ac0a3a34074b867d1199c7948d6e865c469a9498828b2a75",
+    "frames": 17280,
+    "channels": 1
+  },
+  "SFX_Run_Stone_03": {
+    "sha256": "f52de3b7ff7f015a002d3d96da27e97f334043b484d82ce0580eb003729f8e7d",
+    "frames": 15840,
+    "channels": 1
+  },
+  "SFX_Run_Wood_01": {
+    "sha256": "57b9fd6e71954ff74613621328b3fa437a93648ee758fefe2221d81e9b17fa1e",
+    "frames": 15360,
+    "channels": 1
+  },
+  "SFX_Run_Wood_02": {
+    "sha256": "7a3b81ce8dcecfa5634c04addecd38060400c8ccbb3de9aec0433fe8df7e72e4",
+    "frames": 17280,
+    "channels": 1
+  },
+  "SFX_Run_Wood_03": {
+    "sha256": "73f962d6b7f6899d0de195f41e0860f122e769ffb2deeb529c7472616f2c2c42",
+    "frames": 14400,
+    "channels": 1
+  },
+  "SFX_Snuff": {
+    "sha256": "07f004b86bb0277d3814fea8759a4a5f89e8ed72921972130c2170d7d69bd420",
+    "frames": 20160,
+    "channels": 1
+  },
+  "SFX_WindChain_Gust": {
+    "sha256": "fd9ff7530c4cd58cbdc9bec55b0deec8296110eaabffe815e4aef9a9b1d37e06",
+    "frames": 69600,
+    "channels": 1
+  },
+  "SFX_WindChain_Hook": {
+    "sha256": "538480adf8451aa1e16b74c8b3151ec69b8ff001cce13c8064370b25d4b6cc55",
+    "frames": 28800,
+    "channels": 1
+  },
+  "SFX_WindChain_Rattle": {
+    "sha256": "737b1a933023f41dced831ee7cb36c854dd28b09b64456227adb62936690ed59",
+    "frames": 38880,
+    "channels": 1
+  },
+  "SFX_WraithAlert": {
+    "sha256": "08166c934855209d08836389b8a73885b4ca1dfd7442674c913ed933a523ab65",
+    "frames": 47040,
+    "channels": 1
+  },
+  "SFX_WraithStrike": {
+    "sha256": "7e48670baca37f83d45e59c77c3c93793b7df25e2bce54c28854d5c1801621dc",
+    "frames": 34080,
+    "channels": 1
+  },
+  "SFX_WraithWindup": {
+    "sha256": "0044e944490b4c0497bfecfd1529cc3d37d296f48a283a100885d1a402088437",
+    "frames": 30240,
+    "channels": 1
+  }
+}

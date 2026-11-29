@@ -1,0 +1,40 @@
+{
+  "display_luma": "8-bit display-referred mean in an identical rectangle, not scene radiance",
+  "dust": {
+    "gate-backlit": {
+      "region": [
+        230,
+        175,
+        620,
+        510
+      ],
+      "off": 125.16,
+      "on": 139.73
+    },
+    "west-grazing": {
+      "region": [
+        595,
+        370,
+        785,
+        555
+      ],
+      "off": 33.11,
+      "on": 61.35
+    },
+    "court-control": {
+      "region": [
+        180,
+        90,
+        380,
+        240
+      ],
+      "off": 94.31,
+      "on": 94.28
+    }
+  },
+  "stage": {
+    "frames": 121,
+    "peak_particles": 43,
+    "min_toe_cm": 41.35
+  }
+}

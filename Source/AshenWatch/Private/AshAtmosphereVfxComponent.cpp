@@ -2,6 +2,7 @@
 
 #include "AshAtmosphereTypes.h"
 #include "AshGhost.h"
+#include "AshDay.h"
 #include "AshTripoShade.h"
 #include "Components/PointLightComponent.h"
 #include "AshNight.h"
@@ -123,8 +124,10 @@ void UAshAtmosphereVfxComponent::TickComponent(
 	UpdateChimneySmoke(Dt, Billboard);
 	UpdateMealSteam(Dt, Billboard);
 	UpdateLanternHalo(Billboard);
-	UpdateShadeParticles(Dt,Billboard);
-    UpdateWristTraces(Dt,Billboard);
+	UpdateGreyBodyAsh(Dt);
+	UpdateShadeCues(Dt);
+	UpdateShadeParticles(Dt, Billboard);
+	UpdateWristTraces(Dt, Billboard);
 }
 
 void UAshAtmosphereVfxComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -135,6 +138,8 @@ void UAshAtmosphereVfxComponent::EndPlay(const EEndPlayReason::Type EndPlayReaso
 	SideCards.Reset();
 	Embers.Reset();
 	for(auto& P:ShadePools)P.Reset();
+    if (GreyAshBody) GreyAshBody->DestroyComponent();
+    GreyAshBody = nullptr; GreyBodyAir = nullptr;
 	Super::EndPlay(EndPlayReason);
 }
 
@@ -177,11 +182,12 @@ void UAshAtmosphereVfxComponent::SetGhostReaction(
 		return;
 	}
 	FGhostReaction& Reaction = Ghosts[Index];
-	Reaction.Location = WorldLocation;
+	Reaction = FGhostReaction();
+	Reaction.Location = Reaction.SimAnchor = WorldLocation;
 	Reaction.Repel = bRepel ? FMath::Clamp(Strength, 0.0f, 1.0f) : 0.0f;
 	Reaction.Dissolve = bDissolve ? FMath::Clamp(Strength, 0.0f, 1.0f) : 0.0f;
 	Reaction.bValid = Reaction.Repel > 0.0f || Reaction.Dissolve > 0.0f;
-    Reaction.Beat=int32(bDissolve?Ashen::EGhostMode::Dissolve:Ashen::EGhostMode::Recoil);
+    Reaction.Beat = int32(bDissolve ? Ashen::EGhostMode::Dissolve : Ashen::EGhostMode::Recoil);
 }
 
 void UAshAtmosphereVfxComponent::ClearGhostReactions()
@@ -296,6 +302,7 @@ void UAshAtmosphereVfxComponent::BuildVisuals()
 	}
 
     BuildShadeParticles();
+    BuildGreyBodyAsh();
 	UMaterialInstanceDynamic* HaloCoreMid = MakeMaterial(TEXT("Glow_HaloCore"), GlowMaterialBase);
 	UMaterialInstanceDynamic* HaloWingMid = MakeMaterial(TEXT("Glow_HaloWing"), GlowMaterialBase);
 	if (UStaticMeshComponent* Core = CreatePlane(TEXT("AshLanternHaloCore"), HaloCoreMid ? HaloCoreMid : GlowMaterialBase))
@@ -424,16 +431,34 @@ void UAshAtmosphereVfxComponent::AutoSampleAshPlayPawn(const float DeltaSeconds)
 				Repel = Near * FacingBoost;
 			}
 		}
-		const int Cast=Ghost.Kind==Ashen::EGhostKind::Grey?0:1;
-        if(FVector::DistSquared2D(Chest,ToUe(Walker.X,Walker.Y,Walker.Z))>FMath::Square(2800.)) continue;
-        SetGhostReaction(Cast,Chest,Repel>0,Dissolve>0,FMath::Max(Repel,Dissolve));
-        auto& V=Ghosts[Cast];V.bValid=true;V.Beat=int32(Ghost.Mode);V.Forward=FVector(FMath::Sin(Ghost.Yaw),-FMath::Cos(Ghost.Yaw),0);
-        if(!LiveSkins[Cast].IsValid()){TInlineComponentArray<UAshTripoShade*> Skins(Pawn);for(auto* Skin:Skins)if(Skin->IsDarkShade()==bool(Cast))LiveSkins[Cast]=Skin;}
-        if(auto* Skin=LiveSkins[Cast].Get(); Skin && Skin->IsVisible()) {
-            V.bHands=Skin->HandAnchors(V.Hand[0],V.Hand[1]);
-            // The drifting robe may be high above the navigation anchor. Release ash
-            // from the posed chest, not an invisible body standing on the ground.
-            if (Cast==0) Skin->ChestAnchor(V.Location);
+        const int32 Cast = Ghost.Kind == Ashen::EGhostKind::Grey ? 0 : 1;
+        if (FVector::DistSquared2D(Chest, ToUe(Walker.X, Walker.Y, Walker.Z)) > FMath::Square(2800.))
+            continue;
+        SetGhostReaction(Cast, Chest, Repel > 0, Dissolve > 0, FMath::Max(Repel, Dissolve));
+        auto& V = Ghosts[Cast];
+        V.bValid = true;
+        V.Beat = int32(Ghost.Mode);
+        V.ModeSeconds = static_cast<float>(Ghost.T);
+        V.WarningSeconds = static_cast<float>((Cast ? Config.Wraith : Config.Grey).Windup *
+                                             Ashen::WatchRules(Day.Difficulty).StrikeWarning);
+        V.Forward = FVector(FMath::Sin(Ghost.Yaw), -FMath::Cos(Ghost.Yaw), 0);
+        if (!LiveSkins[Cast].IsValid() || LiveSkins[Cast]->GetOwner() != Pawn)
+        {
+            LiveSkins[Cast].Reset();
+            TInlineComponentArray<UAshTripoShade*> Skins(Pawn);
+            for (auto* Skin : Skins)
+                if (Skin->IsDarkShade() == bool(Cast))
+                    LiveSkins[Cast] = Skin;
+            V.bNewSkin = LiveSkins[Cast].IsValid();
+        }
+        if (auto* Skin = LiveSkins[Cast].Get(); Skin && Skin->IsVisible())
+        {
+            V.bHands = Skin->HandAnchors(V.Hand[0], V.Hand[1]);
+            Skin->ChestAnchor(V.Location);
+        }
+        else
+        {
+            V.bValid = false; // Don't leave a cue attached to an invisible combatant.
         }
 	}
 }
@@ -683,258 +708,346 @@ void UAshAtmosphereVfxComponent::UpdateLanternHalo(const FRotator& BillboardRota
 	}
 }
 
+namespace
+{
+using ShadeMode = Ashen::EGhostMode;
+
+// One transform submission and one custom-data submission per touched batch. UE's
+// ISM data manager coalesces these into one instance-data update, not a proxy rebuild.
+template <int32 Capacity>
+struct TShadeFrame
+{
+    FTransform Transforms[Capacity];
+    float Opacity[Capacity] = {};
+    int32 First = Capacity, Last = -1;
+    bool bAlive = false;
+
+    void Slot(int32 Index, bool bWasAlive, bool bAliveNow, const FTransform& Transform = HiddenTransform,
+              float Alpha = 0.f)
+    {
+        Transforms[Index] = Transform;
+        Opacity[Index] = Alpha;
+        bAlive |= bAliveNow;
+        if (bWasAlive || bAliveNow)
+        {
+            First = FMath::Min(First, Index);
+            Last = Index; // slots are visited in index order
+        }
+    }
+
+    void Submit(UInstancedStaticMeshComponent& Batch) const
+    {
+        if (Last >= First)
+        {
+            const int32 Count = Last - First + 1;
+            Batch.BatchUpdateInstancesTransforms(First, MakeArrayView(Transforms + First, Count), true, false, true);
+            Batch.SetCustomData(First, Last, MakeArrayView(Opacity + First, Count), false);
+        }
+        if (Batch.IsVisible() != bAlive)
+            Batch.SetVisibility(bAlive);
+    }
+};
+
+int32 CastWrist(int32 Cast)
+{
+    // HandAnchors returns Left, Right. Grey leads with Right; Black leads with Left.
+    return Cast ? 0 : 1;
+}
+}
+
 void UAshAtmosphereVfxComponent::BuildShadeParticles()
 {
-    auto *M =
-        LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/ThreePlayable/TwoShades/M_CinderVeil.M_CinderVeil"));
+    auto* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/ThreePlayable/TwoShades/M_CinderVeil.M_CinderVeil"));
     if (!M)
     {
         UE_LOG(LogTemp, Error, TEXT("Missing shade filament material"));
         return;
     }
-    for (int I = 0; I < 4; ++I)
+    for (int32 I = 0; I < 4; ++I)
     {
-        const bool Soot = I >= 2, Spark = I % 2;
-        const int Capacity = Spark ? 72 : 40;
+        const bool bSoot = I >= 2, bFleck = I % 2 != 0;
+        const int32 Capacity = bFleck ? ShadeFleckCapacity : ShadeFilamentCapacity;
         const FName Name(*FString::Printf(TEXT("ShadeVeil%d"), I));
-        auto *Mid = MakeMaterial(Name, M);
-        Mid->SetScalarParameterValue(TEXT("Layer"), Spark ? 1 : 0);
-        Mid->SetScalarParameterValue(TEXT("Opacity"), Spark ? .90f : .64f);
-        Mid->SetVectorParameterValue(
-            TEXT("Tint"), Soot ? (Spark ? FLinearColor(1.13f, .57f, .27f) : FLinearColor(.26f, .17f, .14f))
-                               : (Spark ? FLinearColor(.74f, 1.01f, 1.16f) : FLinearColor(.40f, .52f, .58f)));
-        auto *Batch = CreatePlaneInstances(Name, Mid, Capacity);
-        ShadeBatches.Add(Batch);
-        if (Batch)
-            Batch->SetNumCustomDataFloats(1);
+        auto* Mid = MakeMaterial(Name, M);
+        Mid->SetScalarParameterValue(TEXT("Layer"), bFleck ? 1.f : 0.f);
+        Mid->SetScalarParameterValue(TEXT("Soot"), bSoot ? 1.f : 0.f);
+        Mid->SetScalarParameterValue(TEXT("Opacity"), bSoot ? (bFleck ? .87f : .46f) : (bFleck ? .67f : .54f));
+        Mid->SetVectorParameterValue(TEXT("Tint"),
+            bSoot ? (bFleck ? FLinearColor(1.62f, .52f, .16f) : FLinearColor(.14f, .067f, .046f))
+                  : (bFleck ? FLinearColor(.43f, .48f, .51f) : FLinearColor(.30f, .34f, .36f)));
+        ShadeBatches.Add(CreatePlaneInstances(Name, Mid, Capacity, 1));
         ShadePools[I].SetNum(Capacity);
     }
-    for (int I = 0; I < 2; ++I)
+    for (int32 I = 0; I < 2; ++I)
     {
         const FName Name(I ? TEXT("SootWake") : TEXT("SilverWake"));
-        auto *Mid = MakeMaterial(Name, M);
-        Mid->SetScalarParameterValue(TEXT("Layer"), 2);
-        Mid->SetScalarParameterValue(TEXT("Opacity"), .78f);
+        auto* Mid = MakeMaterial(Name, M);
+        Mid->SetScalarParameterValue(TEXT("Layer"), 2.f);
+        Mid->SetScalarParameterValue(TEXT("Soot"), I ? 1.f : 0.f);
+        Mid->SetScalarParameterValue(TEXT("Opacity"), I ? .80f : .72f);
         Mid->SetVectorParameterValue(TEXT("Tint"),
-                                     I ? FLinearColor(1.48f, .68f, .29f) : FLinearColor(.86f, 1.13f, 1.27f));
-        auto *B = CreatePlaneInstances(Name, Mid, 16);
-        TraceBatches.Add(B);
-        if (B)
-            B->SetNumCustomDataFloats(1);
+            I ? FLinearColor(1.85f, .57f, .18f) : FLinearColor(.50f, .57f, .61f));
+        TraceBatches.Add(CreatePlaneInstances(Name, Mid, WristTraceCapacity, 1));
     }
 }
 
-void UAshAtmosphereVfxComponent::UpdateWristTraces(float Dt, const FRotator &Bill)
+void UAshAtmosphereVfxComponent::UpdateShadeCues(float Dt)
+{
+    for (int32 I = 0; I < 2; ++I)
+    {
+        const auto& G = Ghosts[I];
+        auto& C = ShadeCues[I];
+        const auto Mode = static_cast<ShadeMode>(G.Beat);
+        const auto Previous = static_cast<ShadeMode>(C.Beat);
+        const bool bValid = G.bValid && Mode != ShadeMode::Gone && EffectIntensity > .001f;
+        const FVector Wrist = G.bHands ? G.Hand[CastWrist(I)] : FVector::ZeroVector;
+        const FVector RootStep = G.SimAnchor - C.Root;
+        const FVector WristStep = Wrist - C.Wrist;
+        // Let already-detached particles die naturally when a shade dissolves or
+        // leaves view. A reacquisition/snap instead starts an entirely new trail.
+        C.bReset = EffectIntensity <= .001f || (bValid &&
+            (C.Beat < 0 || G.bNewSkin || G.bHands != C.bHasWrist ||
+             RootStep.SizeSquared() > FMath::Square(90.) ||
+             (G.bHands && WristStep.SizeSquared() > FMath::Square(90.)) ||
+             (G.Beat == C.Beat && G.ModeSeconds + .02f < C.Seconds)));
+        const bool bSkill = bValid && G.bHands;
+        const float T = G.ModeSeconds;
+        C.Gather = bSkill && Mode == ShadeMode::Windup
+            ? FMath::SmoothStep(0.f, .72f, T / FMath::Max(.05f, G.WarningSeconds)) : 0.f;
+        // Grey's pose carries the contraction into Recover before reaching forward.
+        // Black drives its striking wrist immediately and decays into recovery sooner.
+        const float AccentTime = I ? .024f : .096f;
+        C.Release = bSkill && Mode == ShadeMode::Recover
+            ? FMath::SmoothStep(0.f, AccentTime, T) * (1.f - FMath::SmoothStep(I ? .11f : .16f, I ? .25f : .34f, T))
+            : 0.f;
+        C.bReleaseAccent = !C.bReset && C.Release > 0.f && T >= AccentTime &&
+            (Previous == ShadeMode::Windup || (Previous == ShadeMode::Recover && C.Seconds < AccentTime));
+        C.Recoil = bValid && Mode == ShadeMode::Recoil && bEnableGhostRepel
+            ? G.Repel * (1.f - FMath::SmoothStep(.11f, .46f, T)) : 0.f;
+        C.Knock = bSkill && Mode == ShadeMode::Bang
+            ? FMath::Pow(FMath::Max(0.f, FMath::Sin(T * (I ? 9.f : 5.2f))), 3.f) : 0.f;
+
+        const FVector Motion = WristStep - RootStep;
+        if (C.bReset || Mode != ShadeMode::Recover)
+            C.Strike = G.Forward;
+        else if (bSkill && Dt > 0.f && FVector::DotProduct(Motion, G.Forward) > 30.f * Dt)
+        {
+            const FVector Direction = (G.Forward + Motion.GetSafeNormal() * .75f).GetSafeNormal();
+            C.Strike = FMath::Lerp(C.Strike, Direction, 1.f - FMath::Exp(-24.f * Dt)).GetSafeNormal();
+        }
+        C.Root = G.SimAnchor;
+        C.Wrist = Wrist;
+        C.bHasWrist = bValid && G.bHands;
+        C.Beat = bValid ? G.Beat : -1;
+        C.Seconds = T;
+    }
+}
+
+void UAshAtmosphereVfxComponent::UpdateWristTraces(float Dt, const FRotator& Bill)
 {
     if (TraceBatches.Num() != 2)
         return;
-    for (int I = 0; I < 2; ++I)
+    const FQuat Billboard = Bill.Quaternion();
+    for (int32 I = 0; I < 2; ++I)
     {
-        const auto &G = Ghosts[I];
-        auto *B = TraceBatches[I].Get();
-        if (!B)
+        auto* Batch = TraceBatches[I].Get();
+        if (!Batch)
             continue;
-        const FVector CamNormal = Bill.Quaternion().GetAxisZ();
-        const bool Trace = G.bValid && G.bHands &&
-                           (G.Beat == int(Ashen::EGhostMode::Windup) ||
-                            G.Beat == int(Ashen::EGhostMode::Recover) || G.Repel > .01f) &&
-                           EffectIntensity > .001f;
-        auto &H = TraceHistory[I];
-        H.Credit += Dt;
-        if (Trace && H.Credit >= 1.f / 48.f)
+        const auto& C = ShadeCues[I];
+        auto& H = TraceHistory[I];
+        // No trail during the gathering tell, from a held/fleeing pose, or from
+        // estimated hand positions. Recover and recoil never share an anchor.
+        const bool bTrace = C.bHasWrist && (C.Release > .07f || C.Recoil > .13f);
+        const double Spacing = I ? 6.5 : 4.8;
+        if (!bTrace || C.bReset || H.Beat != C.Beat)
         {
-            H.Credit = FMath::Fmod(H.Credit, 1.f / 48.f);
-            // A small fan of two offset silk edges along the *actual* striking wrist;
-            // never span a teleport, a re-appearance, or two different hands.
-            const FVector Hand = G.Hand[I ? 0 : 1];
-            const FVector D = Hand - H.Last;
-            if (H.Was && D.SizeSquared() > 1.5 && D.SizeSquared() < FMath::Square(96.))
+            H.Beat = bTrace ? C.Beat : -1;
+            H.Last = C.Wrist;
+        }
+        else if (const double Distance = FVector::Distance(H.Last, C.Wrist); Distance >= Spacing)
+        {
+            // Redistribute fast steps along the measured path, not by frame count.
+            // Small steps accumulate; hitches cannot allocate additional slots.
+            const int32 Count = FMath::Clamp(FMath::RoundToInt32(Distance / Spacing), 1, 5);
+            const FVector Start = H.Last;
+            for (int32 J = 0; J < Count; ++J)
             {
-                auto &Seg = H.Samples[H.Cursor];
-                H.Cursor = (H.Cursor + 1) % UE_ARRAY_COUNT(H.Samples);
-                Seg.From = H.Last;
-                Seg.To = Hand;
-                Seg.Age = 0;
-                Seg.Live = true;
+                auto& S = H.Samples[H.Cursor];
+                H.Cursor = (H.Cursor + 1) % WristTraceCapacity;
+                S.From = FMath::Lerp(Start, C.Wrist, double(J) / Count);
+                S.To = FMath::Lerp(Start, C.Wrist, double(J + 1) / Count);
+                S.Life = C.Recoil > 0.f ? .12f : (I ? .17f : .22f);
+                S.Strength = FMath::Max(C.Recoil * .54f, C.Release);
+                S.Age = -Dt * float(J + 1) / Count;
+                S.Live = true;
             }
-            H.Last = Hand;
-            H.Was = true;
+            H.Last = C.Wrist;
         }
-        else if (!Trace)
+
+        TShadeFrame<WristTraceCapacity> Frame;
+        for (int32 J = 0; J < WristTraceCapacity; ++J)
         {
-            H.Was = false;
-            H.Credit = 0;
-        }
-        bool Alive = false, Changed = false;
-        for (int J = 0; J < UE_ARRAY_COUNT(H.Samples); ++J)
-        {
-            auto &S = H.Samples[J];
+            auto& S = H.Samples[J];
+            const bool bWasAlive = S.Live;
+            S.Age += S.Live ? Dt : 0.f;
+            const float U = S.Age / S.Life;
+            S.Live = S.Live && !C.bReset && U < 1.f;
             if (!S.Live)
-                continue;
-            Changed = true;
-            S.Age += Dt;
-            const float U = S.Age / (I ? .23f : .32f);
-            if (U >= 1.f)
             {
-                S.Live = false;
-                B->UpdateInstanceTransform(J, HiddenTransform, true, false, true);
+                Frame.Slot(J, bWasAlive, false);
                 continue;
             }
-            Alive = true;
-            const FVector Tangent = (S.To - S.From).GetSafeNormal();
-            FVector Width = FVector::CrossProduct(Tangent, CamNormal).GetSafeNormal();
+            const FVector Segment = S.To - S.From;
+            const FVector Tangent = Segment.GetSafeNormal();
+            FVector Width = FVector::CrossProduct(Tangent, Billboard.GetAxisZ()).GetSafeNormal();
             if (Width.IsNearlyZero())
-                Width = Bill.Quaternion().GetAxisX();
-            const float WidthCm = (I ? 9.5f : 12.f) * (1 - .62f * U);
+                Width = FVector::VectorPlaneProject(Billboard.GetAxisX(), Tangent).GetSafeNormal();
             const FQuat Rot = FRotationMatrix::MakeFromYX(Tangent, Width).ToQuat();
-            B->UpdateInstanceTransform(
-                J,
-                FTransform(Rot, (S.From + S.To) * .5 + FVector(0, 0, U * (I ? -1.8f : 2.4f)),
-                           FVector(WidthCm / 100.f, (FVector::Distance(S.To, S.From) + 1.25f) / 100.f, 1)),
-                true, false, true);
-            B->SetCustomDataValue(J, 0, (1 - U) * (1 - U) * FMath::Min(EffectIntensity, 1.f), false);
+            const float WidthCm = (I ? 8.2f : 5.6f) * (.62f + .38f * S.Strength) * (1.f - .48f * U);
+            const FVector Center = (S.From + S.To) * .5 + FVector(0, 0, U * (I ? 2.f : 1.4f));
+            Frame.Slot(J, bWasAlive, true,
+                FTransform(Rot, Center, FVector(WidthCm / 100., Segment.Size() * .016, 1.)),
+                S.Strength * (1.f - FMath::SmoothStep(0.f, 1.f, U)) * FMath::Min(EffectIntensity, 1.f));
         }
-        if (Changed)
-            B->MarkRenderInstancesDirty();
-        if (B->IsVisible() != Alive)
-            B->SetVisibility(Alive);
+        Frame.Submit(*Batch);
     }
 }
 
 int32 UAshAtmosphereVfxComponent::GetShadeParticleCount() const
 {
     int32 N = 0;
-    for (const auto &Pool : ShadePools)
-        for (const auto &P : Pool)
+    for (const auto& Pool : ShadePools)
+        for (const auto& P : Pool)
             N += P.Active;
     return N;
 }
 
-void UAshAtmosphereVfxComponent::UpdateShadeParticles(float Dt, const FRotator &Bill)
+void UAshAtmosphereVfxComponent::UpdateShadeParticles(float Dt, const FRotator& Bill)
 {
     if (ShadeBatches.Num() != 4)
         return;
-    using M = Ashen::EGhostMode;
-    for (int I = 0; I < 4; ++I)
+    const FQuat Billboard = Bill.Quaternion();
+    for (int32 I = 0; I < 4; ++I)
     {
-        auto *Batch = ShadeBatches[I].Get();
+        auto* Batch = ShadeBatches[I].Get();
         if (!Batch)
             continue;
-        const int Cast = I / 2;
-        const bool Spark = I % 2, Soot = Cast != 0;
-        auto &G = Ghosts[Cast];
-        auto &Pool = ShadePools[I];
-        const auto Mode = static_cast<M>(G.Beat);
-        const bool Pull = Mode == M::Windup, Burst = Mode == M::Recover,
-                   Hit = G.Repel > .01f && bEnableGhostRepel, Death = Mode == M::Dissolve && bEnableGhostDissolve;
-        const bool Lasting =
-            G.bValid && Mode != M::Gone && (Mode != M::Dissolve || Death) && EffectIntensity > .001f;
-        const float Rate = !Lasting ? 0
-                                    : (Spark ? (Death              ? 44.f
-                                                : Hit              ? 40.f
-                                                : Pull             ? 35.f
-                                                : Burst            ? 23.f
-                                                : Mode == M::Chase ? 14.f
-                                                                   : 5.f)
-                                             : (Death   ? 20.f
-                                                : Hit   ? 16.f
-                                                : Pull  ? 19.f
-                                                : Burst ? 11.f
-                                                        : 8.f));
-        if (!Lasting)
-            SpawnCredit[I] = 0;
-        else
-            SpawnCredit[I] += Dt * Rate * FMath::Clamp(EffectIntensity, 0.f, 1.35f);
-        // One accent only on the transition, not one explosion per frame in Recover.
-        if (Lasting && Burst && LastBeat[I] == int(M::Windup))
-            SpawnCredit[I] += Spark ? 15.f : 5.f;
-        int Want = FMath::Min(30, FMath::FloorToInt(SpawnCredit[I]));
+        const int32 Cast = I / 2;
+        const bool bSoot = Cast != 0, bFleck = I % 2 != 0;
+        const auto& G = Ghosts[Cast];
+        const auto& C = ShadeCues[Cast];
+        const bool bDissolve = C.Beat == int32(ShadeMode::Dissolve) && bEnableGhostDissolve;
+        const float Dissolve = bDissolve ? G.Dissolve : 0.f;
+        const float Intensity = FMath::Clamp(EffectIntensity, 0.f, 1.35f);
+        // No idle/travel emission; Grey's suspended body ash is owned separately.
+        const float Rate = bFleck ? 34.f*C.Gather + 19.f*C.Release + 38.f*C.Recoil + 25.f*C.Knock + 44.f*Dissolve
+                                  : 14.f*C.Gather +  7.f*C.Release + 15.f*C.Recoil +  8.f*C.Knock + 20.f*Dissolve;
+        if (C.bReset || Rate <= 0.f)
+            SpawnCredit[I] = 0.f;
+        SpawnCredit[I] += Dt * Rate * Intensity;
+        int32 Want = FMath::FloorToInt(SpawnCredit[I]);
         SpawnCredit[I] -= Want;
-        LastBeat[I] = Lasting ? G.Beat : -1;
-        const FVector Front = G.Forward, Side = Front.RotateAngleAxis(90, FVector::UpVector);
-        bool Changed = false, Alive = false;
-        for (int J = 0; J < Pool.Num(); ++J)
+        if (C.bReleaseAccent)
+            Want += FMath::RoundToInt((bFleck ? (bSoot ? 11.f : 8.f) : 3.f) * Intensity);
+
+        const FVector Front = G.Forward;
+        const FVector Side = FVector::CrossProduct(FVector::UpVector, Front);
+        const FVector Wrist = C.Wrist;
+        TShadeFrame<ShadeFleckCapacity> Frame;
+        auto& Pool = ShadePools[I];
+        for (int32 J = 0; J < Pool.Num(); ++J)
         {
-            auto &P = Pool[J];
-            if (!P.Active && Want > 0)
+            auto& P = Pool[J];
+            const bool bWasAlive = P.Active;
+            if (P.Active)
+            {
+                P.T += Dt;
+                P.Active = !C.bReset && P.T < P.Life;
+            }
+            const bool bSpawn = !P.Active && Want > 0;
+            if (bSpawn)
             {
                 --Want;
                 P.Active = true;
-                P.T = 0;
-                P.Seed = Random.FRandRange(0, 2 * PI);
-                const float A = P.Seed, Rand = Random.FRand();
-                const FVector Rad = Front * FMath::Cos(A) + Side * FMath::Sin(A);
-                // Grey casts with the leading right hand; don't read as a two-handed wave.
-                const int SourceHand=(!Soot && (Pull || Burst)) ? 1 : (J + Cast) % 2;
-                const FVector Hand = (G.bHands ? G.Hand[SourceHand] : G.Location + Side * (J % 2 ? 27 : -27));
-                P.Life = Random.FRandRange(Spark ? .44f : .85f, Spark ? 1.15f : 1.55f);
-                P.Size = Random.FRandRange(Spark ? 2.4f : 18.f, Spark ? 6.f : 34.f);
-                P.Spin = Random.FRandRange(-.7f, .7f);
-                P.Angle = Random.FRandRange(-.46f, .46f);
-                P.Gravity = Spark ? (Soot ? -20.f : 6.f) : 5.f;
-                P.Attract = 0;
-                if (Death || Hit)
+                P.T = ShadeRandom.FRand() * Dt; // distribute births across the frame
+                P.FadeIn = C.bReleaseAccent ? .08f : .16f;
+                const float Phase = ShadeRandom.FRandRange(0.f, 2.f * PI);
+                const FVector Radial = Front * FMath::Cos(Phase) + Side * FMath::Sin(Phase);
+                const FVector Tangent = FVector::CrossProduct(FVector::UpVector, Radial);
+                P.Life = bFleck ? ShadeRandom.FRandRange(.28f, .66f) : ShadeRandom.FRandRange(.37f, .81f);
+                P.Size = bFleck ? ShadeRandom.FRandRange(2.8f, bSoot ? 6.4f : 5.2f)
+                                : ShadeRandom.FRandRange(6.5f, bSoot ? 16.f : 13.f);
+                P.Stretch = bFleck ? ShadeRandom.FRandRange(.75f, 1.8f) : ShadeRandom.FRandRange(1.3f, 2.3f);
+                P.Spin = ShadeRandom.FRandRange(-1.1f, 1.1f);
+                P.Angle = ShadeRandom.FRandRange(-PI, PI);
+                P.Lift = bSoot ? (bFleck ? -23.f : 13.f) : 5.f;
+                P.bGather = C.Gather > 0.f;
+                P.bAlign = !bFleck || C.Release > 0.f;
+                if (C.Recoil > 0.f || bDissolve)
                 {
-                    P.Pos = FMath::Lerp(G.Location, Hand, Rand) + Rad * Random.FRandRange(5, 38) +
-                            FVector(0, 0, Random.FRandRange(-65, 45));
-                    P.Vel = Rad * Random.FRandRange(12, 52) + (Hit ? -Front * 34 : FVector::ZeroVector) +
-                            FVector(0, 0, Random.FRandRange(24, 83));
+                    P.bGather = false;
+                    const FVector Hand = G.bHands ? G.Hand[J % 2] : G.Location;
+                    const FVector Away = (G.Location - HaloLocation).GetSafeNormal2D();
+                    P.Pos = FMath::Lerp(G.Location, Hand, ShadeRandom.FRand()) +
+                        Radial * ShadeRandom.FRandRange(2.f, 26.f) +
+                        FVector(0, 0, ShadeRandom.FRandRange(bDissolve ? -66.f : -20.f, 20.f));
+                    P.Vel = Radial * ShadeRandom.FRandRange(12.f, 43.f) +
+                        Away * (34.f * C.Recoil) + FVector(0, 0, ShadeRandom.FRandRange(18.f, 64.f));
                 }
-                else if (Pull)
+                else if (P.bGather)
                 {
-                    P.Goal = Hand;
-                    P.Pos = Hand + Rad * Random.FRandRange(34, 80) + FVector(0, 0, Random.FRandRange(-46, 29));
-                    P.Vel = Rad.RotateAngleAxis(Soot ? -90 : 90, FVector::UpVector) * Random.FRandRange(24, 58);
-                    P.Attract = 4.6f;
+                    const float Radius = FMath::Lerp(1.f, .63f, C.Gather) * ShadeRandom.FRandRange(19.f, 41.f);
+                    P.Pos = Wrist + Radial * Radius + FVector(0, 0, ShadeRandom.FRandRange(-21.f, 17.f));
+                    P.Vel = -Radial * 10.f + Tangent * (bSoot ? -20.f : 15.f);
                 }
-                else if (Burst)
+                else // blade of motion, or a tighter door strike; only from the leading wrist
                 {
-                    P.Pos = Hand + Rad * Random.FRandRange(4, 16);
-                    P.Vel = Front * Random.FRandRange(53, 146) + Side * Random.FRandRange(-46, 46) +
-                            FVector(0, 0, Random.FRandRange(-31, 34));
-                    P.Life *= .8f;
-                }
-                else
-                {
-                    P.Pos = (Soot ? G.Location + FVector(0, 0, -83) : Hand) + Rad * Random.FRandRange(6, 25);
-                    P.Vel = -Front * Random.FRandRange(4, 27) + Rad * Random.FRandRange(4, 15) +
-                            FVector(0, 0, Random.FRandRange(9, 37));
+                    P.Pos = Wrist + Radial * ShadeRandom.FRandRange(0.f, 7.f);
+                    P.Vel = C.Strike * ShadeRandom.FRandRange(bFleck ? 72.f : 48.f, bSoot ? 143.f : 112.f) +
+                        Side * ShadeRandom.FRandRange(-22.f, 22.f) + FVector(0, 0, ShadeRandom.FRandRange(-16.f, 23.f));
+                    P.Life *= C.Knock > 0.f ? .57f : .79f;
                 }
             }
             if (!P.Active)
+            {
+                Frame.Slot(J, bWasAlive, false);
                 continue;
-            Changed = true;
-            P.T += Dt;
+            }
+
             const float U = P.T / P.Life;
-            if (U >= 1)
+            const float StepTime = bSpawn ? P.T : Dt;
+            if (P.bGather && C.Beat == int32(ShadeMode::Windup))
             {
-                P.Active = false;
-                Batch->UpdateInstanceTransform(J, HiddenTransform, true, false, true);
-                continue;
+                const FVector ToWrist = Wrist - P.Pos;
+                const FVector Curl = FVector::CrossProduct(FVector::UpVector, ToWrist) * (bSoot ? 1.15 : -.75);
+                const FVector TargetVelocity = (3.9 * ToWrist + Curl).GetClampedToMaxSize(165.);
+                P.Vel = FMath::Lerp(P.Vel, TargetVelocity, 1.f - FMath::Exp(-13.f * StepTime));
             }
-            Alive = true;
-            const float Ease = FMath::SmoothStep(0.f, .15f, U) * (1 - FMath::SmoothStep(.42f, 1.f, U));
-            if (P.Attract > 0)
+            else
             {
-                if (!Soot && G.bHands && Pull) P.Goal=G.Hand[1];
-                if (!Soot && !Pull) P.Attract*=FMath::Exp(-9.f*Dt);
-                P.Vel += ((P.Goal - P.Pos) * P.Attract - P.Vel * .85f) * Dt;
+                // Decouple existing motes at release/interruption; no retargeting across states.
+                P.bGather = false;
+                P.Vel *= FMath::Exp(-(bFleck ? 1.3f : 2.1f) * StepTime);
             }
-            P.Vel.Z += P.Gravity * Dt;
-            P.Pos += Dt * (P.Vel + FVector(FMath::Sin(4 * U + P.Seed) * 7, FMath::Cos(3 * U + P.Seed) * 8, 0));
-            const float Size = P.Size * (Spark ? 1 - .3f * U : .8f + .62f * U) / 100.f;
-            const FQuat Spin(FVector::UpVector, P.Angle + P.Spin * U);
-            Batch->UpdateInstanceTransform(
-                J,
-                FTransform(Bill.Quaternion() * Spin, P.Pos,
-                           FVector(Size * (Spark ? .62f : .74f), Size * (Spark ? 1.3f : 1.78f), 1)),
-                true, false, true);
-            Batch->SetCustomDataValue(J, 0, Ease, false);
+            P.Vel.Z += P.Lift * StepTime;
+            P.Pos += StepTime * P.Vel;
+            const float Size = P.Size * (bFleck ? 1.f - .45f * U : .85f + .43f * U) / 100.f;
+            if (P.bAlign)
+            {
+                const FVector Local = Billboard.UnrotateVector(P.Vel);
+                const float Blend = FMath::SmoothStep(0.f, 18.f*18.f, static_cast<float>(Local.SizeSquared2D()));
+                const float Follow = bSpawn ? 1.f : 1.f - FMath::Exp(-17.f * StepTime);
+                const float Aim = static_cast<float>(FMath::Atan2(-Local.X, Local.Y));
+                P.Angle = FMath::UnwindRadians(P.Angle + Follow * Blend * FMath::UnwindRadians(Aim - P.Angle));
+            }
+            const float Angle = P.Angle + P.Spin * U;
+            const float Ease = FMath::SmoothStep(0.f, P.FadeIn, U) *
+                               (1.f - FMath::SmoothStep(.25f, 1.f, U));
+            Frame.Slot(J, bWasAlive, true,
+                FTransform(Billboard * FQuat(FVector::UpVector, Angle), P.Pos, FVector(Size, Size * P.Stretch, 1.)),
+                Ease * FMath::Min(Intensity, 1.f));
         }
-        if (Changed)
-            Batch->MarkRenderInstancesDirty();
-        if (Batch->IsVisible() != Alive)
-            Batch->SetVisibility(Alive);
+        Frame.Submit(*Batch);
     }
 }
 
@@ -965,7 +1078,8 @@ UStaticMeshComponent* UAshAtmosphereVfxComponent::CreatePlane(const FName Name, 
 UInstancedStaticMeshComponent* UAshAtmosphereVfxComponent::CreatePlaneInstances(
 	const FName Name,
 	UMaterialInterface* Material,
-	const int32 Count)
+	const int32 Count,
+    const int32 CustomDataFloats)
 {
 	AActor* Owner = GetOwner();
 	if (!Owner || !PlaneMesh)
@@ -981,6 +1095,8 @@ UInstancedStaticMeshComponent* UAshAtmosphereVfxComponent::CreatePlaneInstances(
 	Instances->SetReceivesDecals(false);
 	Instances->SetCanEverAffectNavigation(false);
 	Instances->SetMaterial(0, Material);
+    if (CustomDataFloats > 0)
+        Instances->SetNumCustomDataFloats(CustomDataFloats);
 	Instances->SetupAttachment(this);
 	Owner->AddInstanceComponent(Instances);
 	Instances->RegisterComponent();
@@ -1078,7 +1194,7 @@ FVector UAshAtmosphereVfxComponent::GetFireBase(const EAshFireVfx Fire) const
 
 int32 UAshAtmosphereVfxComponent::CountActiveParticles() const
 {
-    int32 Count=GetShadeParticleCount();
+    int32 Count = GetShadeParticleCount();
 	if (bEnableEmbers)
 	{
 		for (int32 i = 0; i < Embers.Num(); ++i)

@@ -1,0 +1,8 @@
+# Name, eye X/Y/Z, target X/Y/Z in UE cm, horizontal FOV in degrees.
+# Use both door states for the first five views and the fully open state for chapel-north-leaf.
+gatehouse-courtyard,42,-292,163,4,-40,136,58
+gatehouse-interior,29,185,155,0,-61,135,58
+gatehouse-hinge,-37,-212,143,-72,-60,156,44
+chapel-approach,965,-1668,183,1359,-1640,215,57
+chapel-interior,1555,-1640,170,1328,-1650,180,56
+chapel-north-leaf,1505,-1632,161,1407,-1720,126,45

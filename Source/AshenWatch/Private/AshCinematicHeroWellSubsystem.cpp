@@ -43,13 +43,13 @@ namespace
 	constexpr float MaxSourceHeightToPlan = 1.45f;
 	constexpr float MaxAnchorErrorCm = 1.0f;
 
-	FString ObjectPathFromPackage(const TCHAR* PackagePath)
+	FString WellObjectPathFromPackage(const TCHAR* PackagePath)
 	{
 		const FString Package(PackagePath);
 		return FString::Printf(TEXT("%s.%s"), *Package, *FPackageName::GetShortName(Package));
 	}
 
-	FString MaterialPackage(const UMaterialInterface* Material)
+	FString WellMaterialPackage(const UMaterialInterface* Material)
 	{
 		return Material && Material->GetPackage() ? Material->GetPackage()->GetName() : FString();
 	}
@@ -155,7 +155,7 @@ void UAshCinematicHeroWellSubsystem::TryMountWell()
 
 	UStaticMesh* HeroMesh = LoadObject<UStaticMesh>(
 		nullptr,
-		*ObjectPathFromPackage(HeroWellPackage),
+		*WellObjectPathFromPackage(HeroWellPackage),
 		nullptr,
 		LOAD_NoWarn | LOAD_Quiet);
 	if (!HeroMesh)
@@ -223,7 +223,7 @@ void UAshCinematicHeroWellSubsystem::TryMountWell()
 	}
 
 	const UMaterialInterface* HeroMaterial = Slots[0].MaterialInterface;
-	const FString HeroMaterialPackage = MaterialPackage(HeroMaterial);
+	const FString HeroMaterialPackage = WellMaterialPackage(HeroMaterial);
 	if (HeroMaterialPackage != ExpectedHeroMaterial || !HeroMaterial->IsTwoSided())
 	{
 		UE_LOG(LogTemp, Warning,

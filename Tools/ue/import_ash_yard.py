@@ -117,7 +117,7 @@ def create_material(name: str):
     return material
 
 
-def finish_material(material, name: str, base, normal, roughness, ao=None, metallic=None):
+def finish_material(material, name: str, base, normal, roughness, ao=None, metallic=None, opacity_mask=None):
     require(base is not None and normal is not None and roughness is not None, f'{name}: incomplete shader')
     connect_property(base, 'RGB', ue.MaterialProperty.MP_BASE_COLOR)
     connect_property(normal, 'RGB', ue.MaterialProperty.MP_NORMAL)
@@ -126,6 +126,8 @@ def finish_material(material, name: str, base, normal, roughness, ao=None, metal
         connect_property(ao, 'R', ue.MaterialProperty.MP_AMBIENT_OCCLUSION)
     if metallic is not None:
         connect_property(metallic, '', ue.MaterialProperty.MP_METALLIC)
+    if opacity_mask is not None:
+        connect_property(opacity_mask, '', ue.MaterialProperty.MP_OPACITY_MASK)
     errors = MEL.recompile_material(material)
     require(not errors, f'{name}: material compile errors: ' + '; '.join(str(e) for e in errors))
     require(ASSET.save_loaded_asset(material, False), f'Cannot save {name}')
@@ -148,14 +150,15 @@ def world_uv(material, tiling_cm: float):
     return divide
 
 
-def texture_sample(material, texture, parameter: str, uv, x: int, y: int, color=True):
+def texture_sample(material, texture, parameter: str, uv, x: int, y: int, color=True, sampler_type=None):
     node = expression(material, ue.MaterialExpressionTextureSampleParameter2D, x, y)
     node.set_editor_property('parameter_name', parameter)
     node.set_editor_property('texture', texture)
     node.set_editor_property(
         'sampler_type',
-        ue.MaterialSamplerType.SAMPLERTYPE_MASKS if parameter == 'ARM' else
-        ue.MaterialSamplerType.SAMPLERTYPE_COLOR if color else ue.MaterialSamplerType.SAMPLERTYPE_NORMAL)
+        sampler_type or (
+            ue.MaterialSamplerType.SAMPLERTYPE_MASKS if parameter == 'ARM' else
+            ue.MaterialSamplerType.SAMPLERTYPE_COLOR if color else ue.MaterialSamplerType.SAMPLERTYPE_NORMAL))
     connect(uv, '', node, 'UVs')
     return node
 
@@ -205,6 +208,36 @@ def lerp(material, a, b, alpha, x: int, y: int):
     connect(alpha, '', node, 'Alpha')
     return node
 
+def custom(material, code: str, pins, output_type, x: int, y: int):
+    node = expression(material, ue.MaterialExpressionCustom, x, y)
+    inputs = []
+    for name, _, _ in pins:
+        pin = ue.CustomInput()
+        pin.set_editor_property('input_name', name)
+        inputs.append(pin)
+    node.set_editor_property('inputs', inputs)
+    node.set_editor_property('code', code)
+    node.set_editor_property('output_type', output_type)
+    for name, source, output in pins:
+        connect(source, output, node, name)
+    return node
+
+
+def court_uv(material, x: int, y: int):
+    world = expression(material, ue.MaterialExpressionWorldPosition, x, y)
+    return custom(
+        material,
+        'return float2((W.x + 1050.0) / 2100.0, -W.y / 2900.0);',
+        [('W', world, '')], ue.CustomMaterialOutputType.CMOT_FLOAT2, x + 250, y)
+
+
+def material_function_call(material, path: str, x: int, y: int):
+    function = ue.load_asset(path)
+    require(isinstance(function, ue.MaterialFunction), f'Missing material function {path}')
+    node = expression(material, ue.MaterialExpressionMaterialFunctionCall, x, y)
+    node.set_editor_property('material_function', function)
+    return node
+
 
 def ensure_source_textures():
     required = ('T_brown_mud_leaves_01_diff', 'T_brown_mud_leaves_01_nor', 'T_brown_mud_leaves_01_arm')
@@ -218,21 +251,35 @@ def ensure_source_textures():
     return textures
 
 
-def make_mud_material(textures):
+def make_mud_material(textures, coverage):
     material = create_material('M_AshYardMud')
+    material.set_editor_property('blend_mode', ue.BlendMode.BLEND_MASKED)
+    material.set_editor_property('opacity_mask_clip_value', 0.3333)
     uv = world_uv(material, 200.0)
     diff = texture_sample(material, textures['T_brown_mud_leaves_01_diff'], 'BaseColor', uv, -520, -300)
     nor = texture_sample(material, textures['T_brown_mud_leaves_01_nor'], 'Normal', uv, -520, -80, False)
     arm = texture_sample(material, textures['T_brown_mud_leaves_01_arm'], 'ARM', uv, -520, 150)
-    vertex = expression(material, ue.MaterialExpressionVertexColor, -520, 390)
+    control_uv = court_uv(material, -1250, 730)
+    control = texture_sample(
+        material, coverage, 'MudCoverage', control_uv, -930, 680, False,
+        ue.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
     tint = expression(material, ue.MaterialExpressionVectorParameter, -520, -520,
-                      parameter_name='Tint', default_value=ue.LinearColor(0.72, 0.61, 0.47, 1.0))
-    base = mul(material, diff, tint, -250, -390)
-    wet_color = vector(material, (0.72, 0.54, 0.40), -250, -230)
+                      parameter_name='Tint', default_value=ue.LinearColor(0.50, 0.39, 0.27, 1.0))
+    base = custom(
+        material,
+        '''float3 c = A.rgb * T.rgb;
+float l = dot(c, float3(.28, .55, .17));
+float green = saturate((c.g - max(c.r, c.b)) * 4.0);
+float3 earth = l * float3(.76, .61, .45);
+return lerp(c, earth, .26 + .18 * green);''',
+        [('A', diff, 'RGB'), ('T', tint, '')],
+        ue.CustomMaterialOutputType.CMOT_FLOAT3, -250, -390)
+    wet_color = vector(material, (0.44, 0.34, 0.25), -250, -230)
     wet_base = mul(material, base, wet_color, -80, -340)
-    wet = channel(material, vertex, 'g', -390, 400)
-    rut = channel(material, vertex, 'b', -390, 600)
-    wet_amount = mul(material, wet, scalar(material, 0.62, -250, -100), -80, -190)
+    cover = channel(material, control, 'r', -660, 820)
+    wet = channel(material, control, 'g', -390, 820)
+    rut = channel(material, control, 'b', -390, 1000)
+    wet_amount = mul(material, wet, scalar(material, 0.48, -250, -100), -80, -190)
     wet_mix = lerp(material, base, wet_base, wet_amount, 100, -330)
     incision_amount = mul(material, rut, scalar(material, 0.27, -60, 50), 120, 20)
     incision_factor = sub(material, scalar(material, 1.0, -60, 150), incision_amount, 290, 20)
@@ -241,18 +288,25 @@ def make_mud_material(textures):
     rough_tex = mul(material, channel(material, arm, 'g', -360, 290), expression(material, ue.MaterialExpressionScalarParameter, -250, 470,
                                                 parameter_name='RoughnessScale', default_value=0.96),
                     60, 430)
-    wet_rough_a = mul(material, wet, scalar(material, 0.29, -70, 610), 120, 560)
-    wet_rough_b = mul(material, rut, scalar(material, 0.11, -70, 710), 120, 660)
+    wet_rough_a = mul(material, wet, scalar(material, 0.34, -70, 610), 120, 560)
+    wet_rough_b = mul(material, rut, scalar(material, 0.12, -70, 710), 120, 660)
     wet_rough = sub(material, sub(material, scalar(material, 0.91, -70, 810), wet_rough_a, 280, 600), wet_rough_b, 460, 650)
-    cover = expression(material, ue.MaterialExpressionComponentMask, -70, 930)
-    cover.set_editor_property('r', True); cover.set_editor_property('g', False)
-    cover.set_editor_property('b', False); cover.set_editor_property('a', False)
-    connect(vertex, 'RGB', cover, '')
     rough_mix = lerp(material, rough_tex, wet_rough, cover, 650, 550)
     rough = expression(material, ue.MaterialExpressionClamp, 850, 590,
                        min_default=0.04, max_default=1.0)
     connect(rough_mix, '', rough, '')
-    finish_material(material, 'M_AshYardMud', final_base, nor, rough, arm, scalar(material, 0.0, 850, 800))
+
+    # R is the contact-clipped Web coverage field sampled per pixel. The
+    # TemporalAA dither turns the 4 cm survey into a soft, stable margin instead
+    # of exposing the support mesh's triangle edges. Masked (not translucent)
+    # keeps the yard in the deferred GBuffer so footprint decals still land.
+    edge = custom(material, 'return smoothstep(.32, .48, A);', [('A', cover, '')],
+                  ue.CustomMaterialOutputType.CMOT_FLOAT1, 650, 900)
+    dither = material_function_call(
+        material, '/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA', 850, 930)
+    connect(edge, '', dither, 'Alpha')
+    finish_material(material, 'M_AshYardMud', final_base, nor, rough, arm,
+                    scalar(material, 0.0, 850, 800), opacity_mask=dither)
     MATERIALS['M_AshYardMud'] = material
 
 
@@ -419,6 +473,7 @@ def create_textures(source: Path):
     return {
         'mask': import_one('footprint_mask.png', 'T_AshYardFootprintMask', True, ue.TextureCompressionSettings.TC_DEFAULT),
         'normal': import_one('footprint_normal.png', 'T_AshYardFootprintNormal', False, ue.TextureCompressionSettings.TC_NORMALMAP),
+        'coverage': import_one('mud_coverage.png', 'T_AshYardMudCoverage', False, ue.TextureCompressionSettings.TC_DEFAULT),
     }
 
 
@@ -427,7 +482,7 @@ def verify(payload, meshes, textures):
         MAT_DEST + '/M_AshYardMud', MAT_DEST + '/M_AshYardDrainIron',
         MAT_DEST + '/M_AshYardDrainStone', MAT_DEST + '/M_AshYardDrainBed',
         MAT_DEST + '/M_AshYardFootprint', TEX_DEST + '/T_AshYardFootprintMask',
-        TEX_DEST + '/T_AshYardFootprintNormal',
+        TEX_DEST + '/T_AshYardFootprintNormal', TEX_DEST + '/T_AshYardMudCoverage',
     ]
     for path in required:
         require(ASSET.does_asset_exist(path), f'Missing imported asset {path}')
@@ -437,8 +492,17 @@ def verify(payload, meshes, textures):
     require(mask.get_editor_property('srgb'), 'Footprint mask must be sRGB')
     normal = textures['normal']
     require(not normal.get_editor_property('srgb'), 'Footprint normal must be linear')
-    ue.log(f'ASH_YARD_VERIFY_OK mud_tris={meshes["SM_AshYardMud"].get_num_triangles(0)} '
-           f'mud_contact_texels={payload["stats"]["contactMask"]["hitTexels"]}')
+    coverage = textures['coverage']
+    require(not coverage.get_editor_property('srgb'), 'Mud coverage must be linear')
+    mud_material = ue.load_asset(MAT_DEST + '/M_AshYardMud')
+    require(mud_material.get_editor_property('blend_mode') == ue.BlendMode.BLEND_MASKED,
+            'Mud must stay masked so footprint decals reach the GBuffer')
+    meta = payload['stats']['mudCoverageTexture']
+    require(coverage.blueprint_get_size_x() == meta['width']
+            and coverage.blueprint_get_size_y() == meta['height'], 'Mud coverage texture size drift')
+    ue.log(f'ASH_YARD_VERIFY_OK mud_support_tris={meshes["SM_AshYardMud"].get_num_triangles(0)} '
+           f'mud_contact_texels={payload["stats"]["contactMask"]["hitTexels"]} '
+           f'mud_coverage={meta["width"]}x{meta["height"]} mud_masked=1')
 
 
 def main():
@@ -448,6 +512,7 @@ def main():
     require((source / 'AshYardDetails.glb').is_file(), 'Missing AshYardDetails.glb')
     require((source / 'footprint_mask.png').is_file(), 'Missing footprint_mask.png')
     require((source / 'footprint_normal.png').is_file(), 'Missing footprint_normal.png')
+    require((source / 'mud_coverage.png').is_file(), 'Missing mud_coverage.png')
     for folder in (ROOT, STATIC_DEST, MAT_DEST, TEX_DEST):
         if not ASSET.does_directory_exist(folder):
             require(ASSET.make_directory(folder), f'Cannot create {folder}')
@@ -457,7 +522,7 @@ def main():
     meshes = normalize_meshes(imported)
     footprint_textures = create_textures(source)
 
-    make_mud_material(textures)
+    make_mud_material(textures, footprint_textures['coverage'])
     make_drain_stone(textures)
     make_constant_material('M_AshYardDrainIron', (0.085, 0.074, 0.060), 0.54, 0.72)
     make_constant_material('M_AshYardDrainBed', (0.032, 0.029, 0.024), 0.97, 0.0)

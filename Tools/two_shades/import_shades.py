@@ -1,4 +1,4 @@
-"""Two cooked materials: real Tripo PBR for both casts; soft instanced airborne filaments."""
+"""Author the Tripo cloths and M_CinderVeil. ASH_CINDER_VEIL_ONLY=1 saves only the veil."""
 from pathlib import Path
 import os
 import unreal as u
@@ -23,7 +23,10 @@ def save(use):L.set_material_usage(m,use);L.recompile_material(m);assert A.save_
 # Set ASH_GREY_CLOTH_ONLY=1 to author just the suspended variant without resaving
 # either previously cooked shared material. Both cloths retain the same PBR graph.
 only=os.getenv('ASH_GREY_CLOTH_ONLY')=='1'
-for name in (['M_TripoSuspension'] if only else ['M_TripoVigil','M_TripoSuspension']):
+veil_only=os.getenv('ASH_CINDER_VEIL_ONLY')=='1'
+assert not (only and veil_only), 'Choose exactly one material-only mode'
+cloth_names=[] if veil_only else (['M_TripoSuspension'] if only else ['M_TripoVigil','M_TripoSuspension'])
+for name in cloth_names:
  new(name);m.set_editor_property('blend_mode',u.BlendMode.BLEND_MASKED)
  alb=tex('BaseColor',u.MaterialSamplerType.SAMPLERTYPE_COLOR,-850,-350);normal=tex('Normal_Bake',u.MaterialSamplerType.SAMPLERTYPE_NORMAL,-530,150);prop(normal,P.MP_NORMAL,'RGB');kind=param('Soot',0,-830,-160);a=param('Presence',1,-830,250);uv=node(u.MaterialExpressionTextureCoordinate,-830,520);rim=node(u.MaterialExpressionFresnel,-805,-530);cue=param('Warning',0,-850,-710)
  rgb=custom('float v=dot(A,float3(.28,.55,.17)); return lerp(A*.26+v*float3(.71,.79,.82)+.009, A*float3(.23,.205,.197)+float3(.010,.009,.009),K);',[('A',alb,'RGB'),('K',kind,'')],E.CMOT_FLOAT3,-450,-300);prop(rgb,P.MP_BASE_COLOR)
@@ -40,9 +43,14 @@ for name in (['M_TripoSuspension'] if only else ['M_TripoVigil','M_TripoSuspensi
 if not only:
  new('M_CinderVeil');m.set_editor_property('blend_mode',u.BlendMode.BLEND_TRANSLUCENT);m.set_editor_property('shading_model',u.MaterialShadingModel.MSM_UNLIT);m.set_editor_property('two_sided',True)
  uv=node(u.MaterialExpressionTextureCoordinate,-970,-250);seed=node(u.MaterialExpressionPerInstanceRandom,-970,0);t=node(u.MaterialExpressionTime,-970,205);op=param('Opacity',.45,-970,380);kind=param('Layer',0,-970,550)
- alpha=custom('''float2 p=2*U-1; float h=p.y; float ph=S*19.+T*.58; float fade=saturate(1-dot(p,p));float x=p.x+.24*sin(3.1*h+ph)+.12*sin(h*6.4-ph*.7);float w=.16+.11*(.5+.5*sin(ph*.9+4*h));float strand=exp(-x*x/(w*w));float echo=exp(-pow((x+.20*sin(3*h-ph)+.19)/.10,2));float torn=.58+.42*sin(7.*h+ph+1.7*sin(5.*x-ph));float mote=exp(-9*dot(p,p));if(K>1.5){float strokeAlpha=.78*exp(-36*p.x*p.x)+.38*exp(-190*pow(p.x-.45,2));return Op*strokeAlpha*(.87+.13*cos(3.14*h));}return Op*fade*fade*lerp((strand*.76+.27*echo)*(.23+.77*torn*torn),mote,K);''',[('U',uv,''),('S',seed,''),('T',t,''),('K',kind,''),('Op',op,'')],E.CMOT_FLOAT1,-560,-160)
+ coal=param('Soot',0,-970,720)
+ alpha=custom(Path(__file__).with_name('cinder_veil.hlsl').read_text(),
+              [('U',uv,''),('S',seed,''),('T',t,''),('K',kind,''),('Coal',coal,''),('Op',op,'')],
+              E.CMOT_FLOAT1,-560,-160)
  life=node(u.MaterialExpressionPerInstanceCustomData,-480,270);life.set_editor_property('data_index',0);life.set_editor_property('const_default_value',1.0)
  coverage=custom('return A*B;',[('A',alpha,''),('B',life,'')],E.CMOT_FLOAT1,-340,40)
- fade=node(u.MaterialExpressionDepthFade,-240,-120);fade.set_editor_property('fade_distance_default',22);assert L.connect_material_expressions(coverage,'',fade,'');prop(fade,P.MP_OPACITY)
+ fade=node(u.MaterialExpressionDepthFade,-240,-120);fade.set_editor_property('fade_distance_default',12);assert L.connect_material_expressions(coverage,'',fade,'');prop(fade,P.MP_OPACITY)
  col=node(u.MaterialExpressionVectorParameter,-340,180);col.set_editor_property('parameter_name','Tint');col.set_editor_property('default_value',u.LinearColor(.31,.37,.39,1));prop(col,P.MP_EMISSIVE_COLOR);save(u.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES)
-u.log('ASH_TRIPO_CLOTH_READY')
+ u.log('ASH_CINDER_VEIL_READY')
+if not veil_only:
+ u.log('ASH_TRIPO_CLOTH_READY')

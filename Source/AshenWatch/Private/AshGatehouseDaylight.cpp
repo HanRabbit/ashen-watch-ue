@@ -7,10 +7,22 @@
 #include "Engine/StaticMesh.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
+#include "HAL/IConsoleManager.h"
+#include "RenderUtils.h"
 #include "Materials/MaterialInstanceDynamic.h"
 
 namespace
 {
+#if PLATFORM_MAC && RHI_RAYTRACING
+// Diffuse transmission through the west glazing, measured separately from the tracked sun patch.
+TAutoConsoleVariable<float> CVarWestSkyCd(TEXT("ash.Light.WestWindowSkyCd"), 18.f,
+    TEXT("Daytime diffuse sky contribution (cd) at the nave west transom in the inline Lumen scene."));
+bool UsingHardwareLumen()
+{
+    static const auto* Enabled = IConsoleManager::Get().FindTConsoleVariableDataInt(TEXT("r.Lumen.HardwareRayTracing"));
+    return IsRayTracingEnabled(GMaxRHIShaderPlatform) && Enabled && Enabled->GetValueOnGameThread() != 0;
+}
+#endif
 // World centimetres. Glazing seats, reveal widths and the door hinge come from
 // SourceArt/three/architecture.glb and doors/gatehouse. Only the daylight that
 // scatters THROUGH an opening is approximated. Directional sun/shadows stay real.
@@ -32,21 +44,85 @@ const FPortal Keys[] = {
     // Visible fire and west transom provide direction; these broad, diffuse-only sources
     // approximate transport from the firebox mouth / sky through stone, not a room light.
     {TEXT("HearthMouthReturn"), {-211,440,63}, 0, 88, 62, 780, 10.f, {1,.54f,.27f}},
-    {TEXT("NaveWestSkyReturn"), {1375,-1650,1060}, 0, 180, 240, 2240, 22.f, {.70f,.80f,1}}};
+    {TEXT("NaveWestSkyReturn"), {1375,-1650,1060}, 0, 180, 240, 2240, 22.f, {.70f,.80f,1}},
+    // Diffuse sky admitted at the low end of the open courtyard stair, not a B1 ambient fill.
+    {TEXT("CellarStairSky"), {940,-1055,-98}, -119, 133, 66, 810, 2.8f, {.72f,.80f,.90f}}};
 
-// Small non-emissive participating media. Local X points into the room. The
-// bounds are only a voxelization container; they have no surface in the framebuffer.
+// Width and height are wall-plane dimensions, in cm. The two gate panes use
+// their source GLB bounds and spring heights. The threshold follows the real leaf.
 struct FAirPocket
 {
-    FVector Mouth, End;
-    float Width, Height, Extinction;
+    FVector Mouth, Aim;
+    double Width, Height, Reach;
+    float Extinction;
+    FLinearColor Profile; // Arch spring, edge feather, downstream spread, depth decay.
 };
-const FAirPocket Air[] = {{{-197, 2, 210}, {-125, 327, 112}, 155, 157, .032f},
-                          {{58, 791, 210}, {52, 541, 121}, 143, 151, .022f},
-                          {{0, 2, 154}, {66, 355, 77}, 210, 185, .035f},
-                          // West window: a broad reservoir of dusty air. The existing, shadowed sun
-                          // through the lead and mullions (not a new chapel light) picks out the rays.
-                          {{1360, -1650, 1088.9}, {2210, -1280, 544}, 412, 470, .080f}};
+constexpr float GateApertureFog[] = {.17f, .14f, .09f};
+constexpr int32 NumGateApertures = UE_ARRAY_COUNT(GateApertureFog);
+constexpr int32 WestAir = NumGateApertures, StairAir = WestAir + 1;
+const FAirPocket Air[] = {
+    {{-197.8, 0, 209.35}, {0, 1, -.14}, 65, 119.3, 245, .042f, {.24f, .44f, .18f, 1.6f}},
+    {{58.4, 793, 216.4}, {0, -1, -.18}, 69, 131.2, 215, .032f, {.31f, .43f, .16f, 1.85f}},
+    {{0, 4, 145}, {0, 1, -.12}, 103, 158, 240, .023f, {.48f, .34f, .13f, 2.1f}},
+    // The directional key and masonry resolve the tracery; use the bounds of
+    // the great west aperture as an envelope, including the upper arch.
+    {{1338.54, -1650, 1088.9}, {.75, .35, -.5}, 373.2, 581.9, 1240, .047f, {.45f, .46f, .20f, 1.18f}},
+    // Cropped to the deep end of S1, never a continuous fog blanket under the courtyard.
+    {{810,-929,-78}, {.75,.35,-.5}, 354, 104, 218, .102f, {-1.f,.55f,1.f,0.f}},
+};
+static_assert(UE_ARRAY_COUNT(Air) == StairAir + 1);
+
+FTransform AirPath(const FAirPocket& Pocket, const FVector& Ray, bool bWest, FLinearColor& Projection)
+{
+    const FVector WallNormal = bWest ? FVector::ForwardVector : FVector::RightVector;
+    const FVector WallSide = bWest ? FVector::RightVector : FVector::ForwardVector;
+    const FRotator Rotation = Ray.Rotation();
+    const FVector Across = Rotation.RotateVector(FVector::RightVector);
+    const FVector Up = Rotation.RotateVector(FVector::UpVector);
+    const double ToWall = 1. / FVector::DotProduct(Ray, WallNormal);
+    const FVector AcrossAtWall = Across - Ray * (FVector::DotProduct(Across, WallNormal) * ToWall);
+    const FVector UpAtWall = Up - Ray * (FVector::DotProduct(Up, WallNormal) * ToWall);
+
+    // Project a padded wall rectangle onto the beam cross-section. The float3
+    // maps back into the original aperture, keeping its arch upright at oblique angles.
+    constexpr double Rim = 1.16;
+    const double Width = Rim * FMath::Abs(FVector::DotProduct(Across, WallSide)) * Pocket.Width;
+    const double Height = Rim * (FMath::Abs(FVector::DotProduct(Up, WallSide)) * Pocket.Width + Up.Z * Pocket.Height);
+    Projection = FLinearColor(
+        float(FVector::DotProduct(AcrossAtWall, WallSide) * Width / Pocket.Width),
+        float(AcrossAtWall.Z * Width / Pocket.Height), float(UpAtWall.Z * Height / Pocket.Height), 0.f);
+
+    // At the west reveal, let the near end overlap the inner face so the angled
+    // path starts inside the opening. The existing masonry shadows clip the light.
+    const double Start = bWest ? (1356. - Pocket.Mouth.X) * ToWall - 60. : 0.;
+    const FVector Entrance = Pocket.Mouth + Ray * Start;
+    double Depth = Pocket.Reach;
+    if (bWest)
+    {
+        // Clip the center path to the nave's flagstones and side walls.
+        Depth = FMath::Min(Depth, (65. - Entrance.Z) / Ray.Z);
+        if (Ray.Y > .01) Depth = FMath::Min(Depth, (-1138. - Entrance.Y) / Ray.Y);
+        if (Ray.Y < -.01) Depth = FMath::Min(Depth, (-2165. - Entrance.Y) / Ray.Y);
+    }
+    return FTransform(Rotation, Entrance + Ray * (Depth * .5), FVector(Depth, Width, Height) / 100.);
+}
+
+// The stair opens horizontally, unlike the window reveals. Sweep a soft horizontal slit
+// from the measured clear edge of S1 along the current key, cropping to the B1 east wall.
+// Projection carries its shear; profile.zw undoes that crop in the material's coordinates.
+FTransform StairPath(const FVector& Ray,FLinearColor& Projection,FLinearColor& Profile)
+{
+    const auto& P=Air[StairAir];
+    const FVector Shift=Ray*(P.Reach/FMath::Max(.25,-Ray.Z));
+    const FVector FullSize(P.Width+FMath::Abs(Shift.X),P.Height+FMath::Abs(Shift.Y),P.Reach);
+    const FVector FullMid=P.Mouth+FVector(.5*Shift.X,.5*Shift.Y,-.5*P.Reach);
+    FVector Size=FullSize, Mid=FullMid;
+    const double Trim=FMath::Clamp(FullMid.X+.5*Size.X-1060.,0.,.72*Size.X);
+    Size.X-=Trim; Mid.X-=.5*Trim;
+    Projection=FLinearColor(Shift.X/FullSize.X,Shift.Y/FullSize.Y,0,0);
+    Profile=P.Profile; Profile.B=Size.X/FullSize.X; Profile.A=-Trim/FullSize.X;
+    return FTransform(FRotator::ZeroRotator,Mid,Size/100.);
+}
 
 // Large castle-wide sections give the software Lumen scene little useful interior
 // thickness. Register room-scale solids for *indirect* rays only. No visible art,
@@ -76,6 +152,8 @@ int32 AddOccluders(AActor* Owner)
         C->bAffectDistanceFieldLighting = true;
         C->SetAffectDynamicIndirectLighting(true);
         C->SetAffectIndirectLightingWhileHidden(true);
+        // The coarse software-GI solid is not the visible receiver for a direct shadow ray.
+        C->SetVisibleInRayTracing(false);
         C->SetHiddenInGame(true);
         C->RegisterComponent();
         ++Count;
@@ -158,7 +236,7 @@ void UAshGatehouseDaylight::BeginPlay()
         auto* L = NewObject<URectLightComponent>(GetOwner(), FName(K.Name));
         GetOwner()->AddInstanceComponent(L);
         L->SetMobility(EComponentMobility::Movable);
-        L->SetWorldLocationAndRotation(K.Center, FRotator(I == 4 ? 62.f : I == 5 ? 12.f : I == 6 ? -38.f : 0.f, K.Yaw, 0));
+        L->SetWorldLocationAndRotation(K.Center, FRotator(I == 4 ? 62.f : I == 5 ? 12.f : I == 6 ? -38.f : I == 7 ? -22.f : 0.f, K.Yaw, 0));
         L->SetIntensityUnits(ELightUnits::Candelas);
         L->SetIntensity(0);
         L->SetVisibility(false);
@@ -169,8 +247,15 @@ void UAshGatehouseDaylight::BeginPlay()
         L->SetBarnDoorAngle(52);
         L->SetLightColor(K.Tint);
         L->SetCastShadows(true);
-        L->SetCastVolumetricShadow(I < 3);
-        L->SetVolumetricScatteringIntensity(I < 3 ? .32f : 0.f);
+        // The courtyard-facing quarry is a real 49 x 85 cm emitter. Resolve its
+        // penumbra on the stones/trestles with inline shadow rays on the cooked
+        // Metal cinematic path; the opposite window, bounce cards and sun stay VSM.
+#if PLATFORM_MAC && RHI_RAYTRACING
+        if (I == 0 && !GIsEditor)
+            L->SetCastRaytracedShadows(ECastRayTracedShadow::Enabled);
+#endif
+        L->SetCastVolumetricShadow(I < NumGateApertures || I == 7);
+        L->SetVolumetricScatteringIntensity(I == 7 ? .70f : 0.f);
         L->SetIndirectLightingIntensity(I < 3 ? .85f : 0.f);
         // The open doorway term in the web scene integrates diffuse aperture
         // transport. This UE rect represents that transport, not a visible panel.
@@ -204,13 +289,15 @@ void UAshGatehouseDaylight::BeginPlay()
         nullptr, TEXT("/Game/ThreePlayable/Atmosphere/Materials/M_AW_ApertureAir.M_AW_ApertureAir"));
     auto* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
     if (bMakeAir && Volume && Cube)
-        for (const FAirPocket& A : Air)
+        for (int32 I = 0; I < UE_ARRAY_COUNT(Air); ++I)
         {
+            const FAirPocket& Pocket = Air[I];
+            const bool bWest = I == WestAir;
             auto* C = NewObject<UStaticMeshComponent>(GetOwner());
             GetOwner()->AddInstanceComponent(C);
             C->SetMobility(EComponentMobility::Movable);
             C->SetStaticMesh(Cube);
-            C->SetCullDistance(AirBounds.Num() == 3 ? 4200.f : 2200.f);
+            C->SetCullDistance(bWest ? 4200.f : I == StairAir ? 1220.f : 2200.f);
             C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
             C->SetCanEverAffectNavigation(false);
             C->SetGenerateOverlapEvents(false);
@@ -222,9 +309,11 @@ void UAshGatehouseDaylight::BeginPlay()
             auto* M = UMaterialInstanceDynamic::Create(Volume, C);
             C->SetMaterial(0, M);
             C->SetVisibility(false);
-            const FVector D = A.End - A.Mouth;
-            C->SetWorldTransform(
-                FTransform(D.Rotation(), (A.End + A.Mouth) * .5, FVector(D.Size(), A.Width, A.Height) / 100.));
+            FLinearColor Projection, Profile=Pocket.Profile;
+            C->SetWorldTransform(I==StairAir ? StairPath(Pocket.Aim.GetSafeNormal(),Projection,Profile)
+                : AirPath(Pocket,Pocket.Aim.GetSafeNormal(),bWest,Projection));
+            M->SetVectorParameterValue(TEXT("AirProjection"),Projection);
+            M->SetVectorParameterValue(TEXT("AirProfile"),Profile);
             C->RegisterComponent();
             AirMaterials.Add(M);
             AirBounds.Add(C);
@@ -261,49 +350,89 @@ void UAshGatehouseDaylight::TickComponent(float Dt, ELevelTick Tick, FActorCompo
         if (!FMath::IsNearlyEqual(R->Intensity,Cd,.008f)) R->SetIntensity(Cd);
         if (R->IsVisible() != (Cd>.015f)) R->SetVisibility(Cd>.015f);
     }
-    // The volume is a reservoir of scattering dust, not an emissive cone. Track the
-    // actual west-window light path (and stop at the north wall or flags). At dusk the
-    // key swings behind this wall: remove the pocket rather than lighting empty air.
-    if (AirBounds.IsValidIndex(3))
-    {
-        constexpr int32 West = 3;
-        const FVector Ray = -Sky.SunDirection.GetSafeNormal();
-        const FAirPocket& Pocket = Air[West];
-        const FVector Mouth = Pocket.Mouth;
-        const float IntoRoom = FMath::SmoothStep(.12f, .48f, float(Ray.X));
-        const float BelowHead = FMath::SmoothStep(.04f, .32f, float(-Ray.Z));
-        const float Density = Pocket.Extinction * Day * IntoRoom * BelowHead * Sky.KeyPresence;
-        auto* Bounds = AirBounds[West].Get();
-        if (Density > .001f)
-        {
-            double Length = FMath::Min(1470., (65.-Mouth.Z) / Ray.Z);
-            if (Ray.Y > .01) Length = FMath::Min(Length, (-1138.-Mouth.Y) / Ray.Y);
-            if (Ray.Y < -.01) Length = FMath::Min(Length, (-2165.-Mouth.Y) / Ray.Y);
-            const FTransform Path(Ray.Rotation(), Mouth + Ray * (.5 * Length), FVector(Length, Pocket.Width, Pocket.Height) / 100.);
-            if (!Bounds->GetComponentTransform().Equals(Path, .01)) Bounds->SetWorldTransform(Path);
-            AirMaterials[West]->SetScalarParameterValue(TEXT("AirDensity"), Density);
-        }
-        if (Bounds->IsVisible() != (Density > .001f)) Bounds->SetVisibility(Density > .001f);
-    }
+    const float Dust = FMath::Clamp(Director->GetSuspendedDustStrength(), 0.f, 1.f);
+    const float FogDay = 1.f - FMath::SmoothStep(.025f, .15f, Sky.StarIntensity);
+    const float AirDay = Day * FogDay;
     const float Threshold = Pawn.IsValid() ? Pawn->GatehouseLeafAmount() : 0.f;
-    if (!FMath::IsNearlyEqual(LastDay, Day, .003f) || !FMath::IsNearlyEqual(LastThreshold, Threshold, .003f) ||
-        (Day == 0 && LastDay != 0) || (Threshold == 0 && LastThreshold != 0))
+    if (AirBounds.IsValidIndex(WestAir))
     {
-        for (int32 I = 0; I < FMath::Min(3, AirBounds.Num()); ++I)
+        const FAirPocket& Pocket = Air[WestAir];
+        const FVector Ray = -Sky.SunDirection.GetSafeNormal();
+        const float IntoRoom = FMath::SmoothStep(.24f, .53f, float(Ray.X));
+        const float Downward = FMath::SmoothStep(.10f, .33f, float(-Ray.Z));
+        const float Density = Pocket.Extinction * AirDay * IntoRoom * Downward * Sky.KeyPresence * (1.f + .85f * Dust);
+        auto* Bounds = AirBounds[WestAir].Get();
+        auto* Material = AirMaterials[WestAir].Get();
+        const bool bVisible = Density > .001f;
+        if (bVisible)
         {
-            const float Strength = Day * (I == 2 ? Threshold : 1.f);
-            AirMaterials[I]->SetScalarParameterValue(TEXT("AirDensity"), Air[I].Extinction * Strength);
-            AirBounds[I]->SetVisibility(Strength > .003f);
+            FLinearColor Projection;
+            const FTransform Path = AirPath(Pocket, Ray, true, Projection);
+            const FTransform& Prev = Bounds->GetComponentTransform();
+            if (!Prev.GetLocation().Equals(Path.GetLocation(), 1.0) || !Prev.GetScale3D().Equals(Path.GetScale3D(), .015) ||
+                !Prev.GetRotation().Equals(Path.GetRotation(), .001))
+            {
+                Bounds->SetWorldTransform(Path);
+                Material->SetVectorParameterValue(TEXT("AirProjection"), Projection);
+            }
         }
-        LastDay = Day;
-        LastThreshold = Threshold;
+        const float AppliedDensity = bVisible ? Density : 0.f;
+        if (!FMath::IsNearlyEqual(LastWestDensity, AppliedDensity, .001f) || Bounds->IsVisible() != bVisible)
+        {
+            Material->SetScalarParameterValue(TEXT("AirDensity"), AppliedDensity);
+            LastWestDensity = AppliedDensity;
+        }
+        if (Bounds->IsVisible() != bVisible) Bounds->SetVisibility(bVisible);
     }
+    if (AirBounds.IsValidIndex(StairAir) && AirDay>.001f)
+    {
+        const FVector Ray=-Sky.SunDirection.GetSafeNormal();
+        if (Ray.Z<-.25)
+        {
+            FLinearColor Projection,Profile;
+            const FTransform Path=StairPath(Ray,Projection,Profile);
+            auto* C=AirBounds[StairAir].Get();
+            if(!C->GetComponentLocation().Equals(Path.GetLocation(),.45) ||
+               !C->GetComponentScale().Equals(Path.GetScale3D(),.008))
+            {
+                C->SetWorldTransform(Path);
+                AirMaterials[StairAir]->SetVectorParameterValue(TEXT("AirProjection"),Projection);
+                AirMaterials[StairAir]->SetVectorParameterValue(TEXT("AirProfile"),Profile);
+            }
+        }
+    }
+    if (!FMath::IsNearlyEqual(LastDust, Dust, .003f) || !FMath::IsNearlyEqual(LastDay, AirDay, .003f) ||
+        !FMath::IsNearlyEqual(LastThreshold, Threshold, .003f) ||
+        (AirDay == 0 && LastDay != 0) || (Threshold == 0 && LastThreshold != 0))
+    {
+        for (int32 I = 0; I < FMath::Min(NumGateApertures, AirBounds.Num()); ++I)
+        {
+            const float Strength = AirDay * (I == 2 ? Threshold : 1.f);
+            const float Density = Air[I].Extinction * Strength * (1.f + .65f * Dust);
+            const bool bVisible = Density > .0005f;
+            AirMaterials[I]->SetScalarParameterValue(TEXT("AirDensity"), bVisible ? Density : 0.f);
+            if (AirBounds[I]->IsVisible() != bVisible) AirBounds[I]->SetVisibility(bVisible);
+        }
+        if (AirBounds.IsValidIndex(StairAir))
+        {
+            const float Density=Air[StairAir].Extinction*AirDay*(.90f+.30f*Dust);
+            const bool Show=Density>.0005f;
+            AirMaterials[StairAir]->SetScalarParameterValue(TEXT("AirDensity"),Show ? Density : 0.f);
+            AirBounds[StairAir]->SetVisibility(Show);
+        }
+        LastDay = AirDay;
+        LastThreshold = Threshold;
+        LastDust = Dust;
+    }
+    // These rects also light the base fog beyond the aperture media. Fade that
+    // contribution independently of the rects' diffuse lighting after sunset.
     for (int32 I = 0; I < Portals.Num(); ++I)
     {
         const float Open = I == 2 ? Threshold : 1.f;
         const float Night=FMath::SmoothStep(.14f,.94f,Sky.StarIntensity);
         float Level=(Day+Night*(I<2 ? .23f : I==2 ? .11f : .13f))*Open;
-        if(I==5) {
+        if(I==7) Level=AirDay; // no artificial skylight at night
+        else if(I==5) {
             const auto* D=Pawn.IsValid() ? &Pawn->DayState() : nullptr;
             const float Fuel=(!D||!D->Hearth.Lit) ? 0.f : D->Phase==Ashen::EDayPhase::Night ?
                 FMath::SmoothStep(0.f,6.f,float(D->Hearth.Burn))*(.45f+.55f*FMath::Clamp(float(D->Hearth.Burn/120.),0.f,1.f)) : 1.f;
@@ -312,9 +441,26 @@ void UAshGatehouseDaylight::TickComponent(float Dt, ELevelTick Tick, FActorCompo
             // Sunlit glass already models a daylight path. Reserve the wide blue return
             // for moonlight rather than lighting every pew from a second daytime sky.
             Level = FMath::Lerp(.10f, 1.f, Night);
+#if PLATFORM_MAC && RHI_RAYTRACING
+            if (UsingHardwareLumen())
+            {
+                // A DF shell bleeds some sky into the room; a triangle wall does not. Admit
+                // the missing diffuse sky only through this measured opening, with its own
+                // soft shadows. No EV, specular, fog, night or sun-patch boost.
+                const float SkyCd = FMath::Clamp(CVarWestSkyCd.GetValueOnGameThread(), 0.f, 300.f);
+                Level = FMath::Lerp(Day * SkyCd / Keys[I].Cd, 1.f, Night);
+            }
+#endif
         }
         const float Cd = Keys[I].Cd * Level;
         auto* L = Portals[I].Get();
+        if (I < NumGateApertures)
+        {
+            const float Fog = GateApertureFog[I] * FogDay;
+            if (!FMath::IsNearlyEqual(L->VolumetricScatteringIntensity, Fog, .001f) ||
+                (Fog == 0.f && L->VolumetricScatteringIntensity != 0.f))
+                L->SetVolumetricScatteringIntensity(Fog);
+        }
         if (!FMath::IsNearlyEqual(L->Intensity, Cd, .002f))
             L->SetIntensity(Cd);
         if (L->IsVisible() != (Cd > .005f))

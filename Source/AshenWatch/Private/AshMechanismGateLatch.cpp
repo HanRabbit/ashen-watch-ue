@@ -1,6 +1,7 @@
 #include "AshMechanismGateLatch.h"
 
 #include "AshDay.h"
+#include "AshThresholdCraft.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -53,7 +54,7 @@ AAshMechanismGateLatch::AAshMechanismGateLatch()
 	BoltKnob->SetCanEverAffectNavigation(false);
 
 	Keeper = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Jamb Keeper"));
-	Keeper->SetupAttachment(DoorRoot);
+	Keeper->SetupAttachment(SceneRoot);
 	Keeper->SetMobility(EComponentMobility::Movable);
 	Keeper->SetRelativeLocation(FVector(168.0f, -18.0f, 125.0f));
 	Keeper->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -114,8 +115,17 @@ AAshMechanismGateLatch::AAshMechanismGateLatch()
 void AAshMechanismGateLatch::BeginPlay()
 {
 	Super::BeginPlay();
-	ResolveDoorActor();
 	UpdateDoorFollow();
+	if (const AActor* Door = ResolveDoorActor(); bFollowDoorActor && Door && Keeper->GetStaticMesh()
+		&& Door->GetActorLocation().Equals(AshThreshold::GatehouseHinge, .25))
+	{
+		// The strike plate seats on the courtyard face of the stationary jamb.
+		Keeper->SetWorldLocationAndRotation(FVector(86, -53, 128), FRotator::ZeroRotator);
+		if (bHideLegacyOnBeginPlay)
+		{
+			HideTaggedActors({FName(TEXT("AW_Prop_gatehouseKeeper"))}, true);
+		}
+	}
 	UpdateBolt(0.0f);
 }
 

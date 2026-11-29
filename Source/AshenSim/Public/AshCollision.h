@@ -167,9 +167,10 @@ ASHENSIM_API double CameraClearT(
 	double BY,
 	const FDoors& Doors);
 
-/** Shoulder camera only: also bound the boom against the round well and nave columns.
+/** Shoulder camera only: also test the round well, nave columns and any mounted dressing.
  * Does not change the original Web parity ray or any player/AI collision. Same argument order as CameraClearT. */
-ASHENSIM_API double ShoulderCameraClearT(double AX, double AZ, double AY, double BX, double BZ, double BY, const FDoors& Doors);
+ASHENSIM_API double ShoulderCameraClearT(double AX, double AZ, double AY, double BX, double BZ, double BY, const FDoors& Doors,
+	const FCollisionBoxes* Dressing = nullptr);
 
 /** Minimum boom endpoint height when a high walkway guard crosses the player's sightline; -inf elsewhere. */
 ASHENSIM_API double ShoulderRailEyeFloor(double AX, double AZ, double PivotY, double BX, double BZ);

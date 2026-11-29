@@ -5,6 +5,7 @@ Outputs, beside SourceArt/ash-yard/ash_yard_meshes.json:
   AshYardDetails.glb       four source meshes (mud, grate, curb, bed)
   footprint_mask.png       RGBA decal mask, 512 x 512
   footprint_normal.png     tangent-space normal derived from the same mask
+  mud_coverage.png          RGBA UE control texture, 512 x 704
   contact_mask.png         diagnostic view of the exact CPU IsMud survey
 
 No third-party Python package is required.
@@ -199,6 +200,15 @@ def main() -> None:
     png_write(source / "footprint_mask.png", mask)
     png_write(source / "footprint_normal.png", normal)
 
+    coverage_meta = payload["stats"]["mudCoverageTexture"]
+    coverage_width, coverage_height = coverage_meta["width"], coverage_meta["height"]
+    coverage_raw = np.fromfile(source / coverage_meta["file"], dtype=np.uint8)
+    expected = coverage_width * coverage_height * 4
+    if coverage_raw.size != expected:
+        raise ValueError(f'mud coverage needs {expected} RGBA bytes, got {coverage_raw.size}')
+    png_write(source / 'mud_coverage.png', coverage_raw.reshape(coverage_height, coverage_width, 4))
+    (source / coverage_meta['file']).unlink()
+
     meta = json.loads((source / "contact_mask.json").read_text())
     bits = np.fromfile(source / "contact_mask.bin", dtype=np.uint8)
     width, height = meta["width"], meta["height"]
@@ -211,6 +221,7 @@ def main() -> None:
         f"glb={source / 'AshYardDetails.glb'}",
         f"mask={width}x{height}",
         f"footprint=512x512",
+        f"coverage={coverage_width}x{coverage_height}",
     )
 
 

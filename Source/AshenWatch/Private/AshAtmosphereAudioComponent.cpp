@@ -5,6 +5,7 @@
 #include "Components/AudioComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
+#include "Misc/CommandLine.h"
 #include "Kismet/GameplayStatics.h"
 #include "Sound/SoundAttenuation.h"
 #include "Sound/SoundBase.h"
@@ -13,6 +14,9 @@
 
 namespace
 {
+// Trim established from the packaged stereo submix, before the user volume fader.
+// Keep platform headroom and natural transient crest factors intact.
+constexpr float FieldMixTrim = 1.85f;
 const TCHAR* const AudioRoot = TEXT("/Game/ThreePlayable/Atmosphere/Audio/");
 
 bool ReadSound(TObjectPtr<USoundBase>& OutSound, const TCHAR* AssetName)
@@ -39,10 +43,6 @@ void AddCue(
 	}
 }
 
-float Pulse(const double Time, const float Rate, const float Phase)
-{
-	return 0.5f + 0.5f * FMath::Sin(static_cast<float>(Time) * Rate + Phase);
-}
 }
 
 UAshAtmosphereAudioComponent::UAshAtmosphereAudioComponent()
@@ -50,10 +50,10 @@ UAshAtmosphereAudioComponent::UAshAtmosphereAudioComponent()
 	PrimaryComponentTick.bCanEverTick = true;
 	PrimaryComponentTick.TickGroup = TG_PostPhysics;
 
-	// Long-form, hand-baked sound beds. They are deliberately real wave assets,
-	// not a runtime synthesizer, and are cooked by the CDO references.
+	// Licensed field recordings; CDO references keep the exact mastered takes in the cook.
 	AddCue(LoopCues, TEXT("wind"), TEXT("AMB_Wind"));
 	AddCue(LoopCues, TEXT("fire"), TEXT("AMB_Fire"));
+	AddCue(LoopCues, TEXT("cellar"), TEXT("AMB_Cellar"));
 	AddCue(LoopCues, TEXT("chapel"), TEXT("AMB_Chapel"));
 	AddCue(LoopCues, TEXT("tension"), TEXT("AMB_Tension"));
 	AddCue(LoopCues, TEXT("grey"), TEXT("AMB_GreyDrone"));
@@ -66,6 +66,8 @@ UAshAtmosphereAudioComponent::UAshAtmosphereAudioComponent()
 	AddCue(SfxCues, TEXT("gate"), TEXT("SFX_Gate"));
 	AddCue(SfxCues, TEXT("bolt"), TEXT("SFX_Bolt"));
 	AddCue(SfxCues, TEXT("pour"), TEXT("SFX_Pour"));
+	AddCue(SfxCues, TEXT("lantern-raise"), TEXT("SFX_LanternRaise"));
+	AddCue(SfxCues, TEXT("lantern-lower"), TEXT("SFX_LanternLower"));
 	AddCue(SfxCues, TEXT("light"), TEXT("SFX_Light"));
 	AddCue(SfxCues, TEXT("snuff"), TEXT("SFX_Snuff"));
 	AddCue(SfxCues, TEXT("eat"), TEXT("SFX_Eat"));
@@ -97,6 +99,19 @@ UAshAtmosphereAudioComponent::UAshAtmosphereAudioComponent()
 	AddCue(SfxCues, TEXT("footstep-wood-1"), TEXT("SFX_Footstep_Wood_01"));
 	AddCue(SfxCues, TEXT("footstep-wood-2"), TEXT("SFX_Footstep_Wood_02"));
 	AddCue(SfxCues, TEXT("footstep-wood-3"), TEXT("SFX_Footstep_Wood_03"));
+	AddCue(SfxCues, TEXT("door-close"), TEXT("SFX_DoorClose"));
+	AddCue(SfxCues, TEXT("gate-close"), TEXT("SFX_GateClose"));
+	AddCue(SfxCues, TEXT("cloth-1"), TEXT("SFX_Cloth_01"));
+	AddCue(SfxCues, TEXT("cloth-2"), TEXT("SFX_Cloth_02"));
+	AddCue(SfxCues, TEXT("run-wood-1"), TEXT("SFX_Run_Wood_01"));
+	AddCue(SfxCues, TEXT("run-wood-2"), TEXT("SFX_Run_Wood_02"));
+	AddCue(SfxCues, TEXT("run-wood-3"), TEXT("SFX_Run_Wood_03"));
+	AddCue(SfxCues, TEXT("run-stone-1"), TEXT("SFX_Run_Stone_01"));
+	AddCue(SfxCues, TEXT("run-stone-2"), TEXT("SFX_Run_Stone_02"));
+	AddCue(SfxCues, TEXT("run-stone-3"), TEXT("SFX_Run_Stone_03"));
+	AddCue(SfxCues, TEXT("run-mud-1"), TEXT("SFX_Run_Mud_01"));
+	AddCue(SfxCues, TEXT("run-mud-2"), TEXT("SFX_Run_Mud_02"));
+	AddCue(SfxCues, TEXT("run-mud-3"), TEXT("SFX_Run_Mud_03"));
 }
 
 void UAshAtmosphereAudioComponent::BeginPlay()
@@ -104,15 +119,6 @@ void UAshAtmosphereAudioComponent::BeginPlay()
 	Super::BeginPlay();
 	CreateAttenuation();
 
-	// Authored loops are plain SoundWaves so the package has no cue graph/editor
-	// dependency. Marking them here is safe because each wave is dedicated to looping.
-	for (const TPair<FName, TObjectPtr<USoundBase>>& Pair : LoopCues)
-	{
-		if (USoundWave* Wave = Cast<USoundWave>(Pair.Value))
-		{
-			Wave->bLooping = true;
-		}
-	}
 	EnsureLoopPlayers();
 	AutoSampleAshDay();
 	ApplyLoopTargets();
@@ -128,7 +134,6 @@ void UAshAtmosphereAudioComponent::TickComponent(
 	{
 		return;
 	}
-	AmbientPulseTime += DeltaTime;
 	if (bAutoTrackAshDay)
 	{
 		AutoSampleAshDay();
@@ -145,7 +150,19 @@ void UAshAtmosphereAudioComponent::TickComponent(
 		const float Target = TargetLoopVolumes.FindRef(Pair.Key);
 		const float Next = FMath::FInterpTo(Current, Target, DeltaTime, GainInterpSpeed);
 		CurrentLoopVolumes.Add(Pair.Key, Next);
-		Pair.Value->SetVolumeMultiplier(Next);
+		// Do not submit (or restart) a sound at zero gain. Fade to silence before
+		// relinquishing its mixer voice, and enter long room beds at varied offsets.
+		if (Next > 0.0005f)
+		{
+			Pair.Value->SetVolumeMultiplier(Next * FieldMixTrim);
+			if (!Pair.Value->IsPlaying())
+			{
+				const USoundWave* Wave = Cast<USoundWave>(Pair.Value->Sound);
+				const float Seconds = Wave ? Wave->Duration : 0.f;
+				Pair.Value->Play(FMath::FRandRange(0.f, FMath::Max(0.f, Seconds - 0.1f)));
+			}
+		}
+		else if (Pair.Value->IsPlaying()) Pair.Value->Stop();
 	}
 }
 
@@ -205,18 +222,22 @@ bool UAshAtmosphereAudioComponent::PlaySfxAt(
 	{
 		return false;
 	}
-	UGameplayStatics::SpawnSoundAtLocation(
+	UAudioComponent* Voice = UGameplayStatics::SpawnSoundAtLocation(
 		this,
 		*Sound,
 		Location,
 		FRotator::ZeroRotator,
-		MasterVolume * FMath::Max(0.0f, VolumeScale),
-		FMath::FRandRange(0.97f, 1.03f),
+		FieldMixTrim * MasterVolume * FMath::Max(0.0f, VolumeScale),
+		1.f,
 		0.0f,
 		SpatialAttenuation,
 		nullptr,
 		true);
-	return true;
+#if !UE_BUILD_SHIPPING
+	static const bool bLogTakes = FParse::Param(FCommandLine::Get(), TEXT("AshReviewSound"));
+	if (Voice && bLogTakes) UE_LOG(LogTemp, Display, TEXT("AshFieldTake: %s"), *CueId.ToString());
+#endif
+	return Voice != nullptr;
 }
 
 bool UAshAtmosphereAudioComponent::PlaySfx2D(
@@ -233,16 +254,20 @@ bool UAshAtmosphereAudioComponent::PlaySfx2D(
 	{
 		return false;
 	}
-	UGameplayStatics::SpawnSound2D(
+	UAudioComponent* Voice = UGameplayStatics::SpawnSound2D(
 		this,
 		*Sound,
-		MasterVolume * FMath::Max(0.0f, VolumeScale),
-		FMath::FRandRange(0.98f, 1.02f),
+		FieldMixTrim * MasterVolume * FMath::Max(0.0f, VolumeScale),
+		1.f,
 		0.0f,
 		nullptr,
 		false,
 		true);
-	return true;
+#if !UE_BUILD_SHIPPING
+	static const bool bLogTakes = FParse::Param(FCommandLine::Get(), TEXT("AshReviewSound"));
+	if (Voice && bLogTakes) UE_LOG(LogTemp, Display, TEXT("AshFieldTake: %s"), *CueId.ToString());
+#endif
+	return Voice != nullptr;
 }
 
 bool UAshAtmosphereAudioComponent::PlayWindChain(
@@ -258,11 +283,18 @@ bool UAshAtmosphereAudioComponent::PlayWindChain(
 
 bool UAshAtmosphereAudioComponent::PlayFootstep(const bool bWood, const bool bSprint, const bool bMud)
 {
-	const int32 Variant = FootstepIndex++ % 3 + 1;
+	if (bPaused || !bEnableOneShots) return false;
+	const int32 Bank = (bMud ? 0 : bWood ? 1 : 2) + (bSprint ? 3 : 0);
+	int32& Previous = LastFootTake[Bank];
+	Previous = Previous ? 1 + (Previous - 1 + FMath::RandRange(1, 2)) % 3 : FMath::RandRange(1, 3);
 	const TCHAR* Surface = bMud ? TEXT("mud") : bWood ? TEXT("wood") : TEXT("stone");
-	const FName CueId(*FString::Printf(TEXT("footstep-%s-%d"), Surface, Variant));
-	const float Level = (bSprint ? 0.62f : 0.36f) * (bMud ? 1.08f : 1.0f);
-	return PlaySfx2D(CueId, true, Level * FMath::FRandRange(0.92f, 1.08f));
+	const FName CueId(*FString::Printf(TEXT("%s-%s-%d"), bSprint ? TEXT("run") : TEXT("footstep"), Surface, Previous));
+	const bool bPlayed = PlaySfx2D(CueId, true, bSprint ? .76f : .58f);
+	if (bPlayed && (++ClothStep % 2 == 0))
+	{
+		PlaySfx2D((ClothStep & 2) ? TEXT("cloth-1") : TEXT("cloth-2"), true, bSprint ? .22f : .12f);
+	}
+	return bPlayed;
 }
 
 void UAshAtmosphereAudioComponent::SetPaused(const bool bNewPaused)
@@ -313,14 +345,16 @@ void UAshAtmosphereAudioComponent::ApplyLoopTargets()
 	const float Night = FMath::Max(NightAmount, bNight ? 1.0f : 0.0f);
 	const float Wind =
 		Zone == EAshAtmosphereZone::None ? 0.0f
-		: Zone == EAshAtmosphereZone::Courtyard ? FMath::Lerp(0.40f, 0.56f, Night)
-		: FMath::Lerp(0.10f, 0.15f, Night);
-	const float Fire = Zone == EAshAtmosphereZone::Gatehouse && bHearthLit ? FMath::Lerp(0.14f, 0.23f, Night) : 0.0f;
-	const float Chapel = Zone == EAshAtmosphereZone::Chapel ? 0.30f : 0.0f;
-	const float Tension = Threat * 0.36f;
+		: Zone == EAshAtmosphereZone::Cellar ? 0.0f
+		: Zone == EAshAtmosphereZone::Courtyard ? FMath::Lerp(0.48f, 0.58f, Night)
+		: FMath::Lerp(0.075f, 0.11f, Night);
+	const float Fire = Zone == EAshAtmosphereZone::Gatehouse && bHearthLit ? FMath::Lerp(0.44f, 0.52f, Night) : 0.0f;
+	const float Chapel = Zone == EAshAtmosphereZone::Chapel ? 0.54f : 0.0f;
+	const float Tension = Threat * 0.19f;
 	const float Grey = GreyNear * FMath::Lerp(0.30f, 0.48f, Night);
-	const float Wraith = WraithNear * (0.08f + 0.08f * Pulse(AmbientPulseTime, 7.0f, 0.0f));
+	const float Wraith = WraithNear * 0.32f;
 
+	TargetLoopVolumes.Add(TEXT("cellar"), Zone == EAshAtmosphereZone::Cellar ? .50f * Duck * MasterVolume : 0.f);
 	TargetLoopVolumes.Add(TEXT("wind"), Wind * Duck * MasterVolume);
 	TargetLoopVolumes.Add(TEXT("fire"), Fire * Duck * MasterVolume);
 	TargetLoopVolumes.Add(TEXT("chapel"), Chapel * Duck * MasterVolume);
@@ -346,8 +380,16 @@ void UAshAtmosphereAudioComponent::AutoSampleAshDay()
 
 	const Ashen::FDayState& Day = Pawn->DayState();
 	const Ashen::FWalker& Walker = Pawn->Pose();
+	for (const auto& Ghost : Pawn->GhostState().Ghosts)
+	{
+		const bool bGrey = Ghost.Kind == Ashen::EGhostKind::Grey;
+		if (UAudioComponent* Bed = LoopPlayers.FindRef(bGrey ? TEXT("grey") : TEXT("wraith")))
+		{
+			Bed->SetWorldLocation(FVector(Ghost.X * 100., -Ghost.Z * 100., Ghost.Y * 100. + (bGrey ? 150. : 55.)));
+		}
+	}
 	const Ashen::ERegion Region = Ashen::RegionAt3(Walker.X, Walker.Z, Walker.Floor);
-	Zone = Region == Ashen::ERegion::Gatehouse
+	Zone = Walker.Floor == Ashen::EFloor::B1 ? EAshAtmosphereZone::Cellar : Region == Ashen::ERegion::Gatehouse
 		? EAshAtmosphereZone::Gatehouse
 		: Region == Ashen::ERegion::Chapel
 			? EAshAtmosphereZone::Chapel
@@ -366,17 +408,6 @@ void UAshAtmosphereAudioComponent::AutoSampleAshDay()
 	}
 }
 
-void UAshAtmosphereAudioComponent::SetLoopVolume(const FName CueId, const float Target01) const
-{
-	if (const TObjectPtr<UAudioComponent>* Player = LoopPlayers.Find(CueId))
-	{
-		if (*Player)
-		{
-			(*Player)->SetVolumeMultiplier(FMath::Clamp(Target01, 0.0f, 1.0f));
-		}
-	}
-}
-
 UAudioComponent* UAshAtmosphereAudioComponent::CreateLoopPlayer(const FName CueId, USoundBase* Sound)
 {
 	AActor* Owner = GetOwner();
@@ -390,13 +421,27 @@ UAudioComponent* UAshAtmosphereAudioComponent::CreateLoopPlayer(const FName CueI
 		return nullptr;
 	}
 	Player->bAutoActivate = false;
-	Player->bAllowSpatialization = false;
+	const bool bLocalFire = CueId == TEXT("fire");
+	const bool bShade = CueId == TEXT("grey") || CueId == TEXT("wraith");
+	Player->bAllowSpatialization = bLocalFire || bShade;
+	if (bShade)
+	{
+		// The pawn already supplies the 16 m proximity envelope. Pan at the body,
+		// without applying the same distance gain a second time.
+		Player->bOverrideAttenuation = true;
+		Player->AttenuationOverrides = SpatialAttenuation->Attenuation;
+		Player->AttenuationOverrides.bAttenuate = false;
+	}
+	if (bLocalFire)
+	{
+		Player->AttenuationSettings = SpatialAttenuation;
+		Player->SetWorldLocation(FVector(-220., 440., 90.)); // gatehouse hearth (simulation metres -> UE cm)
+	}
 	Player->bIsUISound = false;
 	Player->SetSound(Sound);
 	Owner->AddInstanceComponent(Player);
 	Player->RegisterComponent();
 	Player->SetVolumeMultiplier(0.0f);
-	Player->Play(0.0f);
 	return Player;
 }
 

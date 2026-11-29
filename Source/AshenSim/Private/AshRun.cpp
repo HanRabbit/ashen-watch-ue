@@ -5,6 +5,8 @@ namespace Ashen
 void StepRun(FDayState &S, FWalker &P, FGhostWorld &G, const FRunInput &I)
 {
     const bool WasHurt = S.HurtFlash > 0;
+    if (!I.UseHeld) S.Relief.bAwaitRelease=false;
+    if (S.IsUiPaused() || S.IsTerminal()) { ClearWatchHold(S); S.Relief.bAwaitRelease=I.UseHeld; }
     if (S.IsTerminal() || S.bExternalPause)
         return;
     BeginDayStep(S, FixedDt);
@@ -36,7 +38,12 @@ void StepRun(FDayState &S, FWalker &P, FGhostWorld &G, const FRunInput &I)
         else if (!S.bDayStepActive || S.IsUiPaused())
             continue;
         else if (A == ERunAction::Use)
-            Interact(S, P.X, P.Y, P.Z, P.Floor, I.Yaw);
+        {
+            // A held key also emits a pressed edge. Do not let that edge operate an unrelated prop.
+            const auto TargetHold=WatchHoldAt(S,P,I.Yaw);
+            if (TargetHold==EWatchHold::None) Interact(S, P.X, P.Y, P.Z, P.Floor, I.Yaw);
+            else if (TargetHold==EWatchHold::Hatch && S.Relief.Ledger==0) UseRelief(S,EInteractId::Cellar);
+        }
         else if (A == ERunAction::Light)
             ToggleLantern(S);
         else if (A == ERunAction::Eat)
@@ -54,7 +61,8 @@ void StepRun(FDayState &S, FWalker &P, FGhostWorld &G, const FRunInput &I)
         EndDayStep(S, FixedDt);
         return;
     }
-    SetLanternRaised(S, I.Raise);
+    const auto Hold=I.UseHeld && !S.Relief.bAwaitRelease ? WatchHoldAt(S,P,I.Yaw) : EWatchHold::None;
+    SetLanternRaised(S, I.Raise || Hold==EWatchHold::North || Hold==EWatchHold::East);
     ApplyHeldLanternBurn(S, FixedDt);
     StepWalk(P, S.Doors, I.Forward, I.Strafe, I.Yaw, I.Sprint, I.ExtraPlayerBoxes);
     if (Night && I.Sprint && FMath::Square(I.Forward) + FMath::Square(I.Strafe) > .0001)
@@ -66,12 +74,14 @@ void StepRun(FDayState &S, FWalker &P, FGhostWorld &G, const FRunInput &I)
         Night && S.WindChain.Active && S.WindChain.Night == EWindResult::Pending && S.Clock >= S.WindChain.GustAt;
     const bool Engaged = WindWindow && WindChainEngaged(G);
     if (!G.Ghosts.IsEmpty())
-        UpdateGhosts(G, S, P, FixedDt);
+        UpdateGhosts(G, S, P, FixedDt, I.ExtraPlayerBoxes);
     if (TickWindChain(S, P.X, P.Y, P.Z, P.Floor, WasHurt || S.HurtFlash > 0 || S.Health < HpBefore,
                       Engaged || (WindWindow && WindChainUnderThreat(G, S, P))))
         InvestigateWindChain(G, S);
-    TickRelief(S, P, I.Yaw, FMath::Square(I.Forward) + FMath::Square(I.Strafe) > .0001, I.Sprint,
+    TickRelief(S, P, I.Yaw, FMath::Square(I.Forward) + FMath::Square(I.Strafe) > .0001, I.Sprint, I.UseHeld,
                S.HurtFlash > 0, FixedDt); // frost drains health, but does not physically jar the dispatch
+    // The held hearth finishes after the ghost update; consume its dawn transition this step.
+    if (S.bDawnStartedThisStep) { SyncGhostPhase(); SyncGhostDoorBlockMask(S,G); }
     EndDayStep(S, FixedDt);
 }
 } // namespace Ashen

@@ -1,0 +1,53 @@
+{
+  "note": "All luminances are display-referred screenshot code values on a 0–255 scale, not lux or linear radiance.",
+  "grey_robe_frame25": {
+    "box": [
+      483,
+      255,
+      505,
+      303
+    ],
+    "mean_before_after": [
+      43.91,
+      20.24
+    ]
+  },
+  "gate-backlit": {
+    "box": [
+      230,
+      175,
+      620,
+      510
+    ],
+    "off_on": [
+      128.4,
+      128.74
+    ]
+  },
+  "west-grazing": {
+    "box": [
+      595,
+      370,
+      785,
+      555
+    ],
+    "off_on": [
+      58.41,
+      58.45
+    ]
+  },
+  "court-control": {
+    "box": [
+      180,
+      90,
+      380,
+      240
+    ],
+    "off_on": [
+      94.23,
+      94.34
+    ]
+  },
+  "grey_min_toe_cm": 41.35,
+  "peak_skill_particles": 119
+}

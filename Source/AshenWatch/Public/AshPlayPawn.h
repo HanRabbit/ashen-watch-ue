@@ -12,6 +12,7 @@ class UPointLightComponent;
 class UAshFilmComponent;
 class UAshCharactersPresentationComponent;
 class AAshAtmosphereDirector;
+class AAshMorningBell;
 UCLASS()
 class ASHENWATCH_API AAshPlayPawn : public APawn
 {
@@ -51,6 +52,7 @@ class ASHENWATCH_API AAshPlayPawn : public APawn
     friend struct FAshShadeReview;
 #endif
     float SpectralSilver=0.f,SpectralSoot=0.f;
+    float VitalsCold=0.f,VitalsHurt=0.f,VitalsWeak=0.f;
     UPROPERTY() TObjectPtr<UAshCharactersPresentationComponent> Characters;
     UPROPERTY() TObjectPtr<UCameraComponent> Camera;
     UPROPERTY() TObjectPtr<UAshFilmComponent> Film;
@@ -80,7 +82,7 @@ class ASHENWATCH_API AAshPlayPawn : public APawn
     FString Page, SettingsPath, Toast, Subtitle, StorageNote;
     TArray<FString> Parents, WindFacts;
     int32 Selection = 0, Rebind = INDEX_NONE, Quality = 2, SceneSampling = 0;
-    bool bMouseOnly = false, bSprintLock = false, bSawChain = false, bAwaitAim = true, bIgnoreHeld = false,
+    bool bMouseOnly = false, bMouseHoldingTask = false, bSprintLock = false, bSawChain = false, bAwaitAim = true, bIgnoreHeld = false,
          bWatchStarted = false;
     double Yaw = 0, Pitch = -.12, Accum = 0, RightSince = -1, ToastSeconds = 0, SubtitleTime = 0, Threat = 0,
            StepDist = 0, BellAge = 100;
@@ -93,6 +95,7 @@ class ASHENWATCH_API AAshPlayPawn : public APawn
     bool IsTitleScene() const;
     void PresentFootstep(const FVector& TravelDir, bool bSprint);
     float Sensitivity = 1.f, Brightness = 1.f, Volume = .7f;
+    UPROPERTY(Transient) TObjectPtr<AAshMorningBell> MorningBell;
     void LocateSceneParts();
     void Present(double Alpha, double Dt);
     void PresentEvents();
@@ -117,5 +120,9 @@ class ASHENWATCH_API AAshPlayPawn : public APawn
     void LoadPreferences();
     void WritePreferences();
     void ApplyPreferences(bool bQualityChanged = false);
+#if PLATFORM_MAC
+    float FogBudgetCheckSeconds = 0.f;
+    void UpdateFogBudget(APlayerController& Controller, float DeltaSeconds);
+#endif
     void SetSubtitle(const FString &Text, bool Located = false, double X = 0, double Z = 0);
 };

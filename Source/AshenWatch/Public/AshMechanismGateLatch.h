@@ -10,9 +10,8 @@ namespace Ashen { struct FDayState; }
 /**
  * Gatehouse sliding bolt, brackets and ring.
  *
- * The assembly follows AW_Door_gatehouse at runtime, so no map edit or Pawn
- * edit is required. Day.Repairs.Bolt exposes the hardware; Day.Bolted slides
- * the bar through the keeper. The baked door leaf remains untouched.
+ * The sliding hardware follows AW_Door_gatehouse and the keeper stays on the jamb.
+ * Day.Repairs.Bolt exposes the hardware and Day.Bolted extends the bar.
  */
 UCLASS()
 class ASHENWATCH_API AAshMechanismGateLatch : public AAshMechanismActor

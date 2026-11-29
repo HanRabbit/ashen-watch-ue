@@ -6,6 +6,7 @@
 #include "AshPlayPawn.h"
 #if !UE_BUILD_SHIPPING
 #include "Algo/AllOf.h"
+#include "AshFieldMixReview.h"
 #include "AshCharactersCameraComponent.h"
 #include "AshCharactersPresentationComponent.h"
 #include "Camera/CameraActor.h"
@@ -39,8 +40,7 @@ struct FRun
         float Fov;
     };
     TArray<FGalleryView> Views;
-    bool bGallery = false;
-    int32 Calibrate = 0;
+    bool bGallery = false, bCookReview = false, bCookPressed = false;
     // This review mode records an entire playable route in a separate, fixed-step run.
     // The file readback stalls the renderer: timings from this mode are never benchmark data.
     bool bRouteFilm = false, bFilmRaise = false;
@@ -48,7 +48,7 @@ struct FRun
     int32 FilmFrame = 0, AisleStation = 0;
     double ChancelArrival = -1.;
     FString FilmIndex = TEXT("frame,game_s,leg,aisle_station,x_m,y_m,z_m,walk,sprint,door_open,view_target,lamp_on,lamp_raised,oil,eye_x_cm,eye_y_cm,eye_z_cm,eye_yaw,eye_pitch,eye_fov,boom_m\n");
-    uint64 WarmStartFrame = 0;
+    uint64 WarmStartFrame = 0, ProfileFrame = 0;
     FString StreamRows = TEXT("shot,frames_since_cut,pool_mib,over_budget_mib,wanting_resources,day_phase,phase_seconds\n");
     FString Dir, Rows = TEXT("leg,x_m,z_m,wall_ms,gpu_ms\n");
     int32 Leg = -2, Shot = 0, MenuStep = 0;
@@ -111,6 +111,7 @@ struct FRun
             bCapture = FParse::Param(FCommandLine::Get(), TEXT("AshReviewShots"));
             bGallery = FParse::Param(FCommandLine::Get(), TEXT("AshReviewGallery"));
             bRouteFilm = FParse::Param(FCommandLine::Get(), TEXT("AshReviewRouteFilm"));
+            bCookReview = bGallery && FParse::Param(FCommandLine::Get(), TEXT("AshReviewCookMeal"));
             if (bRouteFilm)
                 IFileManager::Get().MakeDirectory(*(Dir / TEXT("walk-film/frames")), true);
             if (bGallery)
@@ -153,30 +154,25 @@ struct FRun
         {
             if (T - Start < 3.)
                 return;
-            Key(PC, EKeys::Enter, IE_Pressed);
             Leg = -1;
-            return;
+            Since = T - .4;
         }
         if (Leg == -1)
         {
-            if (bGallery && P.MenuPage() == TEXT("Calibrate"))
+            // An AppKit mouse reconnect or hover can select a different menu row while
+            // the shaders warm. Drive the actual selected row, not a one-shot blind Enter.
+            if (P.MenuOpen())
             {
-                if (Calibrate == 0)
-                {
-                    Key(PC, EKeys::Enter, IE_Released);
-                    Calibrate = 1;
-                    Since = T;
-                }
-                else if (Calibrate == 1 && T - Since > .25)
-                {
-                    Key(PC, EKeys::Enter, IE_Pressed);
-                    Calibrate = 2;
-                }
+                if (T - Since < .35) return;
+                Since = T;
+                const FString Page = P.MenuPage();
+                FKey Action = EKeys::Escape;
+                if (Page == TEXT("Title") || (bGallery && Page == TEXT("Calibrate")))
+                    Action = P.MenuIndex() == 0 ? EKeys::Enter : EKeys::Up;
+                Key(PC, Action, IE_Pressed);
+                Key(PC, Action, IE_Released);
                 return;
             }
-            if (P.MenuOpen())
-                return;
-            Key(PC, EKeys::Enter, IE_Released);
             if (T - Start < 6.)
                 return;
             Leg = FParse::Param(FCommandLine::Get(),TEXT("AshReviewSamplingMenu")) ? 10 : bGallery ? 7 : FParse::Param(FCommandLine::Get(),TEXT("AshReviewStairs")) ? 8 : 0;
@@ -186,23 +182,33 @@ struct FRun
                 FString::Printf(TEXT("viewport=%dx%d\nGI=%.0f\nreflections=%.0f\nHWRTCapable=%"
                                      "d\nprojectRayTracing=%.0f\nlumenHWRTSetting=%.0f\nLumenGIAllow=%."
                                      "0f\nLumenReflectionsAllow=%.0f\nVolumetricFog=%.0f\nShadowQuality=%."
-                                     "0f\nAAQuality=%.0f\nScreenPercentage=%.1f\nVSync=%.0f\nAntiAliasingMethod=%.0f\n"),
+                                     "0f\nAAQuality=%.0f\nScreenPercentage=%.1f\nVSync=%.0f\nAntiAliasingMethod=%.0f\n"
+                                     "fogPixelSize=%.0f\nfogDepthSlices=%.0f\nfogHistoryMissSamples=%.0f\n"),
                                 Sz.X, Sz.Y, Var(TEXT("r.DynamicGlobalIlluminationMethod")),
                                 Var(TEXT("r.ReflectionMethod")), (int)GRHISupportsRayTracing,
                                 Var(TEXT("r.RayTracing")), Var(TEXT("r.Lumen.HardwareRayTracing")),
                                 Var(TEXT("r.Lumen.DiffuseIndirect.Allow")),
                                 Var(TEXT("r.Lumen.Reflections.Allow")), Var(TEXT("r.VolumetricFog")),
                                 Var(TEXT("sg.ShadowQuality")), Var(TEXT("sg.AntiAliasingQuality")),
-                                Var(TEXT("r.ScreenPercentage")), Var(TEXT("r.VSync")), Var(TEXT("r.AntiAliasingMethod"))),
+                                Var(TEXT("r.ScreenPercentage")), Var(TEXT("r.VSync")), Var(TEXT("r.AntiAliasingMethod")),
+                                Var(TEXT("r.VolumetricFog.GridPixelSize")), Var(TEXT("r.VolumetricFog.GridSizeZ")),
+                                Var(TEXT("r.VolumetricFog.HistoryMissSupersampleCount"))),
                 *(Dir / TEXT("renderer.txt")));
             FString Rt = FString::Printf(TEXT("runtimeHWRT=%d\nHWRTReflections=%.0f\nHWRTScreenProbes=%.0f\nHWRTRadianceCache=%.0f\nHWRTDirect=%.0f\nHWRTShadows=%.0f\n"),
                 int(IsRayTracingEnabled(GMaxRHIShaderPlatform)),Var(TEXT("r.Lumen.Reflections.HardwareRayTracing")),
                 Var(TEXT("r.Lumen.ScreenProbeGather.HardwareRayTracing")), Var(TEXT("r.Lumen.RadianceCache.HardwareRayTracing")),
                 Var(TEXT("r.LumenScene.DirectLighting.HardwareRayTracing")), Var(TEXT("r.RayTracing.Shadows")));
+            Rt += FString::Printf(TEXT("HWRTRadiosity=%.0f\nHWRTAO=%.0f\nnormalBiasCm=%.2f\n"),
+                Var(TEXT("r.LumenScene.Radiosity.HardwareRayTracing")), Var(TEXT("r.Lumen.ScreenProbeGather.ShortRangeAO.HardwareRayTracing")),
+                Var(TEXT("r.RayTracing.NormalBias")));
             Rt += FString::Printf(TEXT("pinnedLODs=%.0f\npoolMB=%.0f\n"),Var(TEXT("r.RayTracing.NumAlwaysResidentLODs")),Var(TEXT("r.RayTracing.ResidentGeometryMemoryPoolSizeInMB")));
             Rt += FString::Printf(TEXT("lumenGlobalHardware=%.0f\nshadowedChoirPolicy=%s\n"),
                 Var(TEXT("r.Lumen.HardwareRayTracing")), PLATFORM_MAC ? TEXT("per-light; validate GPU pass") : TEXT("platform default"));
             Rt += FString::Printf(TEXT("supportsInline=%d\nsupportsRaygen=%d\n"),int(GRHISupportsInlineRayTracing),int(GRHISupportsRayTracingShaders));
+            Rt += FString::Printf(TEXT("shortRangeAO=%.0f\nvisibilityBitmask=%.0f\nslices=%.0f\nsteps=%.0f\ndownsample=%.0f\nbentNormal=%.0f\nanisotropy=%.0f\n"),
+                Var(TEXT("r.Lumen.ScreenProbeGather.ShortRangeAO")), Var(TEXT("r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.VisibilityBitmask")),
+                Var(TEXT("r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.SliceCount")), Var(TEXT("r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.StepsPerSlice")),
+                Var(TEXT("r.Lumen.ScreenProbeGather.ShortRangeAO.DownsampleFactor")), Var(TEXT("r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal")), Var(TEXT("r.MaxAnisotropy")));
             FFileHelper::SaveStringToFile(Rt, *(Dir / TEXT("raytracing.txt")));
 #if CSV_PROFILER
             if (FParse::Param(FCommandLine::Get(), TEXT("AshReviewMemory")))
@@ -211,6 +217,32 @@ struct FRun
             }
 #endif
             return;
+        }
+        if (bCookReview)
+        {
+            const auto& State = P.DayState();
+            if (bCookPressed && State.Taken.Food && State.Inv.Meal == 1)
+            {
+                UE_LOG(LogTemp, Display, TEXT("ASH_REVIEW_MEAL cooked_by_input=1 inventory=1"));
+                bCookReview = false;
+            }
+            else
+            {
+                if (T - Since > 6. || (!bCookPressed && (State.Taken.Food || State.Inv.Meal)))
+                {
+                    End(PC, FString::Printf(TEXT("FAIL cooking at %.2f,%.2f: %s"), A.X,A.Z,*P.Prompt()));
+                    return;
+                }
+                const FVector ToPot(-245. - A.X * 100., 255. + A.Z * 100., -67.);
+                PC.SetControlRotation(ToPot.Rotation());
+                if (!bCookPressed && P.Prompt().Contains(TEXT("用储备食材做热食")))
+                {
+                    Key(PC, EKeys::E, IE_Pressed);
+                    Key(PC, EKeys::E, IE_Released);
+                    bCookPressed = true;
+                }
+                return;
+            }
         }
         if (Leg == 10)
         {
@@ -450,8 +482,19 @@ struct FRun
             FMinimalViewInfo Live; P.CalcCamera(0.f,Live);
             Camera->GetCameraComponent()->PostProcessSettings=Live.PostProcessSettings;
         }
+        // Gallery timing excludes camera cuts, screenshots and readback stalls.
+        if (bGallery && !bRequested && GFrameCounter-WarmStartFrame>=24 && T-Since<2.)
+            Rows += FString::Printf(TEXT("%d,%.4f,%.4f,%.3f,%.3f\n"),Shot,Views[Shot].Eye.X*.01,-Views[Shot].Eye.Y*.01,
+                                    Wall*1000.,FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles()));
         if (T - Since < 2. || GFrameCounter - WarmStartFrame < 48)
             return;
+        // Profile the settled gameplay view, not a synchronous screenshot readback.
+        // Keep the camera still while Metal resolves its counters before taking the PNG.
+        if (Shot == 2 && FParse::Param(FCommandLine::Get(), TEXT("AshReviewGPUProfile")))
+        {
+            if (!ProfileFrame) { ProfileFrame = GFrameCounter; PC.ConsoleCommand(TEXT("ProfileGPU"),true); }
+            if (GFrameCounter - ProfileFrame < 8) return;
+        }
         const FString File = Dir / ((bGallery ? Views[Shot].Name : FString(Names[Shot])) + TEXT(".png"));
         if (!bRequested)
         {
@@ -459,8 +502,6 @@ struct FRun
             StreamRows += FString::Printf(TEXT("%d,%llu,%.3f,%.3f,%d,%d,%.3f\n"),Shot,
                 static_cast<unsigned long long>(GFrameCounter-WarmStartFrame),Streaming.GetPoolSize()/1048576.,
                 Streaming.GetMemoryOverBudget()/1048576.,Streaming.GetNumWantingResources(),int(P.DayState().Phase),P.DayState().Clock);
-            if (Shot == 2 && FParse::Param(FCommandLine::Get(),TEXT("AshReviewGPUProfile")))
-                PC.ConsoleCommand(TEXT("ProfileGPU"),true); // untimed screenshot leg only
             FScreenshotRequest::RequestScreenshot(File, true, false, false, FIntRect(), true);
             bRequested = true;
             return;
@@ -501,10 +542,13 @@ void AshCourtyardReview::Tick(AAshPlayPawn &Pawn, APlayerController &PC)
         static const bool bFolio = FParse::Param(FCommandLine::Get(), TEXT("AshReviewUI"));
         static const bool Shades=FParse::Param(FCommandLine::Get(),TEXT("AshReviewShades"))||FParse::Param(FCommandLine::Get(),TEXT("AshReviewBoard"))||FParse::Param(FCommandLine::Get(),TEXT("AshReviewLiveShades"));
         static const bool Relief = FParse::Param(FCommandLine::Get(),TEXT("AshReviewRelief"));
+        static const bool bSound = FParse::Param(FCommandLine::Get(), TEXT("AshReviewSound"));
+        if (bSound && !Pawn.MenuOpen()) AshFieldMixReview::Tick(*Pawn.GetWorld(), Run.Dir, false);
         if (Relief) AshReliefReview::Tick(Pawn,PC,Run.Dir);
         else if(Shades) FAshShadeReview::Tick(Pawn,PC,Run.Dir);
         else if (bFolio) AshFolioReview::Tick(Pawn, PC, Run.Dir);
         else Run.Tick(Pawn, PC);
+        if (bSound && IsEngineExitRequested()) AshFieldMixReview::Tick(*Pawn.GetWorld(), Run.Dir, true);
     }
 #endif
 }

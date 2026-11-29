@@ -162,6 +162,15 @@ bool FAshCollisionMovementTest::RunTest(const FString& Parameters)
 	Ashen::MoveCircle(MoveX, MoveZ, 1.5, 0.0, 0.35, Boxes, Ashen::CylindersAt(0.0));
 	TestTrue(TEXT("well pushes circle out on x"), Near(MoveX, 1.35, 1e-9));
 	TestTrue(TEXT("well keeps z"), Near(MoveZ, 13.0));
+    for (auto Station : {FVector(-9.2,14.,4.), FVector(27.,18.5,.45)})
+    {
+        X=Station.X; Z=Station.Y-1.;
+        for(int I=0;I<50;++I) Ashen::MovePlayerCircle(X,Z,Station.Z,0.,.04,.35,Doors(true,true,true));
+        TestTrue(TEXT("player stops at the basket rather than inside the coals"), Z<=Station.Y-.68 && Z>Station.Y-.72);
+    }
+    X=-8.42; Z=12.95;
+    for(int I=0;I<65;++I) Ashen::MovePlayerCircle(X,Z,4.,0.,.04,.35,Doors(true,true,true));
+    TestTrue(TEXT("there is a walkable route past the brazier"), Z>15.2);
 
 	return true;
 }

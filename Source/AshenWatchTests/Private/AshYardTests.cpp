@@ -4,6 +4,8 @@
 #include "AshYardFootprintComponent.h"
 #include "AshYardSurfaceComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/Texture2D.h"
+#include "Materials/MaterialInterface.h"
 #include "Misc/PackageName.h"
 #include "UObject/Package.h"
 
@@ -81,7 +83,7 @@ bool FAshYardAssetsTest::RunTest(const FString& Parameters)
 		int32 Triangles;
 	};
 	const FAssetExpectation Meshes[] = {
-		{TEXT("/Game/ThreePlayable/Yard/StaticMeshes/SM_AshYardMud"), 2181},
+		{TEXT("/Game/ThreePlayable/Yard/StaticMeshes/SM_AshYardMud"), 5448},
 		{TEXT("/Game/ThreePlayable/Yard/StaticMeshes/SM_AshYardDrainIron"), 180},
 		{TEXT("/Game/ThreePlayable/Yard/StaticMeshes/SM_AshYardDrainStone"), 96},
 		{TEXT("/Game/ThreePlayable/Yard/StaticMeshes/SM_AshYardDrainBed"), 12},
@@ -116,6 +118,24 @@ bool FAshYardAssetsTest::RunTest(const FString& Parameters)
 		FPackageName::DoesPackageExist(TEXT("/Game/ThreePlayable/Yard/Textures/T_AshYardFootprintMask")));
 	TestTrue(TEXT("footprint normal exists"),
 		FPackageName::DoesPackageExist(TEXT("/Game/ThreePlayable/Yard/Textures/T_AshYardFootprintNormal")));
+
+	UTexture2D* Coverage = LoadObject<UTexture2D>(nullptr,
+		TEXT("/Game/ThreePlayable/Yard/Textures/T_AshYardMudCoverage"));
+	TestTrue(TEXT("mud coverage texture loads"), Coverage != nullptr);
+	if (Coverage)
+	{
+		TestEqual(TEXT("mud coverage width"), int32(Coverage->Source.GetSizeX()), 1024);
+		TestEqual(TEXT("mud coverage height"), int32(Coverage->Source.GetSizeY()), 1408);
+	}
+
+	UMaterialInterface* MudMaterial = LoadObject<UMaterialInterface>(nullptr,
+		TEXT("/Game/ThreePlayable/Yard/Materials/M_AshYardMud"));
+	TestTrue(TEXT("mud material loads"), MudMaterial != nullptr);
+	if (MudMaterial)
+	{
+		TestTrue(TEXT("mud silhouette is texture-masked, not a triangle stencil"),
+			MudMaterial->GetBlendMode() == BLEND_Masked);
+	}
 	return true;
 }
 

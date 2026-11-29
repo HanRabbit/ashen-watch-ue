@@ -177,6 +177,13 @@ struct ASHENWATCH_API FAshGhostObservation
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Ghost")
     float WarningSeconds=1.2f;
 
+    /** Actual no-reattack window, not the duration of a pose. */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Ghost")
+    float RecoverySeconds=1.6f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Ghost")
+    bool bWaitingForAttack=false;
+
     /** 1 opaque, 0 gone. Dissolve keeps the mesh alive until this reaches zero. */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Ghost")
     float Opacity = 1.0f;

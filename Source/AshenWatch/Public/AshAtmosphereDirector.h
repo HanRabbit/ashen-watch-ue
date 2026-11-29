@@ -7,6 +7,7 @@
 #include "AshAtmosphereDirector.generated.h"
 
 class UAshAtmosphereAudioComponent;
+class UAshAshFallComponent;
 class UDirectionalLightComponent;
 class UExponentialHeightFogComponent;
 class ULocalFogVolumeComponent;
@@ -146,6 +147,7 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Ash Atmosphere")
 	FAshAtmosphereSkyKey GetCurrentSkyKey() const { return CurrentSky; }
+    float GetSuspendedDustStrength() const;
 	float SceneExposureBias() const;
 
 	UFUNCTION(BlueprintPure, Category = "Ash Atmosphere|Dusk Fill")
@@ -190,6 +192,10 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ash Atmosphere")
 	TObjectPtr<UExponentialHeightFogComponent> HeightFog;
 
+	/** Sky-driven suspended dust strength, shared by the existing lit apertures. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ash Atmosphere")
+	TObjectPtr<UAshAshFallComponent> AshFall;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ash Atmosphere")
 	TObjectPtr<UPostProcessComponent> PostProcess;
 
@@ -226,6 +232,7 @@ private:
 	void UpdateWeatherPassage();
 	void ReleaseCloudReceiver();
 	float MeterFloor = .18f;
+	float ExteriorViewWeight = 0.f;
 	float AppliedDuskSkyFillEV = 0.0f;
 	struct FFireBinding
 	{
@@ -251,10 +258,12 @@ private:
 	bool bHasAppliedSky = false;
 
 	float Threat = 0.0f;
+	TWeakObjectPtr<UDirectionalLightComponent> DetailedKey;
 	float GreyNear = 0.0f;
 	float WraithNear = 0.0f;
 	float SmoothedFireBoost = 1.0f;
 	float LanternOutputScale = 1.0f;
+    float LensPracticalAir = 0.f;
 	bool bAudioHearthLit = true;
 	EAshAtmosphereZone AudioZone = EAshAtmosphereZone::None;
 
@@ -265,8 +274,13 @@ private:
 	void UpdateSky(float DeltaSeconds);
 	void UpdateFog(float DeltaSeconds);
 	void UpdatePostProcess() const;
+	void ApplyKeyDetail(UDirectionalLightComponent* Key);
+	bool IsLensDetailed() const;
 	float AdaptedShelter() const;
 	void UpdateStarDome();
+	void UpdateAshFall();
+	void UpdateDampness();
+	float LastDampness = -1.f;
 	void UpdateFireLights(float DeltaSeconds);
 	void AutoBindFireLights();
 	void SyncAudioFromPawnOrFallback(float DeltaSeconds);

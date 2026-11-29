@@ -188,7 +188,7 @@ ASHENSIM_API void UpdateGhosts(
 	FGhostWorld& World,
 	FDayState& Day,
 	const FWalker& Walker,
-	double Dt);
+	double Dt, const FCollisionBoxes* Dressing = nullptr);
 
 ASHENSIM_API void DissolveGhosts(FGhostWorld& World);
 ASHENSIM_API bool GhostThreatens(const FGhostState& Ghost);

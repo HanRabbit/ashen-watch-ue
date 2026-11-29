@@ -51,6 +51,17 @@ const FAshAtmosphereSkyKey MorningKey = []()
 	K.Saturation = 0.92f;
 	K.Contrast = 1.06f;
 	K.WindowEmissive = 0.90f;
+	// A raking key over a cool fill: sunlit walls about 1.7 EV up, open shade only a third
+	// of an EV down, so shadow detail survives while lit planes carry the form.
+	K.KeyGain = 3.3f;
+	K.FillGain = 0.78f;
+	K.LightSourceAngle = 0.62f;
+	K.GroundMist = 0.055f;
+	K.MistHeightFalloff = 1.5f;
+	K.ShaftForward = 0.62f;
+	K.ShaftBloom = 0.07f;
+	K.AshFall = 0.55f;
+	K.Damp = 1.0f;
 	return K;
 }();
 
@@ -90,6 +101,15 @@ const FAshAtmosphereSkyKey DayKey = []()
 	K.Saturation = 0.83f;
 	K.Contrast = 1.09f;
 	K.WindowEmissive = 1.0f;
+	// High overcast with breaks: softer than morning, but the moving cloud shadows read.
+	K.KeyGain = 2.8f;
+	K.FillGain = 0.82f;
+	K.GroundMist = 0.030f;
+	K.MistHeightFalloff = 1.9f;
+	K.ShaftForward = 0.45f;
+	K.ShaftBloom = 0.04f;
+	K.AshFall = 0.40f;
+	K.Damp = 0.45f;
 	return K;
 }();
 
@@ -129,6 +149,15 @@ const FAshAtmosphereSkyKey DuskKey = []()
 	K.Saturation = 0.90f;
 	K.Contrast = 1.08f;
 	K.WindowEmissive = 0.45f;
+	// Low ember sun through the haze; cool shadow side. The mist starts to pool.
+	K.KeyGain = 2.4f;
+	K.FillGain = 0.84f;
+	K.GroundMist = 0.070f;
+	K.MistHeightFalloff = 1.4f;
+	K.ShaftForward = 0.70f;
+	K.ShaftBloom = 0.10f;
+	K.AshFall = 0.85f;
+	K.Damp = 0.70f;
 	return K;
 }();
 
@@ -169,6 +198,16 @@ const FAshAtmosphereSkyKey NightKey = []()
 	K.Saturation = 0.89f;
 	K.Contrast = 1.05f;
 	K.WindowEmissive = 0.07f;
+	// Moonlight shapes stone planes in silver; the fill keeps the shade side legible.
+	K.KeyGain = 3.6f;
+	K.FillGain = 0.88f;
+	K.LightSourceAngle = FMath::RadiansToDegrees(0.012f * 2.0f);
+	K.GroundMist = 0.060f;
+	K.MistHeightFalloff = 1.3f;
+	K.ShaftForward = 0.55f;
+	K.ShaftBloom = 0.03f;
+	K.AshFall = 1.0f;
+	K.Damp = 0.90f;
 	return K;
 }();
 
@@ -253,6 +292,13 @@ FAshAtmosphereSkyKey BlendSkyKeys(
 	R.Saturation = FMath::Lerp(A.Saturation, B.Saturation, T);
 	R.Contrast = FMath::Lerp(A.Contrast, B.Contrast, T);
 	R.WindowEmissive = FMath::Lerp(A.WindowEmissive, B.WindowEmissive, T);
+	R.KeyGain = FMath::Lerp(A.KeyGain, B.KeyGain, KeyT);
+	R.FillGain = FMath::Lerp(A.FillGain, B.FillGain, T);
+	R.MistHeightFalloff = FMath::Lerp(A.MistHeightFalloff, B.MistHeightFalloff, T);
+	R.ShaftForward = FMath::Lerp(A.ShaftForward, B.ShaftForward, T);
+	R.ShaftBloom = FMath::Lerp(A.ShaftBloom, B.ShaftBloom, KeyT) * Presence;
+	R.AshFall = FMath::Lerp(A.AshFall, B.AshFall, T);
+	R.Damp = FMath::Lerp(A.Damp, B.Damp, T);
 	return R;
 }
 
@@ -288,6 +334,7 @@ FAshAtmosphereSkyKey EvaluateSky(
 		K.SkyLightIntensity *= 0.55f;
 		K.Saturation = 0.55f;
 		K.Contrast = 1.15f;
+		K.AshFall = 1.6f;
 		return K;
 	}
 	default:

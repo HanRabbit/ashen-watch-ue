@@ -23,6 +23,7 @@ enum class EAshAtmosphereZone : uint8
 	Gatehouse = 1,
 	Courtyard = 2,
 	Chapel = 3,
+	Cellar = 4,
 };
 
 /** The three positional wind-chain transients authored against the north-arch site. */
@@ -95,6 +96,26 @@ struct ASHENWATCH_API FAshAtmosphereSkyKey
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera") float Saturation = 0.92f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera") float Contrast = 1.06f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera") float WindowEmissive = 0.90f;
+
+	/**
+	 * UE look layer, applied only where the director converts the key into engine
+	 * lights. The source fields above stay normalized for every other consumer
+	 * (window spots, portals, distant air), so these never feed back into them.
+	 * KeyGain/FillGain set the sun:sky ratio that shapes form; the Web values were
+	 * fill-dominated (about 1:6 on open paving), which flattened every exterior.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Look") float KeyGain = 1.0f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Look") float FillGain = 1.0f;
+	/** Second, ground-hugging fog layer (UE height-fog UI units). Uses MistColor. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Look") float MistHeightFalloff = 1.6f;
+	/** Henyey-Greenstein g of the volumetric air: how strongly it lights up toward the key. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Look") float ShaftForward = 0.30f;
+	/** Screen-space key-light shaft bloom, 0 disables. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Look") float ShaftBloom = 0.0f;
+	/** Airborne ash per cubic metre around the eye (0 = none). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Look") float AshFall = 0.0f;
+	/** Ground dampness 0..1: dew after the night darkens and glosses the low stone and earth. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Look") float Damp = 0.0f;
 };
 
 /** Small deterministic output of the authored torch/hearth flicker. */
@@ -115,6 +136,7 @@ namespace AshAtmosphere
 	ASHENWATCH_API float SmoothStep01(float X);
 	/** Eye-space metering in room coordinates, linear luminance (not EV). */
 	ASHENWATCH_API float ShelterMeterTarget(const FVector& EyeCm, float Night);
+	ASHENWATCH_API float GatehouseExteriorView(const FVector& Eye, const FVector& Forward, float OpenLeaf);
 	ASHENWATCH_API float ApproachMeter(float Current, float Target, float DeltaSeconds);
 	ASHENWATCH_API FAshAtmosphereSkyKey BlendSkyKeys(
 		const FAshAtmosphereSkyKey& A,

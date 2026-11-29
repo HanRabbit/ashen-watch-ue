@@ -113,6 +113,15 @@ public:
     UFUNCTION(BlueprintPure, Category = "Ash|Characters|Camera")
     float GetLastBoomDistanceM() const { return LastBoomDistanceM; }
 
+    /** Last post-spring collision correction, in metres. */
+    float GetLastFinalClipCorrectionM() const { return LastFinalClipCorrectionM; }
+
+    /** Collision-filtered boom target used by the current frame, in metres. */
+    float GetLastBoomTargetM() const { return LastBoomTargetM; }
+
+    /** Boom target before final-clip feedback was applied, in metres. */
+    float GetLastPreFeedbackBoomTargetM() const { return LastPreFeedbackBoomTargetM; }
+
     UFUNCTION(BlueprintCallable, Category = "Ash|Characters|Camera")
     void AddHitKick(float Strength = 1.0f);
 
@@ -124,6 +133,10 @@ public:
     UPROPERTY(BlueprintReadOnly, Category = "Camera")
     float LastBoomDistanceM = 3.4f;
 
+    float LastFinalClipCorrectionM = 0.0f;
+    float LastBoomTargetM = 3.4f;
+    float LastPreFeedbackBoomTargetM = 0.0f;
+
 private:
     float SweepClearT(
         float AX,
@@ -132,7 +145,7 @@ private:
         float Dir,
         float Len,
         float BY,
-        const Ashen::FDoors& Doors) const;
+        const Ashen::FDoors& Doors, const Ashen::FCollisionBoxes* Dressing) const;
 
     TPair<float, float> SweepFan(
         float AX,
@@ -141,7 +154,7 @@ private:
         float Dir,
         float Len,
         float BY,
-        const Ashen::FDoors& Doors) const;
+        const Ashen::FDoors& Doors, const Ashen::FCollisionBoxes* Dressing) const;
 
     bool TryWorldSweep(const FVector& FromWorld, const FVector& ToWorld, FVector& OutWorld) const;
 
@@ -158,9 +171,11 @@ private:
     float SmoothedSpeed = 0.0f;
     float CameraDistance = 3.4f;
     float CameraShoulder = 0.78f;
+    float BoomReleaseElapsed = 0.0f, ShoulderHold = 0.f;
     float KickTime = 0.0f;
     float KickSeed = 0.0f;
     bool bSprung = false;
+    bool bConstrainClippedSpring = false;
     bool bHasPreviousFoot = false;
     bool bCameraUpdateEnabled = true;
 };

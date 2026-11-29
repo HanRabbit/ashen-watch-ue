@@ -95,7 +95,7 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Ash Atmosphere|VFX")
 	int32 GetActiveParticleCount() const;
-    int32 GetShadeParticleCount() const;
+    int32 GetShadeParticleCount() const; // Legacy cue-pool count, also used by review/export.
 
 private:
 	enum EAshFireVfx : uint8
@@ -122,36 +122,61 @@ private:
 		FVector JitterCm = FVector::ZeroVector;
 	};
 
+    static constexpr int32 ShadeFilamentCapacity = 40;
+    static constexpr int32 ShadeFleckCapacity = 72;
+    static constexpr int32 WristTraceCapacity = 16;
     struct FShadeParticle
     {
-        FVector Pos, Vel, Goal;
-        float T = 0, Life = 1, Size = 1, Spin = 0, Angle = 0, Gravity = 0, Attract = 0, Seed = 0;
-        bool Active = false;
+        FVector Pos, Vel;
+        float T = 0, Life = 1, Size = 1, Stretch = 1, FadeIn = .14f, Spin = 0, Angle = 0, Lift = 0;
+        bool Active = false, bGather = false, bAlign = false;
     };
     TArray<FShadeParticle> ShadePools[4];
     float SpawnCredit[4] = {};
-    int32 LastBeat[4] = {-1, -1, -1, -1};
+    FRandomStream ShadeRandom{0x5ADE};
     TWeakObjectPtr<UAshTripoShade> LiveSkins[2];
     UPROPERTY(Transient) TArray<TObjectPtr<UInstancedStaticMeshComponent>> ShadeBatches;
+
+    struct FShadeCue
+    {
+        FVector Root = FVector::ZeroVector, Wrist = FVector::ZeroVector;
+        FVector Strike = FVector::ForwardVector;
+        int32 Beat = -1;
+        float Seconds = 0, Gather = 0, Release = 0, Recoil = 0, Knock = 0;
+        bool bHasWrist = false, bReset = false, bReleaseAccent = false;
+    };
+    FShadeCue ShadeCues[2];
     struct FTraceSegment
     {
         FVector From, To;
-        float Age = 0;
+        float Age = 0, Strength = 0, Life = 1;
         bool Live = false;
     };
     struct FTraceTrail
     {
-        FTraceSegment Samples[16];
-        int Cursor = 0;
-        float Credit = 0;
-        bool Was = false;
+        FTraceSegment Samples[WristTraceCapacity];
+        int32 Cursor = 0, Beat = -1;
         FVector Last = FVector::ZeroVector;
     };
     FTraceTrail TraceHistory[2];
     UPROPERTY(Transient) TArray<TObjectPtr<UInstancedStaticMeshComponent>> TraceBatches;
-    void UpdateWristTraces(float Dt, const FRotator &Bill);
+    void UpdateShadeCues(float Dt);
+    void UpdateWristTraces(float Dt, const FRotator& Bill);
     void BuildShadeParticles();
-    void UpdateShadeParticles(float Dt, const FRotator &Bill);
+    void UpdateShadeParticles(float Dt, const FRotator& Bill);
+
+    // Only Grey carries suspended ash. These are bounded, light-scattering volumes,
+    // not independent sprites; the gameplay cue pools above are counted separately.
+    friend class FAshGreyBodyAshTest;
+    UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> GreyAshBody;
+    FVector GreyWakeCenter = FVector::ZeroVector;
+    UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> GreyBodyAir;
+    FVector LastWakeInVolume = FVector(100.);
+    TWeakObjectPtr<UAshTripoShade> GreyAshSource;
+    uint32 GreyAshEpoch = 0;
+    bool bGreyAshHadPose = false;
+    void BuildGreyBodyAsh();
+    bool UpdateGreyBodyAsh(float Dt);
     struct FGhostReaction
     {
         FVector Location = FVector::ZeroVector;
@@ -161,6 +186,9 @@ private:
         int32 Beat = 0;
         FVector Hand[2] = {};
         FVector Forward = FVector::ForwardVector;
+        FVector SimAnchor = FVector::ZeroVector;
+        float ModeSeconds = 0.f, WarningSeconds = 1.f;
+        bool bNewSkin = false;
     };
 
     UPROPERTY(Transient) TObjectPtr<UStaticMesh> PlaneMesh;
@@ -205,7 +233,7 @@ private:
 	void UpdateLanternHalo(const FRotator& BillboardRotation);
 
 	UStaticMeshComponent* CreatePlane(FName Name, UMaterialInterface* Material);
-	UInstancedStaticMeshComponent* CreatePlaneInstances(FName Name, UMaterialInterface* Material, int32 Count);
+	UInstancedStaticMeshComponent* CreatePlaneInstances(FName Name, UMaterialInterface* Material, int32 Count, int32 CustomDataFloats = 0);
 	UMaterialInstanceDynamic* MakeMaterial(FName Key, UMaterialInterface* Base);
 	void AddFlameCards(
 		TArray<FAshFlameCard>& Cards,

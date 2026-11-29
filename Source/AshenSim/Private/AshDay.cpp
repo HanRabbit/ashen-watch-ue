@@ -55,9 +55,9 @@ void Toast(FDayState& State, const FString& Text)
 	QueueEvent(State, EDayEventKind::Toast, FString(), Text);
 }
 
-void Sfx(FDayState& State, const TCHAR* Id)
+void Sfx(FDayState& State, const TCHAR* Id, EDoorId Door = EDoorId::None)
 {
-	QueueEvent(State, EDayEventKind::Sfx, FString(Id), FString());
+	State.PendingEvents.Add(FDayEvent{EDayEventKind::Sfx, FString(Id), {}, Door});
 }
 
 void PhaseEvent(FDayState& State, const TCHAR* Id)
@@ -526,7 +526,9 @@ void ToggleDoor(FDayState& State, const EDoorId Door, const double X, const doub
 	}
 
 	SetDoorOpen(State.Doors, Door, !bOpen);
-	Sfx(State, Door == EDoorId::Gate ? TEXT("gate") : TEXT("door"));
+	Sfx(State, Door == EDoorId::Gate
+		? (bOpen ? TEXT("gate-close") : TEXT("gate"))
+		: (bOpen ? TEXT("door-close") : TEXT("door")), Door);
 
 	if (State.Phase == EDayPhase::Night)
 	{
@@ -713,7 +715,7 @@ void InteractTarget(FDayState& State, const FDayTarget& Target, const double X, 
 		}
 		else if (State.Phase == EDayPhase::Night)
 		{
-			TryFastForward(State);
+			if (!State.UsesHearthHold()) TryFastForward(State);
 		}
 		break;
 
@@ -1167,6 +1169,7 @@ void SetLanternRaised(FDayState& State, const bool bRaised)
 		}
 		if (!State.LanternRaised)
 		{
+			Sfx(State, TEXT("lantern-raise"));
 			State.LanternOil = State.LanternOil > LanternRaiseStartCost
 				? State.LanternOil - LanternRaiseStartCost
 				: 0.01;
@@ -1175,6 +1178,7 @@ void SetLanternRaised(FDayState& State, const bool bRaised)
 	}
 	else
 	{
+		if (State.LanternRaised) Sfx(State, TEXT("lantern-lower"));
 		State.LanternRaised = false;
 	}
 }

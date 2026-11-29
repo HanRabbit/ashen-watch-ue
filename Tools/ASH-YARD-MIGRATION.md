@@ -6,18 +6,23 @@
 
 ### `/Game/ThreePlayable/Yard`
 
-- `StaticMeshes/SM_AshYardMud`：2,181 三角。直接从当前 Web `addBaileyPaving()` 的 soil mesh 中提取
-  三处 `isYardMud()` 为真的暴露土面，保留原石板间隙；没有复制整院地面或整张地形。
+- `StaticMeshes/SM_AshYardMud`：5,448 三角。保留三处泥面外扩 1 m 的 fitted soil support，
+  可见轮廓始终落在这层支撑内部，不再由 `isYardMud()` 的整三角选择决定；仍沿用原石板间隙，
+  没有复制整院地面或整张地形。
 - `StaticMeshes/SM_AshYardDrainIron`：180 三角，13 根格栅与两端压条。
 - `StaticMeshes/SM_AshYardDrainStone`：96 三角，两块不规则地漏边石。
 - `StaticMeshes/SM_AshYardDrainBed`：12 三角，暗色槽底。
-- `Materials/M_AshYardMud`：使用原 `brown_mud_leaves_01` 的 diff/normal/ARM；顶点色沿用 Web
-  控制场通道 `R=泥面覆盖, G=湿度, B=轮辙/径流压痕`。
+- `Materials/M_AshYardMud`：使用原 `brown_mud_leaves_01` 的 diff/normal/ARM，并采样 1024×1408 的
+  `Textures/T_AshYardMudCoverage`。该控制图沿用 Web 控制场：R=接触裁剪后的泥面覆盖，
+  G=湿度，B=轮辙/径流压痕。材质为 Masked，R 经 TemporalAA dither 形成连续软边；没有把
+  可见边缘重新落回铺地三角。基色已压暗并去绿化，湿感只通过 roughness 保留
+  （`0.91 - 0.34*wet - 0.12*rut`），不再用高亮颜色冒充积水。
 - `Materials/M_AshYardDrainIron|Stone|Bed`：独立排水构件材质。
 - `Materials/M_AshYardFootprint` + `Textures/T_AshYardFootprintMask|Normal`：运行时脚印贴花。
 
 资源回读结果：四个 mesh 的 LOD0 三角数逐一匹配，包围盒最大误差 0.00010 cm；材质全部编译保存；
-footprint mask/normal 分别为 512×512。导入命令可重复执行，只会覆盖 `/Game/ThreePlayable/Yard`。
+泥面视觉控制图为 1024×1408，footprint mask/normal 分别为 512×512。泥层保持 Masked 而非 Translucent，
+因此脚印 deferred decal 仍写入 GBuffer。导入命令可重复执行，只会覆盖 `/Game/ThreePlayable/Yard`。
 
 ### 自包含运行时
 
@@ -98,8 +103,8 @@ Tools/import-ash-yard-mac.sh /Users/han/Projects/Software/JavaScript/ashen-watch
 - 现有地板与碰撞冻结，因此泥面是把 Web 相对起伏压缩成 +0.1..1.0 cm 的局部薄层；排水沟是
   +0..1.1 cm 的表面构件，不是真实开槽，格栅下仍是原地板。不能在不改静态层的前提下获得真实
   排水腔体、碰撞下沉或轮胎几何压力。
-- CPU `IsMud` 是 512×704 最近 texel 查询；视觉 mesh 是同一接触结果的完整三角面，二者只会在
-  4 cm 级边界有差异。若需要逐点完全一致，可改为三角形索引或提高 mask 分辨率。
+- CPU `IsMud` 保持 512×704 最近 texel 查询；视觉控制图提高到 1024×1408，并以 coverage=.40 为阈值中心。
+  两者在 2–4 cm 级边界可能有差异；视觉边缘没有使用支撑网格三角形作为轮廓。
 - Web 源只有泥地溅点和踩水涟漪，没有持久脚印系统；这里 24 s/8 s 的脚印淡出是新 UE 设计参数，
   可按可读性和性能调整。
 - 材质保留原泥扫描和 Web 的覆盖/湿度/压痕控制，但没有迁入 Web 的全套程序化积水、反射和后期

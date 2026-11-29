@@ -51,6 +51,13 @@ PYGPU
   package)
     "$0" build
     "$ENGINE/Build/BatchFiles/RunUAT.sh" BuildCookRun "-project=$PROJ" -noP4 -unattended -targetplatform=Mac -clientconfig=Development -nocompileeditor -cook -stage -pak -package -archive -map=/Game/Maps/ThreePlayable -cmdline=/Game/Maps/ThreePlayable "-stagingdirectory=$OUT/Staged" "-archivedirectory=$OUT/Archive"
-    cp -p "$ROOT/Tools/Play-ThreePlayable.command" "$OUT/Archive/Mac/";;
+    # Incremental UAT can archive newly written IoStore files under an older app seal.
+    # This local Development target uses the ad-hoc identity and the existing sandbox entitlements.
+    bundle="$OUT/Archive/Mac/AshenWatch.app"
+    if ! codesign --verify --deep --strict "$bundle"; then
+      codesign --force --sign - --timestamp=none --preserve-metadata=identifier,entitlements,flags,runtime "$bundle"
+      codesign --verify --deep --strict "$bundle"
+    fi
+    cp -p "$ROOT/Tools/Play-ThreePlayable.command" "$ROOT/Tools/Play-GlobalLumen.command" "$OUT/Archive/Mac/";;
   *) echo "usage: $0 {build|assemble|test|gpu|package|smoke}" >&2; exit 2;;
 esac

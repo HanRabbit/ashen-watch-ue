@@ -73,4 +73,118 @@ bool FAshTwoShadesPoseTest::RunTest(const FString &)
     Stage->Destroy();
     return true;
 }
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAshTripoShadeContinuityTest, "Ashen.Art.TripoShadeContinuity",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FAshTripoShadeContinuityTest::RunTest(const FString &)
+{
+    using M = EAshGhostMode;
+    UWorld *World = FAutomationEditorCommonUtils::CreateNewMap();
+    if (!TestNotNull(TEXT("test world"), World))
+        return false;
+    auto *Stage = World->SpawnActor<AActor>();
+    constexpr float Dt = 1.f / 60.f;
+    for (const bool Dark : {false, true})
+    {
+        const auto SpawnShade = [&]() {
+            auto *Shade = NewObject<UAshTripoShade>(Stage);
+            Stage->AddInstanceComponent(Shade);
+            Shade->RegisterComponent();
+            return Shade;
+        };
+        UAshTripoShade *S = SpawnShade();
+        UAshTripoShade *Fast = SpawnShade();
+        if (!TestTrue(TEXT("Tripo cast binds for both frame rates"),
+                      S->Bind(Dark, Dark ? 182.f : 215.f) && Fast->Bind(Dark, Dark ? 182.f : 215.f)))
+            break;
+        FAshGhostObservation G;
+        G.Kind = Dark ? EAshGhostKind::Wraith : EAshGhostKind::Grey;
+        S->Perform(&G, 0.f);
+        Fast->Perform(&G, 0.f);
+        const auto Yaw = [](const UAshTripoShade* Shade) { return float(Shade->GetComponentRotation().Yaw); };
+        const auto Delta = [](float A, float B) { return FMath::FindDeltaAngleDegrees(A, B); };
+        const float InitialYaw = Yaw(S);
+        G.YawRadians = 1.8f;
+        S->Perform(&G, Dt);
+        const float FirstTurn = Delta(InitialYaw, Yaw(S));
+        TestTrue(TEXT("turn starts with acceleration, not an immediate maximum angular speed"),
+                 FMath::Abs(FirstTurn) > .1f && FMath::Abs(FirstTurn) < 1.5f);
+        for (int32 I = 1; I < 12; ++I)
+            S->Perform(&G, Dt);
+        for (int32 I = 0; I < 24; ++I)
+            Fast->Perform(&G, .5f * Dt);
+        TestTrue(TEXT("heading is close at 60 and 120 fps"), FMath::Abs(Delta(Yaw(S), Yaw(Fast))) < 3.f);
+
+        G.Mode = M::Windup;
+        G.WarningSeconds = 1.2f;
+        G.YawRadians = -1.3f;
+        const float BeforeReverse = Yaw(S);
+        S->Perform(&G, Dt);
+        TestTrue(TEXT("retargeting during the draw does not reverse a moving body in one frame"),
+                 Delta(BeforeReverse, Yaw(S)) * FirstTurn > 0.f);
+        for (int32 I = 1; I <= 30; ++I)
+        {
+            G.ModeSeconds = I * Dt;
+            S->Perform(&G, Dt);
+        }
+        const auto LeadWrist = [&]() {
+            FVector L = FVector::ZeroVector, R = FVector::ZeroVector;
+            TestTrue(TEXT("live pose publishes wrist anchors"), S->HandAnchors(L, R));
+            return S->GetComponentTransform().InverseTransformPositionNoScale(Dark ? L : R);
+        };
+        const FVector PartialDraw = LeadWrist();
+        G.Mode = M::Recover;
+        G.ModeSeconds = 0.f;
+        S->Perform(&G, Dt);
+        TestTrue(TEXT("early Recover carries the partial draw into the strike without a pose jump"),
+                 FVector::Dist(PartialDraw, LeadWrist()) < 6.f);
+        for (int32 I = 1; I <= 10; ++I)
+        {
+            G.ModeSeconds = I * Dt;
+            S->Perform(&G, Dt);
+        }
+        const FVector Extension = LeadWrist();
+        TestTrue(TEXT("the leading wrist continues into a distinct strike"), FVector::Dist(PartialDraw, Extension) > 19.f);
+        G.Mode = M::Recoil;
+        G.ModeSeconds = 0.f;
+        S->Perform(&G, Dt);
+        TestTrue(TEXT("recoil can interrupt the strike without snapping the wrist"),
+                 FVector::Dist(Extension, LeadWrist()) < 12.f);
+
+        // Held RMB resets the sim timer every tick; the hand must still travel from
+        // catching the flash into a second silhouette, with no second attack cue.
+        for (int I=0; I<19; ++I) S->Perform(&G,Dt);
+        const FVector Shield=LeadWrist(); double PeakStep=0.; FVector Prev=Shield;
+        for (int I=0; I<85; ++I) {
+            S->Perform(&G,Dt); const FVector Now=LeadWrist();
+            PeakStep=FMath::Max(PeakStep,FVector::Dist(Prev,Now)); Prev=Now;
+        }
+        const double Unfold=FVector::Dist(Shield,Prev);
+        TestTrue(FString::Printf(TEXT("held light %s: second silhouette %.2f cm, largest step %.2f"),
+                 Dark?TEXT("grounded"):TEXT("airborne"),Unfold,PeakStep), Unfold>13. && PeakStep<6.);
+
+        S->Perform(nullptr, 0.f);
+        G.Mode = M::Idle;
+        G.YawRadians = 0.f;
+        S->Perform(&G, 0.f);
+        TestTrue(TEXT("reappearing snaps to observed heading without residual turn"),
+                 FMath::Abs(Delta(Yaw(S), InitialYaw)) < .1f);
+        S->Perform(&G, Dt);
+        TestTrue(TEXT("first tick after reappearing has no old angular velocity"),
+                 FMath::Abs(Delta(Yaw(S), InitialYaw)) < .1f);
+
+        // Teleport for setup, then cross +180/-180 in the observed world heading.
+        G.LocationMeters.X += 2.f;
+        G.YawRadians = FMath::DegreesToRadians(269.f);
+        S->Perform(&G, Dt);
+        const float WrapStart = Yaw(S);
+        G.YawRadians = FMath::DegreesToRadians(-89.f);
+        for (int32 I = 0; I < 36; ++I)
+            S->Perform(&G, Dt);
+        TestTrue(TEXT("heading takes the short path across the yaw seam"),
+                 FMath::Abs(Delta(WrapStart, Yaw(S)) - 2.f) < .25f);
+    }
+    Stage->Destroy();
+    return !HasAnyErrors();
+}
 #endif

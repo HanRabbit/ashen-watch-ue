@@ -1,4 +1,254 @@
 {
+  "OssuaryBay": {
+    "source_sha256": "73cc916c83fef7db7725d26b1beae98a7ca5aa45c73a184de74bc550da1beb6f",
+    "source_triangles": 100000,
+    "lod0_triangles": 99994,
+    "material": "/Game/ThreePlayable/CinematicDressing/Source/OssuaryBay/OssuaryBay/Materials/model.model",
+    "nanite": true,
+    "bounds_cm": [
+      [
+        -88.1825942993164,
+        -88.2911148071289,
+        -95.23561096191406
+      ],
+      [
+        88.16163635253906,
+        88.62943267822266,
+        95.280517578125
+      ]
+    ],
+    "textures": {
+      "BaseColor": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/OssuaryBay/OssuaryBay/Textures/texture_diffuse.texture_diffuse",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      },
+      "Normal": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/OssuaryBay/OssuaryBay/Textures/texture_normal.texture_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+      },
+      "MetallicRoughness": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/OssuaryBay/OssuaryBay/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      }
+    },
+    "asset": "/Game/ThreePlayable/CinematicDressing/SM_OssuaryBay",
+    "generation": "758e2a42-07a4-41ce-9837-9889c4f60a14"
+  },
+  "QuireStalls": {
+    "source_sha256": "e980fa1b191c9053774e8c1f987ef5d0cad546ef30f89c1e6ae651c8cda22dab",
+    "source_triangles": 85000,
+    "lod0_triangles": 84982,
+    "material": "/Game/ThreePlayable/CinematicDressing/Source/QuireStalls/QuireStalls/Materials/model.model",
+    "nanite": true,
+    "bounds_cm": [
+      [
+        -94.49118041992188,
+        -16.438419342041016,
+        -53.69108963012695
+      ],
+      [
+        94.54216003417969,
+        16.329437255859375,
+        53.91764831542969
+      ]
+    ],
+    "textures": {
+      "BaseColor": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/QuireStalls/QuireStalls/Textures/texture_diffuse.texture_diffuse",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      },
+      "Normal": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/QuireStalls/QuireStalls/Textures/texture_normal.texture_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+      },
+      "MetallicRoughness": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/QuireStalls/QuireStalls/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      }
+    },
+    "asset": "/Game/ThreePlayable/CinematicDressing/SM_QuireStalls",
+    "generation": "1205ea84-d27a-4683-80f3-8811615e5bbf"
+  },
+  "ChoirTriptych": {
+    "source_sha256": "e93ada7e0a016426d0f1e227562a8513b4c9a4236ff0fe9dbbdcdc403b87cc2d",
+    "source_triangles": 65000,
+    "lod0_triangles": 64994,
+    "material": "/Game/ThreePlayable/CinematicDressing/Source/ChoirTriptych/ChoirTriptych/Materials/model.model",
+    "nanite": true,
+    "bounds_cm": [
+      [
+        -39.77667236328125,
+        -13.84145736694336,
+        -94.87472534179688
+      ],
+      [
+        39.8212890625,
+        14.218939781188965,
+        95.13965606689453
+      ]
+    ],
+    "textures": {
+      "BaseColor": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/ChoirTriptych/ChoirTriptych/Textures/texture_diffuse.texture_diffuse",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      },
+      "Normal": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/ChoirTriptych/ChoirTriptych/Textures/texture_normal.texture_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+      },
+      "MetallicRoughness": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/ChoirTriptych/ChoirTriptych/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      }
+    },
+    "asset": "/Game/ThreePlayable/CinematicDressing/SM_ChoirTriptych",
+    "generation": "06f3d0d1-ebb4-4418-a711-b720a3e1354e"
+  },
+  "CellarStillage": {
+    "source_sha256": "038a33646c0e97d9de4b39d17a6585435f94763a2429f96ffa9b8f3a8eaf450e",
+    "source_triangles": 60000,
+    "lod0_triangles": 59996,
+    "material": "/Game/ThreePlayable/CinematicDressing/Source/CellarStillage/CellarStillage/Materials/model.model",
+    "nanite": true,
+    "bounds_cm": [
+      [
+        -89.8138427734375,
+        -94.76951599121094,
+        -74.99287414550781
+      ],
+      [
+        89.57817840576172,
+        95.05499267578125,
+        74.93521118164062
+      ]
+    ],
+    "textures": {
+      "BaseColor": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/CellarStillage/CellarStillage/Textures/texture_diffuse.texture_diffuse",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      },
+      "Normal": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/CellarStillage/CellarStillage/Textures/texture_normal.texture_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+      },
+      "MetallicRoughness": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/CellarStillage/CellarStillage/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      }
+    },
+    "asset": "/Game/ThreePlayable/CinematicDressing/SM_CellarStillage",
+    "generation": "90114838-134f-4422-881e-0e524f128e60"
+  },
+  "LinenAumbry": {
+    "source_sha256": "b87e049b1370ad8b3d644256864c90486e8b50684de20d16256c3cc03c61a52a",
+    "source_triangles": 65000,
+    "lod0_triangles": 64996,
+    "material": "/Game/ThreePlayable/CinematicDressing/Source/LinenAumbry/LinenAumbry/Materials/model.model",
+    "nanite": true,
+    "bounds_cm": [
+      [
+        -72.00819396972656,
+        -66.88307189941406,
+        -94.69053649902344
+      ],
+      [
+        73.1272201538086,
+        65.9333724975586,
+        95.18082427978516
+      ]
+    ],
+    "textures": {
+      "BaseColor": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/LinenAumbry/LinenAumbry/Textures/texture_diffuse.texture_diffuse",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      },
+      "Normal": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/LinenAumbry/LinenAumbry/Textures/texture_normal.texture_normal",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+      },
+      "MetallicRoughness": {
+        "asset": "/Game/ThreePlayable/CinematicDressing/Source/LinenAumbry/LinenAumbry/Textures/texture_metallic-texture_roughness.texture_metallic-texture_roughness",
+        "size": [
+          2048,
+          2048
+        ],
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+      }
+    },
+    "asset": "/Game/ThreePlayable/CinematicDressing/SM_LinenAumbry",
+    "generation": "f09de27f-b4d8-4318-992a-8feb1a8cf3d7"
+  },
   "DawnBanner": {
     "source_sha256": "8f118250d25e9e9b051248040d152784e31a2b42719ab0cc34a2884510ec1fbf",
     "source_triangles": 165000,

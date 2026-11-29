@@ -14,7 +14,7 @@ enum class ERunAction : uint8
 struct FRunInput
 {
     double Forward = 0, Strafe = 0, Yaw = 0;
-    bool Sprint = false, Raise = false;
+    bool Sprint = false, Raise = false, UseHeld = false;
     TArray<ERunAction> Actions;
     /** Optional map-scoped boxes; null keeps every existing caller unchanged. */
     const FCollisionBoxes* ExtraPlayerBoxes = nullptr;

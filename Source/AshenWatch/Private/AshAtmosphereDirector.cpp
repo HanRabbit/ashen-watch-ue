@@ -1,6 +1,7 @@
 #include "AshAtmosphereDirector.h"
 
 #include "AshAtmosphereAudioComponent.h"
+#include "AshAshFall.h"
 #include "AshCinematicLighting.h"
 #include "AshAtmosphereVfxComponent.h"
 #include "AshDay.h"
@@ -28,6 +29,8 @@
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/MaterialParameterCollection.h"
+#include "Materials/MaterialParameterCollectionInstance.h"
 #include "Materials/MaterialInterface.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -95,6 +98,15 @@ AAshAtmosphereDirector::AAshAtmosphereDirector()
 	HeightFog->SetVolumetricFogExtinctionScale(0.58f);
 	HeightFog->SetVolumetricFogDistance(18000.0f);
 	HeightFog->SetVolumetricFogStartDistance(500.0f);
+
+	// Ground mist: a second, steep height layer. It pools in the court and under the
+	// arcades without hazing the keep or the sky; the first layer keeps the distance.
+	HeightFog->SecondFogData.FogDensity = 0.0f;
+	HeightFog->SecondFogData.FogHeightFalloff = 1.6f;
+	HeightFog->SecondFogData.FogHeightOffset = -40.0f;
+
+	AshFall = CreateDefaultSubobject<UAshAshFallComponent>(TEXT("AshFall"));
+	AshFall->SetupAttachment(Root);
 
 	PostProcess = CreateDefaultSubobject<UPostProcessComponent>(TEXT("AshPostProcess"));
 	PostProcess->SetupAttachment(Root);
@@ -194,6 +206,7 @@ void AAshAtmosphereDirector::BeginPlay()
 
 	UpdateSky(0.0f);
 	UpdateCinematicLighting(0.0f);
+	UpdateAshFall();
 	UpdateWeatherPassage();
 	UpdateFog(0.0f);
 	UpdatePostProcess();
@@ -244,17 +257,26 @@ void AAshAtmosphereDirector::Tick(const float DeltaSeconds)
 	UpdateSky(DeltaSeconds);
 	UpdateCinematicLighting(DeltaSeconds);
 	UpdateFog(DeltaSeconds);
+	UpdateAshFall();
 	UpdateWeatherPassage();
 	// The active camera can clear a doorway before the walker's feet. Meter in
 	// logarithmic luminance so a threshold is a gradual eye response, not a zone cut.
 	if (auto* Camera = UGameplayStatics::GetPlayerCameraManager(this, 0))
 	{
-		const float Target = AshAtmosphere::ShelterMeterTarget(Camera->GetCameraLocation(), CurrentSky.StarIntensity);
+		const FVector Eye = Camera->GetCameraLocation();
+        const auto* Player = Cast<AAshPlayPawn>(UGameplayStatics::GetPlayerPawn(this, 0));
+        const float Twilight = FMath::SmoothStep(.035f, .18f, CurrentSky.StarIntensity);
+        const float Aperture = Twilight * AshAtmosphere::GatehouseExteriorView(Eye, Camera->GetCameraRotation().Vector(),
+            Player ? Player->GatehouseLeafAmount() : 0.f);
+        ExteriorViewWeight = FMath::Lerp(ExteriorViewWeight, Aperture, 1.f - FMath::Exp(-2.4f * DeltaSeconds));
+        const float Room = AshAtmosphere::ShelterMeterTarget(Eye, CurrentSky.StarIntensity);
+        const float Target = FMath::Lerp(Room, FMath::Max(Room, .205f), Aperture);
 		MeterFloor = AshAtmosphere::ApproachMeter(MeterFloor, Target, DeltaSeconds);
 	}
 	UpdatePostProcess();
 	UpdateStarDome();
 	UpdateFireLights(DeltaSeconds);
+	UpdateDampness();
 	SyncAudioFromPawnOrFallback(DeltaSeconds);
 }
 
@@ -566,10 +588,16 @@ void AAshAtmosphereDirector::UpdateSky(const float DeltaSeconds)
 		Key->SetAtmosphereSunLightIndex(0);
 		// Stored UE sky keys use the original 10x preview-lux convention. When the sky is
 		// source-linear radiance, use the Web direct/indirect ratio rather than baking in that gain.
-		Key->SetIntensity(FMath::Max(0.0f, CurrentSky.SunIntensity) * .1f);
+		// KeyGain is the UE look layer: a key that actually out-weighs the sky fill, so
+		// stone reads as lit planes and cast shadows instead of an even grey wash.
+		const float LookKey = IsLensDetailed() ? FMath::Max(1.0f, CurrentSky.KeyGain) : 1.0f;
+		Key->SetIntensity(FMath::Max(0.0f, CurrentSky.SunIntensity) * .1f * LookKey);
 		Key->SetLightColor(CurrentSky.SunColor);
+		ApplyKeyDetail(Key);
 		Key->SetLightSourceAngle(FMath::Max(0.1f, CurrentSky.LightSourceAngle));
-		Key->SetVolumetricScatteringIntensity(FMath::Max(0.0f, CurrentSky.VolumetricScattering));
+		// The air should not take the whole key gain, or every window becomes a searchlight:
+		// shafts brighten by about a third of the extra key.
+		Key->SetVolumetricScatteringIntensity(FMath::Max(0.0f, CurrentSky.VolumetricScattering) * (1.0f + (LookKey - 1.0f) * 0.32f) / LookKey);
 		Key->SetVisibility(CurrentSky.SunIntensity > 0.01f);
 	}
 
@@ -636,7 +664,8 @@ void AAshAtmosphereDirector::UpdateSky(const float DeltaSeconds)
 			? FMath::Clamp(this->DuskSkyFillEV, 0.0f, 1.5f) * DuskQualityScale * DuskSkyFillAmount
 			: 0.0f;
 		AppliedDuskSkyFillEV = TargetDuskSkyFillEV;
-		SkyLight->SetIntensity(BaseSkyIntensity * FMath::Pow(2.0f, TargetDuskSkyFillEV) * FMath::Lerp(1.f,.64f, AshAtmosphere::SmoothStep01(CurrentSky.StarIntensity)));
+		const float LookFill = IsLensDetailed() ? FMath::Clamp(CurrentSky.FillGain, 0.2f, 1.0f) : 1.0f;
+		SkyLight->SetIntensity(BaseSkyIntensity * LookFill * FMath::Pow(2.0f, TargetDuskSkyFillEV) * FMath::Lerp(1.f,.64f, AshAtmosphere::SmoothStep01(CurrentSky.StarIntensity)));
 		SkyLight->SetLightColor(CurrentSky.HemisphereSkyColor);
 		SkyLight->SetLowerHemisphereColor(CurrentSky.HemisphereGroundColor);
 	}
@@ -668,7 +697,24 @@ void AAshAtmosphereDirector::UpdateFog(const float DeltaSeconds)
 	HeightFog->SetStartDistance(CurrentSky.FogStartDistance);
 	HeightFog->SetEndDistance(FMath::Max(CurrentSky.FogStartDistance + 100.0f, CurrentSky.FogEndDistance));
 	HeightFog->SetVolumetricFog(true);
-	HeightFog->SetVolumetricFogScatteringDistribution(0.18f + CurrentSky.AirForwardScatter * 0.15f);
+	const bool bLook = IsLensDetailed();
+	// Ground mist as a second steep layer, breathing with the first. Low tier keeps the
+	// original single layer so its cost and look are unchanged.
+	FExponentialHeightFogData Mist = HeightFog->SecondFogData;
+	Mist.FogDensity = bLook ? FMath::Max(0.0f, CurrentSky.GroundMist * Breath * ThreatDensity) : 0.0f;
+	Mist.FogHeightFalloff = FMath::Clamp(CurrentSky.MistHeightFalloff, 0.2f, 2.0f);
+	Mist.FogHeightOffset = -40.0f;
+	HeightFog->SetSecondFogData(Mist);
+	// A forward-scattering phase makes the air glow toward the key (sun shafts, moon halo)
+	// rather than lifting every direction equally, which is what read as flat haze.
+	HeightFog->SetVolumetricFogScatteringDistribution(bLook
+		? FMath::Clamp(CurrentSky.ShaftForward, 0.0f, 0.9f)
+		: 0.18f + CurrentSky.AirForwardScatter * 0.15f);
+	if (bLook)
+	{
+		const FLinearColor Albedo = FMath::Lerp(FLinearColor(.86f,.88f,.90f), FLinearColor(.70f,.76f,.86f), CurrentSky.StarIntensity);
+		HeightFog->SetVolumetricFogAlbedo(Albedo.ToFColor(true));
+	}
 	const float CinematicFogScale = CinematicLightingRig && bEnableCinematicLightingRig
 		? CinematicLightingRig->GetVolumetricFogScale()
 		: 1.0f;
@@ -684,8 +730,27 @@ void AAshAtmosphereDirector::UpdateFog(const float DeltaSeconds)
             const FVector Eye=Camera->GetCameraLocation();
             const FBox Gate(FVector(-296,4,12),FVector(296,794,410));
             const FBox WestNave(FVector(1360,-1880,90),FVector(2330,-1255,1210));
-            const float Dist=FMath::Sqrt(FMath::Min(Gate.ComputeSquaredDistanceToPoint(Eye),WestNave.ComputeSquaredDistanceToPoint(Eye)));
+            const FBox OpenStair(FVector(638,-1105,-300),FVector(1060,-722,-58));
+            // The low courtyard ceiling used to leave the complete stair beam in the blind
+            // first 4–7 m of the outdoor grid. Admit near air only here, not castle-wide.
+            const float Dist=FMath::Sqrt(FMath::Min3(Gate.ComputeSquaredDistanceToPoint(Eye),
+                WestNave.ComputeSquaredDistanceToPoint(Eye),OpenStair.ComputeSquaredDistanceToPoint(Eye)));
             NearAir=(1.f-FMath::SmoothStep(0.f,190.f,Dist))*(1.f-FMath::SmoothStep(.005f,.17f,CurrentSky.StarIntensity));
+            // At night the old 4–7 m near limit clipped the dust between the shoulder
+            // and the wick. Admit the existing practical light into the grid, rather than
+            // moving an extra fog mesh with the player. Do not alter the distant gallery camera.
+            float LampWeight = 0.f;
+            if (bLook && GetSuspendedDustStrength() > .001f)
+                if (const auto* Player=Cast<AAshPlayPawn>(UGameplayStatics::GetPlayerPawn(this,0)))
+                {
+                    const auto& State=Player->DayState();
+                    if (State.HasLantern && State.LanternOn && State.LanternOil > 0.)
+                        LampWeight=(1.f-FMath::SmoothStep(350.f,820.f,float(FVector::Distance(Eye,Player->GetActorLocation())))) *
+                                   FMath::SmoothStep(.30f,.65f,CurrentSky.StarIntensity) *
+                                   (1.f-FMath::SmoothStep(0.f,210.f,Dist));
+                }
+            LensPracticalAir=FMath::Lerp(LensPracticalAir,LampWeight,1.f-FMath::Exp(-4.f*DeltaSeconds));
+            NearAir=FMath::Max(NearAir,.94f*LensPracticalAir);
         }
         HeightFog->SetVolumetricFogDistance(CinematicLightingRig->GetVolumetricFogDistance());
         HeightFog->SetVolumetricFogStartDistance(FMath::Lerp(CinematicLightingRig->GetVolumetricFogStartDistance(),32.f,NearAir));
@@ -716,7 +781,9 @@ void AAshAtmosphereDirector::UpdatePostProcess() const
     const bool Lens=bEnableCinematicLightingRig && CinematicLightingRig &&
         CinematicLightingRig->GetEffectiveQuality()>=EAshCinematicLightingQuality::Medium;
     S.bOverride_LocalExposureHighlightContrastScale=Lens; S.LocalExposureHighlightContrastScale=.82f;
-    S.bOverride_LocalExposureShadowContrastScale=Lens; S.LocalExposureShadowContrastScale=FMath::Lerp(.97f,.86f,Shelter);
+    // At night open shade is mostly below the display toe; compress shadow contrast
+    // locally so moonlit stone keeps its texture without raising the sky or the fires.
+    S.bOverride_LocalExposureShadowContrastScale=Lens; S.LocalExposureShadowContrastScale=FMath::Lerp(FMath::Lerp(.97f,.80f,Night),.84f,Shelter);
     S.bOverride_LocalExposureDetailStrength=Lens; S.LocalExposureDetailStrength=1.04f;
     S.bOverride_LocalExposureBlurredLuminanceBlend=Lens; S.LocalExposureBlurredLuminanceBlend=.46f;
     S.bOverride_FilmShoulder=Lens; S.FilmShoulder=.30f;
@@ -725,6 +792,16 @@ void AAshAtmosphereDirector::UpdatePostProcess() const
     S.bOverride_Bloom2Tint=Lens; S.Bloom2Tint=FLinearColor(.165f,.151f,.143f);
     S.bOverride_Bloom5Tint=Lens; S.Bloom5Tint=FLinearColor(.045f,.043f,.041f);
     S.bOverride_Bloom6Tint=Lens; S.Bloom6Tint=FLinearColor(.025f,.024f,.023f);
+    // A real lens: faint lateral fringing only toward the frame edge, and a little
+    // sharpening back after TSR so stone grain and timber read at 1080p and below.
+    S.bOverride_SceneFringeIntensity=Lens; S.SceneFringeIntensity=.32f;
+    S.bOverride_ChromaticAberrationStartOffset=Lens; S.ChromaticAberrationStartOffset=.58f;
+    S.bOverride_Sharpen=Lens; S.Sharpen=.42f;
+    // Shadows desaturate and cool slightly, highlights keep their colour. This is
+    // the split that separates lit planes from open shade (cf. the LUT's tints).
+    S.bOverride_ColorSaturationShadows=Lens; S.ColorSaturationShadows=FVector4(.86f,.88f,.94f,1.f);
+    S.bOverride_ColorGainHighlights=Lens;
+    S.ColorGainHighlights=FVector4(FMath::Lerp(1.035f,1.0f,Night),1.0f,FMath::Lerp(.965f,1.02f,Night),1.f);
 	// The Web final grade leaves detail in cold outdoor shadows at dusk. Preserve
     // the toe without raising exposure on sunlit stone or the night/firelight rig.
     S.bOverride_ColorOffsetShadows = true;
@@ -892,6 +969,7 @@ FAshAtmosphereSkyKey AAshAtmosphereDirector::GetTargetSkyKey() const
 
 EAshAtmosphereZone AAshAtmosphereDirector::ResolvePlayerZone(const Ashen::FWalker& Walker) const
 {
+	if (Walker.Floor == Ashen::EFloor::B1) return EAshAtmosphereZone::Cellar;
 	const Ashen::ERegion Region = Ashen::RegionAt3(Walker.X, Walker.Z, Walker.Floor);
 	if (Region == Ashen::ERegion::Gatehouse)
 	{
@@ -985,6 +1063,12 @@ bool AAshAtmosphereDirector::PlayDayEvent(
 		return Audio->PlayWindChain(Cue, bAudible);
 	}
 
+	Ashen::FCollisionBox Box;
+	if (Event.DoorSource != Ashen::EDoorId::None && Ashen::TryGetDoorBox(Event.DoorSource, Box))
+	{
+		return Audio->PlaySfxAt(FName(*Event.Id), SimToUe((Box.X0 + Box.X1) * .5,
+			(Box.Y0 + Box.H) * .5, (Box.Z0 + Box.Z1) * .5), true, 1.f);
+	}
 	return Audio->PlaySfx2D(FName(*Event.Id), true, 1.0f);
 }
 
@@ -999,4 +1083,81 @@ bool AAshAtmosphereDirector::PlayGhostEvent(const Ashen::FGhostEvent& Event)
 		SimToUe(Event.X, Event.Y, Event.Z),
 		true,
 		0.95f);
+}
+
+bool AAshAtmosphereDirector::IsLensDetailed() const
+{
+	return bEnableCinematicLightingRig && CinematicLightingRig &&
+		CinematicLightingRig->GetEffectiveQuality() >= EAshCinematicLightingQuality::Medium;
+}
+
+void AAshAtmosphereDirector::ApplyKeyDetail(UDirectionalLightComponent* Key)
+{
+	if (!Key)
+	{
+		return;
+	}
+	const bool bLook = IsLensDetailed();
+	if (DetailedKey.Get() != Key)
+	{
+		DetailedKey = Key;
+		// Screen-space contact shadows close the gap VSM leaves under thin props, roots
+		// and pavers at grazing sun. World-space length so it does not grow with distance.
+		Key->ContactShadowLength = bLook ? 0.06f : 0.0f;
+		Key->ContactShadowCastingIntensity = 1.0f;
+		Key->ContactShadowNonCastingIntensity = 0.0f;
+		Key->MarkRenderStateDirty();
+	}
+	// Key-light shafts: the occlusion pass is screen-space and only fires when the
+	// sun/moon is on screen, so it costs nothing while looking at the ground.
+	const float Shaft = bLook ? FMath::Max(0.0f, CurrentSky.ShaftBloom) : 0.0f;
+	const bool bShaft = Shaft > 0.01f;
+	if (Key->bEnableLightShaftBloom != bShaft)
+	{
+		Key->SetEnableLightShaftBloom(bShaft);
+	}
+	if (bShaft)
+	{
+		Key->SetBloomScale(Shaft);
+		Key->SetBloomThreshold(0.55f);
+		Key->SetBloomMaxBrightness(6.0f);
+		Key->SetBloomTint(FLinearColor(CurrentSky.SunColor).ToFColor(true));
+	}
+}
+
+float AAshAtmosphereDirector::GetSuspendedDustStrength() const
+{
+    return AshFall ? AshFall->GetStrength() : 0.f;
+}
+
+void AAshAtmosphereDirector::UpdateAshFall()
+{
+    // Keep the same fixed arcade volumes on normal quality: this is one shared
+    // density update, not a spawned particle system or a per-frame draw budget.
+    if (AshFall) AshFall->SetAmount(CurrentSky.AshFall, IsLensDetailed());
+}
+
+void AAshAtmosphereDirector::UpdateDampness()
+{
+	static UMaterialParameterCollection* const Weather = LoadObject<UMaterialParameterCollection>(
+		nullptr, TEXT("/Game/ThreePlayable/Atmosphere/MPC_AW_Weather.MPC_AW_Weather"), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	if (!Weather || !GetWorld())
+	{
+		return;
+	}
+	// Dew collects overnight and burns off through the day; the low tier keeps dry stone.
+	const float Damp = IsLensDetailed() ? FMath::Clamp(CurrentSky.Damp, 0.f, 1.f) : 0.f;
+	if (FMath::IsNearlyEqual(Damp, LastDampness, .002f))
+	{
+		return;
+	}
+	if (UMaterialParameterCollectionInstance* Instance = GetWorld()->GetParameterCollectionInstance(Weather))
+	{
+		Instance->SetScalarParameterValue(TEXT("Damp"), Damp);
+		if (LastDampness < 0.f)
+		{
+			UE_LOG(LogTemp, Display, TEXT("ASH_DAMP_WEATHER bound=1 damp=%.2f"), Damp);
+		}
+		LastDampness = Damp;
+	}
 }

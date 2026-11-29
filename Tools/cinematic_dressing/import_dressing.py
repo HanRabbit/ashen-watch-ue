@@ -9,6 +9,11 @@ import os
 
 ROOT = Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir()))
 ASSETS = {
+    'OssuaryBay': ('758e2a42-07a4-41ce-9837-9889c4f60a14', 100000),
+    'QuireStalls': ('1205ea84-d27a-4683-80f3-8811615e5bbf', 85000),
+    'ChoirTriptych': ('06f3d0d1-ebb4-4418-a711-b720a3e1354e', 65000),
+    'CellarStillage': ('90114838-134f-4422-881e-0e524f128e60', 60000),
+    'LinenAumbry': ('f09de27f-b4d8-4318-992a-8feb1a8cf3d7', 65000),
     'DawnBanner': ('d30ae75a-fd73-44c4-b582-384e77f4abbf', 165000),
     'WatchHoodShell': ('17c78027-c56f-4013-b9a2-2680a70081a3', 92003),
     'WatchLantern': ('f7db6f87-567f-4fb8-9a6b-d3d80336736a', 180000),
@@ -46,6 +51,14 @@ def import_authored(name, generation, requested):
     assert mesh.get_editor_property('nanite_settings').enabled and mesh.get_num_triangles(0)>=source_count*.99
     assert len(mesh.static_materials)==1
     mat=mesh.static_materials[0].material_interface; assert mat and mat.get_path_name().startswith(folder)
+    if name in {'OssuaryBay','CellarStillage','LinenAumbry','ChoirTriptych','QuireStalls'}:
+        # Interchange's shared material is engine content. Persist the shader permutation
+        # on this cooked project's MIC, or Metal reports default-material fallback.
+        lib=u.MaterialEditingLibrary; usage=u.MaterialUsage.MATUSAGE_NANITE
+        if not lib.has_material_usage(mat,usage):
+            lib.set_material_usage_override(mat,usage,True,True); lib.update_material_instance(mat)
+            assert assets.save_loaded_asset(mat,False)
+        assert lib.has_material_usage(mat,usage),mat.get_path_name()
     textures={}
     for role, param in (('BaseColor','BaseColorTexture'),('Normal','NormalTexture'),('MetallicRoughness','MetallicRoughnessTexture')):
         t=u.MaterialEditingLibrary.get_material_instance_texture_parameter_value(mat,param)

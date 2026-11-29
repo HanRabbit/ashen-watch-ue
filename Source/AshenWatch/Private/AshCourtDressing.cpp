@@ -1,4 +1,5 @@
 #include "AshCourtDressing.h"
+#include "AshVigilFurnishings.h"
 
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -22,7 +23,11 @@ namespace
 	constexpr double BenchNorthWallInnerY = -2850.0; // UE Y; sim z = 28.50 m
 	constexpr double BenchCenterX = -872.0;           // sim x = -8.72 m
 	constexpr float BenchYawDegrees = -90.0f;         // long axis +Y -> world +X, front -X -> +Y
-	constexpr double BenchFloorY = 0.0;
+	// Walk collision uses a level datum here, but the rendered soil does not.
+	// Four load-bearing feet on architecture.glb: -1.6, -1.8, -2.9, -2.5 cm.
+	// The slight crossfall is about world Y; leave the bench square to its wall.
+	constexpr double BenchSeatCm = -2.65;
+	constexpr double BenchCrossfallDegrees = 0.52;
 
 	constexpr double LecternTargetHeightCm = 140.0;
 	constexpr double LecternCenterX = 2950.0;         // sim x = 29.50 m
@@ -191,17 +196,20 @@ void UAshCourtDressingWorldSubsystem::MountDressing()
 		if (Size.Y > 1.0)
 		{
 			const double Scale = BenchTargetLengthCm / Size.Y;
-			const FVector Location(
+			const FVector LevelOrigin(
 				BenchCenterX - 0.5 * (Box.Min.Y + Box.Max.Y) * Scale,
 				BenchNorthWallInnerY + Box.Max.X * Scale,
-				BenchFloorY - Box.Min.Z * Scale);
-			const FRotator Rotation(0.0f, BenchYawDegrees, 0.0f);
+				-Box.Min.Z * Scale);
+			const FQuat Tilt(FVector::RightVector, FMath::DegreesToRadians(BenchCrossfallDegrees));
+			const FVector Pivot(BenchCenterX, LevelOrigin.Y, 0);
+			const FVector Location = Pivot + Tilt.RotateVector(LevelOrigin - Pivot) + FVector(0, 0, BenchSeatCm);
+			const FQuat Rotation = Tilt * FRotator(0.0f, BenchYawDegrees, 0.0f).Quaternion();
 			BenchActor->SetActorScale3D(FVector(Scale));
 			BenchActor->SetActorLocationAndRotation(Location, Rotation, false);
 			BenchActor->GetStaticMeshComponent()->UpdateBounds();
 			const FBox WorldBox = BenchActor->GetStaticMeshComponent()->Bounds.GetBox();
 			const FAshCourtDressingFootprint Footprint = FootprintFromWorldBox(
-				WorldBox, FName(TEXT("AshCourtDressing_CoopersBench")), BenchFloorY / 100.0);
+				WorldBox, FName(TEXT("AshCourtDressing_CoopersBench")), WorldBox.Min.Z / 100.0);
 			PlayerBoxes.push_back(ToSimBox(Footprint));
 			UE_LOG(LogTemp, Display,
 				TEXT("ASH_COURT_DRESSING_MOUNT bench asset=%s tris=%d source_cm=(%.2f,%.2f,%.2f) "
@@ -270,4 +278,5 @@ void UAshCourtDressingWorldSubsystem::MountDressing()
 	UE_LOG(LogTemp, Display,
 		TEXT("ASH_COURT_DRESSING_OK props=%d bench=%d lectern=%d collision=step_input_box_set"),
 		static_cast<int32>(PlayerBoxes.size()), BenchActor ? 1 : 0, LecternActor ? 1 : 0);
+	AshSeatVigilFurnishings(*World, PlayerBoxes);
 }

@@ -6,7 +6,7 @@
 #include "Engine/World.h"
 #include "Materials/MaterialInstanceDynamic.h"
 
-void AshMountChoirSconce(UWorld &W) {
+static void SeatVotive(UWorld &W, bool bCrypt) {
   // A visible, small non-interactive votive. It is not a quest brazier or a
   // gameplay safe zone.
   auto *Mesh = LoadObject<UStaticMesh>(
@@ -27,8 +27,8 @@ void AshMountChoirSconce(UWorld &W) {
     return;
   // GLB X/Y/Z (Y up) is imported as UE X/Z/Y. Source faces +Y; align to the
   // inside east wall facing west.
-  constexpr double Height = 55., InnerWallX = 3050., MiddleY = -1452.,
-                   BottomZ = 181.;
+  const double Height = bCrypt ? 44. : 55., InnerWallX = bCrypt ? 2400. : 3050.,
+               MiddleY = bCrypt ? -1858. : -1452., BottomZ = bCrypt ? -162. : 181.;
   const double K = Height / B.GetSize().Z;
   const FTransform Xf(FRotator(0, 90, 0),
                       FVector(InnerWallX - .1 + B.Min.Y * K,
@@ -53,7 +53,7 @@ void AshMountChoirSconce(UWorld &W) {
   Root->SetGenerateOverlapEvents(false);
   Root->SetReceivesDecals(false); // mineral deposits and soot belong to the masonry behind the bracket
   Root->SetCanEverAffectNavigation(false);
-  A->Tags.Add(TEXT("AshChoirVotive"));
+  A->Tags.Add(bCrypt ? TEXT("AshCryptVotive") : TEXT("AshChoirVotive"));
   A->FinishSpawning(Xf);
   // Tip positions read from the three candle crowns on the authored model
   // (local UE centimetres).
@@ -101,21 +101,21 @@ void AshMountChoirSconce(UWorld &W) {
   // Place the shared photometric origin above the tallest wick, not inside the taller wax pillar.
   L->SetWorldLocation(FVector(WickMean.X - 12.0, WickMean.Y, Xf.TransformPosition(Tips[1]).Z + 5.5));
   L->SetIntensityUnits(ELightUnits::Candelas);
-  L->SetIntensity(.69f); // retain wax relief under the more sensitive indoor exposure
+  L->SetIntensity(bCrypt ? .31f : .69f); // retain wax relief under the more sensitive indoor exposure
   L->SetUseTemperature(true);
   L->SetTemperature(2330.f);
   // Three wicks span the wall laterally. Extend along that row, not into the stone.
   L->SetWorldRotation(FRotationMatrix::MakeFromZ(FVector::RightVector).Rotator());
   L->SetSourceLength(18.f);
-  L->SetSourceRadius(9.f);
+  L->SetSourceRadius(bCrypt ? 12.f : 9.f);
   L->SetSoftSourceRadius(14.f);
   L->SetSpecularScale(.34f);
-  L->SetAttenuationRadius(245.f);
+  L->SetAttenuationRadius(bCrypt ? 285.f : 245.f);
   L->SetCastShadows(true);
 #if PLATFORM_MAC && RHI_RAYTRACING
   // Per-light opt-in, not r.RayTracing.Shadows=1. Unsupported/low tiers
   // fall back to ordinary dynamic shadows. The rest of the map stays on VSM.
-  if (!GIsEditor)
+  if (!GIsEditor && !bCrypt)
     L->SetCastRaytracedShadows(ECastRayTracedShadow::Enabled);
 #endif
   L->SetVolumetricScatteringIntensity(.12f);
@@ -123,9 +123,15 @@ void AshMountChoirSconce(UWorld &W) {
   L->MaxDistanceFadeRange = 210.f;
   L->RegisterComponent();
   UE_LOG(LogTemp, Display,
-         TEXT("ASH_CHOIR_VOTIVE_MOUNTED tris=%d wicks=3 height_cm=%.1f "
+         TEXT("%s tris=%d wicks=3 height_cm=%.1f "
               "world_light=%s intensity_cd=%.1f radius_cm=%.1f"),
-         Mesh->GetNumTriangles(0), Height,
+         bCrypt ? TEXT("ASH_CRYPT_VOTIVE_MOUNTED") : TEXT("ASH_CHOIR_VOTIVE_MOUNTED"), Mesh->GetNumTriangles(0), Height,
          *L->GetComponentLocation().ToCompactString(), L->Intensity,
          L->AttenuationRadius);
+}
+
+void AshMountChoirSconce(UWorld &W)
+{
+  SeatVotive(W,false);
+  SeatVotive(W,true);
 }

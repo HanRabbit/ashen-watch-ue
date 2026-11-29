@@ -24,7 +24,7 @@ class UAshGatehouseDaylight : public UActorComponent
     UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> AirBounds;
     UPROPERTY(Transient) TArray<TObjectPtr<UMaterialInstanceDynamic>> AirMaterials;
     UPROPERTY(Transient) TObjectPtr<URectLightComponent> NaveStoneReturn;
-    float LastDay = -1.f, LastThreshold = -1.f;
+    float LastDay = -1.f, LastThreshold = -1.f, LastDust = -1.f, LastWestDensity = -1.f;
     TWeakObjectPtr<AAshPlayPawn> Pawn;
     TWeakObjectPtr<AAshAtmosphereDirector> Director;
 };

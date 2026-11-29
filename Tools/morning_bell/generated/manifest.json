@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "glb": "AshMorningBell.glb",
+  "coordinateSpace": "Blender metres; Unreal glTF import maps Blender (X,Y,Z) to UE (X,-Y,Z) centimetres.",
+  "actorPivot": {
+    "ueCm": [
+      136.0,
+      -104.0,
+      300.0
+    ],
+    "blenderM": [
+      1.36,
+      -1.04,
+      3.0
+    ]
+  },
+  "pullHeightCm": 160.0,
+  "componentOffsetsM": {
+    "SM_AshMorningBell_Frame": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "SM_AshMorningBell_Bell": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "SM_AshMorningBell_Clapper": [
+      0.0,
+      0.0,
+      -0.34
+    ],
+    "SM_AshMorningBell_Rope": [
+      0.0,
+      0.0,
+      -0.82
+    ]
+  },
+  "assets": [
+    {
+      "name": "SM_AshMorningBell_Frame",
+      "triangles": 1452,
+      "blenderBoundsM": {
+        "min": [
+          -0.585,
+          -0.5975,
+          -0.287873
+        ],
+        "max": [
+          0.585,
+          0.0675,
+          0.27
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -58.49999785423279,
+          -59.74999666213989,
+          -28.787335753440857
+        ],
+        "max": [
+          58.49999785423279,
+          6.749999523162842,
+          27.000001072883606
+        ]
+      },
+      "materialSlots": [
+        "AshMorningBell_Iron",
+        "AshMorningBell_Timber"
+      ],
+      "actorBoundsM": {
+        "min": [
+          -0.585,
+          -0.5975,
+          -0.287873
+        ],
+        "max": [
+          0.585,
+          0.0675,
+          0.27
+        ]
+      }
+    },
+    {
+      "name": "SM_AshMorningBell_Bell",
+      "triangles": 7568,
+      "blenderBoundsM": {
+        "min": [
+          -0.286,
+          -0.286,
+          -0.874
+        ],
+        "max": [
+          0.286,
+          0.286068,
+          0.11
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -28.599998354911804,
+          -28.599998354911804,
+          -87.40000128746033
+        ],
+        "max": [
+          28.599998354911804,
+          28.606826066970825,
+          10.999999940395355
+        ]
+      },
+      "materialSlots": [
+        "AshMorningBell_Bronze",
+        "AshMorningBell_Inner",
+        "AshMorningBell_Iron"
+      ],
+      "actorBoundsM": {
+        "min": [
+          -0.286,
+          -0.286,
+          -0.874
+        ],
+        "max": [
+          0.286,
+          0.286068,
+          0.11
+        ]
+      }
+    },
+    {
+      "name": "SM_AshMorningBell_Clapper",
+      "triangles": 912,
+      "blenderBoundsM": {
+        "min": [
+          -0.071901,
+          -0.071722,
+          -0.535
+        ],
+        "max": [
+          0.072099,
+          0.072278,
+          0.053
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -7.1901023387908936,
+          -7.172202318906784,
+          -53.50000262260437
+        ],
+        "max": [
+          7.2098977863788605,
+          7.22779780626297,
+          5.299999937415123
+        ]
+      },
+      "materialSlots": [
+        "AshMorningBell_Iron"
+      ],
+      "actorBoundsM": {
+        "min": [
+          -0.071901,
+          -0.071722,
+          -0.875
+        ],
+        "max": [
+          0.072099,
+          0.072278,
+          -0.287
+        ]
+      }
+    },
+    {
+      "name": "SM_AshMorningBell_Rope",
+      "triangles": 3232,
+      "blenderBoundsM": {
+        "min": [
+          -0.055,
+          -0.066,
+          -0.621
+        ],
+        "max": [
+          0.055,
+          0.066,
+          0.483807
+        ]
+      },
+      "ueBoxCm": {
+        "min": [
+          -5.499999970197678,
+          -6.599999964237213,
+          -62.09999918937683
+        ],
+        "max": [
+          5.499999970197678,
+          6.599999964237213,
+          48.380669951438904
+        ]
+      },
+      "materialSlots": [
+        "AshMorningBell_Rope"
+      ],
+      "actorBoundsM": {
+        "min": [
+          -0.055,
+          -0.066,
+          -1.441
+        ],
+        "max": [
+          0.055,
+          0.066,
+          -0.336193
+        ]
+      }
+    }
+  ],
+  "materials": [
+    "AshMorningBell_Bronze",
+    "AshMorningBell_Inner",
+    "AshMorningBell_Iron",
+    "AshMorningBell_Timber",
+    "AshMorningBell_Rope"
+  ]
+}

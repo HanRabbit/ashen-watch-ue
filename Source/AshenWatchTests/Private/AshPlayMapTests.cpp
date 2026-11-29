@@ -1,5 +1,9 @@
 #if WITH_EDITOR && WITH_DEV_AUTOMATION_TESTS
 #include "AshPlayMode.h"
+#include "AshCourtDressing.h"
+#include "Engine/StaticMeshActor.h"
+#include "Engine/StaticMesh.h"
+#include "Components/StaticMeshComponent.h"
 #include "AshPlayPawn.h"
 #include "AshFilmComponent.h"
 #include "AshAtmosphereDirector.h"
@@ -78,8 +82,8 @@ public:
                 float Density=0;
                 if (Mesh->IsVisible() && Mat->GetScalarParameterValue(FMaterialParameterInfo(TEXT("AirDensity")),Density) && Density>0) ++VisibleAir;
             }
-            Test->TestEqual(TEXT("Registered non-emissive aperture media"), AllAir, 4);
-            Test->TestEqual(TEXT("Live scattering pockets follow window and threshold"), VisibleAir, (bWindow?3:0)+(bThreshold?1:0));
+            Test->TestEqual(TEXT("Two panes, doorway, clerestory and cellar stair media"), AllAir, 5);
+            Test->TestEqual(TEXT("Live scattering pockets follow window and threshold"), VisibleAir, (bWindow?4:0)+(bThreshold?1:0));
         };
         if (Phase == -3)
         {
@@ -122,6 +126,23 @@ public:
             const FVector Look = Facing.Vector();
             Test->TestTrue(TEXT("Spawn camera looks into the gatehouse along sim north"), Look.Y < -.8 && Eye.Y > Pawn->GetActorLocation().Y);
             Test->TestNotNull(TEXT("Playable camera film component"),Pawn->FindComponentByClass<UAshFilmComponent>());
+            const auto* Boxes=AshCourtDressingPlayerBoxes(Pawn);
+            int Seated=0;
+            for (TActorIterator<AStaticMeshActor> It(World);It;++It) {
+                for (const auto* Name : {TEXT("CellarStillage"),TEXT("LinenAumbry"),TEXT("OssuaryBay"),TEXT("QuireStalls"),TEXT("ChoirTriptych")}) {
+                    if (!It->ActorHasTag(FName(Name))) continue;
+                    const auto* C=It->GetStaticMeshComponent();
+                    if (!Test->TestTrue(Name,C && C->IsVisible() && C->GetStaticMesh() && C->GetStaticMesh()->GetNumTriangles(0)>50000)) continue;
+                    const auto B=C->Bounds.GetBox(); bool Matches=false;
+                    if (Boxes) for(const auto& Box:*Boxes) Matches |= FMath::IsNearlyEqual(Box.X0*100.,B.Min.X,.1) &&
+                        FMath::IsNearlyEqual(Box.Z1*-100.,B.Min.Y,.1) && FMath::IsNearlyEqual(Box.Y0*100.,B.Min.Z,.1) &&
+                        FMath::IsNearlyEqual(Box.X1*100.,B.Max.X,.1) && FMath::IsNearlyEqual(Box.Z0*-100.,B.Max.Y,.1) &&
+                        FMath::IsNearlyEqual(Box.H*100.,B.Max.Z,.1);
+                    Test->TestTrue(TEXT("collision matches nonempty rendered bounds"),Matches && B.GetSize().GetMin()>20.);
+                    ++Seated;
+                }
+            }
+            Test->TestEqual(TEXT("Five separately mounted vigil interiors"),Seated,5);
             CheckDaylight(true,false);
             Capture(TEXT("AshPlayScreenshot="));
             Test->TestTrue(TEXT("Per-map playable game mode"), World->GetAuthGameMode()->IsA<AAshPlayMode>());
