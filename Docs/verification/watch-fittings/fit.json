@@ -1,0 +1,30 @@
+{
+  "gatehouse": {
+    "sampled_poses": 329,
+    "closed_clearance_to_both_wall_faces_cm": [
+      18.57,
+      13.31
+    ]
+  },
+  "chapelFrontL": {
+    "sampled_poses": 313,
+    "closed_clearance_to_both_wall_faces_cm": [
+      30.86,
+      0.86
+    ]
+  },
+  "chapelFrontR": {
+    "sampled_poses": 313,
+    "closed_clearance_to_both_wall_faces_cm": [
+      30.86,
+      0.86
+    ]
+  },
+  "stair_grille": {
+    "unchanged": true,
+    "closed_clearance_to_frame_faces_cm": [
+      5.7,
+      4.08
+    ]
+  }
+}

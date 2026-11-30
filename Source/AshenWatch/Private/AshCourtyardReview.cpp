@@ -10,6 +10,7 @@
 #include "AshCharactersCameraComponent.h"
 #include "AshCharactersPresentationComponent.h"
 #include "Camera/CameraActor.h"
+#include "Camera/PlayerCameraManager.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Camera/CameraComponent.h"
 #include "DynamicRHI.h"
@@ -93,6 +94,7 @@ struct FRun
         Leg = 99;
         FPlatformMisc::RequestExit(false);
     }
+    #include "AshShowcaseTake.inl"
     void Tick(AAshPlayPawn &P, APlayerController &PC)
     {
         if (Leg == 99)
@@ -114,7 +116,9 @@ struct FRun
             bCookReview = bGallery && FParse::Param(FCommandLine::Get(), TEXT("AshReviewCookMeal"));
             if (bRouteFilm)
                 IFileManager::Get().MakeDirectory(*(Dir / TEXT("walk-film/frames")), true);
-            if (bGallery)
+            bShowcaseTake = FParse::Param(FCommandLine::Get(), TEXT("AshShowcaseTake"));
+            if (bShowcaseTake && !LoadTakes()) { End(PC,TEXT("FAIL showcase shot list")); return; }
+            if (bGallery && !bShowcaseTake)
             {
                 TArray<FString> Lines;
                 FFileHelper::LoadFileToStringArray(Lines, *(Dir / TEXT("views.csv")));
@@ -218,6 +222,7 @@ struct FRun
 #endif
             return;
         }
+        if (bShowcaseTake) { FilmTake(P,PC); return; }
         if (bCookReview)
         {
             const auto& State = P.DayState();

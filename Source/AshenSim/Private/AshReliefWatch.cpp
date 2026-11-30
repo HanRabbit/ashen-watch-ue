@@ -7,12 +7,12 @@ namespace Ashen
 {
 namespace
 {
-void Dispatch(FDayState& S, const TCHAR* Sound, const TCHAR* Words)
+void Dispatch(FDayState& S, const TCHAR* Sound, const TCHAR* Words, const TCHAR* Cue = TEXT(""))
 {
     S.LastToast = Words;
     S.PendingEvents.Add({EDayEventKind::Sfx, Sound, {}});
     S.PendingEvents.Add({EDayEventKind::Toast, {}, Words});
-    S.PendingEvents.Add({EDayEventKind::Quest, {}, {}});
+    S.PendingEvents.Add({EDayEventKind::Quest, Cue, {}});
 }
 int32 Percent(double Progress, double End) { return int32(std::clamp(100. * Progress / End, 0., 99.)); }
 // Independent from the player's inventory: a finite sip from a fixed station,
@@ -149,13 +149,13 @@ void TickRelief(FDayState& S, const FWalker& P, double Yaw, bool Moving, bool Sp
             R.Beam = 0.; ++R.Signal; R.bAwaitRelease=true; R.Hold=EWatchHold::None;
             // Acknowledgement carries along the wall; unlike the cellar route this attracts patrols.
             EnqueueNightNoise(S, ENightNoiseKind::Gate, P.X, P.Y, P.Z, P.Floor, GhostNoiseGateRadius);
-            if (R.Signal == 2) Dispatch(S, TEXT("ring"), TEXT("北岗回了一闪。松开交互键，转向正东，再长按接东岗。"));
+            if (R.Signal == 2) Dispatch(S, TEXT("ring"), TEXT("北岗回了一闪。松开交互键，转向正东，再长按接东岗。"), TEXT("signal-ack"));
             else if (R.Ledger != 3)
             {
                 R.bBeaconFirst = true; ++S.Inv.Oil; S.LanternOil = std::max(WickReserve, S.LanternOil);
-                Dispatch(S, TEXT("ring"), TEXT("东岗两闪，哨线接通。领备用灯油一份；把地下名册带回值簿。"));
+                Dispatch(S, TEXT("ring"), TEXT("东岗两闪，哨线接通。领备用灯油一份；把地下名册带回值簿。"), TEXT("signal-ack"));
             }
-            else Dispatch(S, TEXT("ring"), TEXT("东岗两闪，哨线接通。回门房外敲钟放行。"));
+            else Dispatch(S, TEXT("ring"), TEXT("东岗两闪，哨线接通。回门房外敲钟放行。"), TEXT("signal-ack"));
         }
     }
     if (R.Ledger == 0 && Active && Context==EWatchHold::Hatch) UseRelief(S,EInteractId::Cellar);

@@ -1,0 +1,53 @@
+{
+  "source": "1280x720, 32 moving-frame pairs per shot (0->1, 2->3, ..., 62->63)",
+  "shots": {
+    "gatecrown": {
+      "roi_xyxy": [
+        280,
+        125,
+        945,
+        365
+      ],
+      "before": {
+        "mean_abs_luma_8bit": 2.443,
+        "fraction_gt_8": 0.04664
+      },
+      "after": {
+        "mean_abs_luma_8bit": 1.266,
+        "fraction_gt_8": 0.007257
+      }
+    },
+    "gatecrownin": {
+      "roi_xyxy": [
+        280,
+        225,
+        945,
+        465
+      ],
+      "before": {
+        "mean_abs_luma_8bit": 1.574,
+        "fraction_gt_8": 0.03619
+      },
+      "after": {
+        "mean_abs_luma_8bit": 0.784,
+        "fraction_gt_8": 0.000418
+      }
+    },
+    "chapelsill": {
+      "roi_xyxy": [
+        140,
+        326,
+        684,
+        550
+      ],
+      "before": {
+        "mean_abs_luma_8bit": 1.472,
+        "fraction_gt_8": 0.011368
+      },
+      "after": {
+        "mean_abs_luma_8bit": 1.384,
+        "fraction_gt_8": 0.008084
+      }
+    }
+  }
+}

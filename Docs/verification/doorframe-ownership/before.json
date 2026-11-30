@@ -1,0 +1,28 @@
+{
+  "regions": {
+    "gatehouse": {
+      "overlap_pairs": 130,
+      "excess_area_cm2": 9967.93083,
+      "coverage_error_cm2": 0.0,
+      "source_faces_cut": 56,
+      "new_triangles": 162
+    },
+    "chapel": {
+      "overlap_pairs": 44,
+      "excess_area_cm2": 1598.55861,
+      "coverage_error_cm2": 0.0,
+      "source_faces_cut": 24,
+      "new_triangles": 78
+    }
+  },
+  "changed_faces": {
+    "Floors_OpaqueNanite": 0,
+    "Landmarks_OpaqueNanite": 21,
+    "Architecture_OpaqueNanite": 59
+  },
+  "lod0_digest": {
+    "Floors_OpaqueNanite": "472ad1e396cd24f99842ee797a9172dc",
+    "Landmarks_OpaqueNanite": "bc2caedef2a3adbdaf3f35809fc887df",
+    "Architecture_OpaqueNanite": "6d64a21b3b5197b7653a4bcc453f9355"
+  }
+}

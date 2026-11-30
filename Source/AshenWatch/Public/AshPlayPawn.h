@@ -13,6 +13,7 @@ class UAshFilmComponent;
 class UAshCharactersPresentationComponent;
 class AAshAtmosphereDirector;
 class AAshMorningBell;
+class AAshReplyBell;
 UCLASS()
 class ASHENWATCH_API AAshPlayPawn : public APawn
 {
@@ -96,6 +97,7 @@ class ASHENWATCH_API AAshPlayPawn : public APawn
     void PresentFootstep(const FVector& TravelDir, bool bSprint);
     float Sensitivity = 1.f, Brightness = 1.f, Volume = .7f;
     UPROPERTY(Transient) TObjectPtr<AAshMorningBell> MorningBell;
+    UPROPERTY(Transient) TObjectPtr<AAshReplyBell> ReplyBell;
     void LocateSceneParts();
     void Present(double Alpha, double Dt);
     void PresentEvents();

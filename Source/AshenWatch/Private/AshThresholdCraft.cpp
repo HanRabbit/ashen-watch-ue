@@ -74,15 +74,14 @@ struct FDoorFit
     const TCHAR* FittedSwing;
 };
 
-// Gatehouse: sit proud of the projecting stone and plinth, with a 3 cm undercut.
-// Chapel: swing behind the back of the stone arch. Stop both leaves at 78 degrees
-// to keep the north leaf clear of the first pew while preserving the meeting gap.
+// The closed oak and its hardware sit *between* the masonry faces. The recessed
+// hinge needs a shorter travel than the old face-mounted gate to clear the stone.
 const FDoorFit GatehouseFit{{-80, -25, 0}, 0, TEXT("AW_OpenYaw=-94.5"),
-    AshThreshold::GatehouseHinge, {.95, 1, 1}, TEXT("AW_OpenYaw=-94.5")};
+    AshThreshold::GatehouseHinge, {.83, .76, .93}, TEXT("AW_OpenYaw=-82")};
 const FDoorFit ChapelLFit{{1325, -1560, 45}, -90, TEXT("AW_OpenYaw=85.5"),
-    {1359, -1569, 45}, {.90, .85, 1}, TEXT("AW_OpenYaw=78")};
+    {1340, -1569, 45}, {.90, .76, .97}, TEXT("AW_OpenYaw=78")};
 const FDoorFit ChapelRFit{{1325, -1740, 45}, 90, TEXT("AW_OpenYaw=-85.5"),
-    {1359, -1731, 45}, {.90, .85, 1}, TEXT("AW_OpenYaw=-78")};
+    {1340, -1731, 45}, {.90, .76, .97}, TEXT("AW_OpenYaw=-78")};
 const FVector ChapelArrisOrigin(1280, -1650, 45);
 
 bool CanFit(const UStaticMeshComponent* Leaf, const FDoorFit& Fit)
@@ -152,7 +151,7 @@ int32 BindIron(UStaticMeshComponent* Component, const FIron& Recipe, UMaterialIn
 }
 
 UStaticMeshComponent* AddCraft(AActor& Owner, UStaticMesh* Mesh, FName Name, USceneComponent* Parent = nullptr,
-                                    const FVector& Offset = FVector::ZeroVector)
+                                    const FVector& Offset = FVector::ZeroVector, float Yaw = 0)
 {
     if (!Mesh || !Mesh->GetMaterial(0) || Mesh->GetStaticMaterials().Num() != 1) return nullptr;
     UStaticMeshComponent* Component = NewObject<UStaticMeshComponent>(&Owner, Name, RF_Transient);
@@ -165,7 +164,7 @@ UStaticMeshComponent* AddCraft(AActor& Owner, UStaticMesh* Mesh, FName Name, USc
     Component->SetStaticMesh(Mesh);
     if (Parent) Component->SetupAttachment(Parent);
     else Owner.SetRootComponent(Component);
-    Component->SetRelativeLocation(Offset);
+    Component->SetRelativeLocationAndRotation(Offset, FRotator(0,Yaw,0));
     Owner.AddInstanceComponent(Component);
     Component->RegisterComponent();
     return Component;
@@ -204,6 +203,19 @@ void UAshThresholdCraft::Mount()
     UMaterialInterface* Strap = LoadLocal<UMaterialInterface>(CraftMaterials, ChapelStrap.Finish);
     UMaterialInterface* Handle = LoadLocal<UMaterialInterface>(CraftMaterials, ChapelHandle.Finish);
 
+    // Fixed stops are seated behind the closed boards, not parented to a moving leaf.
+    auto MountStop = [&](const TCHAR* MeshName, const FVector& Position, float Yaw)
+    {
+        auto* Mesh = LoadLocal<UStaticMesh>(TEXT("/Game/ThreePlayable/WatchFittings/Geometry/"), MeshName);
+        if (!Mesh) return;
+        FActorSpawnParameters Params; Params.ObjectFlags = RF_Transient;
+        if (auto* Owner = World.SpawnActor<AActor>(Params))
+        {
+            if (!AddCraft(*Owner, Mesh, TEXT("Rebated oak liner"), nullptr, Position, Yaw)) Owner->Destroy();
+        }
+    };
+    if (Gate && Gate->GetComponentLocation().Equals(GatehouseFit.Hinge,.25)) MountStop(TEXT("SM_AW_GateRebate"), FVector(0,-16,0), 0);
+    if (Left && Right && Left->GetComponentLocation().Equals(ChapelLFit.Hinge,.25)) MountStop(TEXT("SM_AW_ChapelRebate"), FVector(1330,-1650,45), 90);
     int32 StoneCount = 0, OakCount = 0, PinsCount = 0;
     // The arris seats on the exterior masonry and keeps its original world anchor.
     if (Stone && AtDoorway(Left, ChapelLFit) && AtDoorway(Right, ChapelRFit))

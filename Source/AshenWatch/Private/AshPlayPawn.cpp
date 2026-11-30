@@ -1,5 +1,6 @@
 #include "AshPlayPawn.h"
 #include "AshMorningBell.h"
+#include "AshReplyBell.h"
 #include "AshCollision.h"
 #include "AshNight.h"
 #include "AshCourtDressing.h"
@@ -164,6 +165,8 @@ void AAshPlayPawn::BeginPlay()
     if (GetWorld()->GetMapName().Contains(TEXT("ThreePlayable")))
     {
         MorningBell=GetWorld()->SpawnActor<AAshMorningBell>(AAshMorningBell::GetAuthoredPivotWorldCm(),FRotator::ZeroRotator);
+        // The riveted foot seats on the parapet rail at Z=498; outside the battlement walking lane.
+        ReplyBell=GetWorld()->SpawnActor<AAshReplyBell>(FVector(27,-2880,498),FRotator::ZeroRotator);
         // Day-prop meshes have world coordinates baked into their vertices.
         // Seat the bowl on the 30 cm prep stone and the supplies on the 111.765 cm rack plank.
         if (AActor* MealBowl = Props.FindRef(TEXT("AW_Prop_mealBowl")).Get())
@@ -222,6 +225,7 @@ void AAshPlayPawn::LocateSceneParts()
 void AAshPlayPawn::EndPlay(const EEndPlayReason::Type Reason)
 {
     if (IsValid(MorningBell) && Reason==EEndPlayReason::Destroyed) MorningBell->Destroy();
+    if (IsValid(ReplyBell) && Reason==EEndPlayReason::Destroyed) ReplyBell->Destroy();
     FCoreDelegates::ApplicationWillDeactivateDelegate.RemoveAll(this);
     Super::EndPlay(Reason);
 }
@@ -247,6 +251,7 @@ void AAshPlayPawn::ResetSession(bool Restore, bool Retry)
     ToastSeconds = SubtitleTime = Threat = StepDist = 0;
     BellAge = 100;
     if (MorningBell) MorningBell->ResetToRest();
+    if (ReplyBell) ReplyBell->ResetToRest();
     SpectralSoot=SpectralSilver=0;
     bNextLeft = true;
     if (auto* Yard = UAshYardFunctionLibrary::GetAshYardDetails(this))
@@ -357,6 +362,8 @@ void AAshPlayPawn::PresentEvents()
             BellAge = 0.;
             if (MorningBell) MorningBell->RingBell();
         }
+        if (ReplyBell && E.Kind == Ashen::EDayEventKind::Quest && E.Id == TEXT("signal-ack"))
+            ReplyBell->Acknowledge();
         if (E.Kind == Ashen::EDayEventKind::Phase && E.Id == TEXT("ended"))
         {
             Session->Complete();

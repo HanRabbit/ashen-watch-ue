@@ -17,7 +17,7 @@ float DampValue(const float From, const float To, const float Rate, const float 
     return FMath::Lerp(From, To, Alpha);
 }
 
-float Clamp01(const float Value)
+float CameraClamp01(const float Value)
 {
     return FMath::Clamp(Value, 0.0f, 1.0f);
 }
@@ -207,8 +207,8 @@ float UAshCharactersCameraComponent::UpdateOverShoulderCamera(
         MaxRate * Dt);
     SmoothedPitch = DampValue(SmoothedPitch, Walk.ViewPitchRadians, 14.0f, Dt);
 
-    const float Stride = Clamp01(SmoothedSpeed / FMath::Max(0.01f, Settings.WalkSpeedMps));
-    const float Sprint = Clamp01(
+    const float Stride = CameraClamp01(SmoothedSpeed / FMath::Max(0.01f, Settings.WalkSpeedMps));
+    const float Sprint = CameraClamp01(
         (SmoothedSpeed - Settings.WalkSpeedMps)
         / FMath::Max(0.01f, Settings.SprintSpeedMps - Settings.WalkSpeedMps));
     const float Dist = Settings.DistanceM + Sprint * Settings.SprintDistanceM;

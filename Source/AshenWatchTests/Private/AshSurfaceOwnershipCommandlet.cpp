@@ -1,4 +1,5 @@
 #include "AshSurfaceOwnershipCommandlet.h"
+#include "AshDoorframePatch.h"
 #include "Engine/StaticMesh.h"
 #include "MeshDescription.h"
 #include "HAL/FileManager.h"
@@ -15,8 +16,10 @@ UAshSurfaceOwnershipCommandlet::UAshSurfaceOwnershipCommandlet()
 }
 int32 UAshSurfaceOwnershipCommandlet::Main(const FString& Params)
 {
-    const auto Out=FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("SurfaceOwnership"));
+    FString Out=FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("SurfaceOwnership"));
+    FParse::Value(*Params,TEXT("SurfaceDir="),Out);
     IFileManager::Get().MakeDirectory(*Out,true);
+    if(FParse::Param(*Params,TEXT("PortalPatch")))return AshSurfaceRepair::ApplyPortalPlans(Out);
     const bool Apply=FParse::Param(*Params,TEXT("Apply"));
     for (const TCHAR* Suffix : {TEXT("Architecture_OpaqueNanite"),TEXT("Floors_OpaqueNanite"),TEXT("Furniture_OpaqueNanite"),TEXT("Landmarks_OpaqueNanite"),TEXT("Architecture_NonOpaque"),TEXT("Furniture_NonOpaque"),TEXT("Landmarks_NonOpaque")})
     {
@@ -24,13 +27,7 @@ int32 UAshSurfaceOwnershipCommandlet::Main(const FString& Params)
         auto* Mesh=LoadObject<UStaticMesh>(nullptr,*Path);
         if (!Mesh || !Mesh->GetMeshDescription(0)) return 1;
         auto& Desc=*Mesh->GetMeshDescription(0);
-        const auto Positions=Desc.GetVertexPositions();
-        TArray<uint8> Buf; const int32 Count=Desc.Triangles().Num(); Buf.Reserve(44*Count);
-        for (const FTriangleID Id : Desc.Triangles().GetElementIDs())
-        {
-            int32 Header[]={Id.GetValue(),Desc.GetTrianglePolygonGroup(Id).GetValue()}; Buf.Append(reinterpret_cast<uint8*>(Header),8);
-            for (FVertexID V : Desc.GetTriangleVertices(Id)) {FVector3f P=Positions[V]; Buf.Append(reinterpret_cast<uint8*>(&P),12);}
-        }
+        const int32 Count=Desc.Triangles().Num(); const auto Buf=AshSurfaceRepair::FaceBytes(Desc);
         const FString Base=FPaths::Combine(Out,Suffix);
         if (!Apply) {if (!FFileHelper::SaveArrayToFile(Buf,*(Base+TEXT(".faces")))) return 1; continue;}
         TArray<FString> Lines;

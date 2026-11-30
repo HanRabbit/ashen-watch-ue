@@ -1,0 +1,32 @@
+{
+  "target": "AshenWatchEditor Mac Development",
+  "automation": {
+    "passed": 92,
+    "failed": 0
+  },
+  "asset_readback": {
+    "meshes": 9,
+    "pbr_materials": 2,
+    "textures": 6
+  },
+  "standalone_second_watch": {
+    "result": "PASS both errands via real controller input; night return, ledger first, active_s=120.50 hp=75.0",
+    "measured_swing": {
+      "parapet": {
+        "min_deg": -11.81,
+        "max_deg": 5.66
+      },
+      "gatehouse": {
+        "min_deg": -11.85,
+        "max_deg": 17.89
+      }
+    }
+  },
+  "door_geometry": "fit.json and swing.txt",
+  "capture": {
+    "platform": "Mac Metal, 1280x720",
+    "comparison": "four identical moving views, frame 16",
+    "chapel_exterior": "independent courtyard-facing sweep, frame 27",
+    "post_grade": false
+  }
+}

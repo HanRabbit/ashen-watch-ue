@@ -1,0 +1,17 @@
+{
+  "Floors_OpaqueNanite": {
+    "uncut_triangles_identical": 39672,
+    "replacement_triangles": 0,
+    "max_corner_error_cm": 0.0
+  },
+  "Landmarks_OpaqueNanite": {
+    "uncut_triangles_identical": 66721,
+    "replacement_triangles": 65,
+    "max_corner_error_cm": 5.929e-05
+  },
+  "Architecture_OpaqueNanite": {
+    "uncut_triangles_identical": 584103,
+    "replacement_triangles": 175,
+    "max_corner_error_cm": 5.929e-05
+  }
+}

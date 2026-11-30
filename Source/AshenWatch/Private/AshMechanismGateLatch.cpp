@@ -119,8 +119,8 @@ void AAshMechanismGateLatch::BeginPlay()
 	if (const AActor* Door = ResolveDoorActor(); bFollowDoorActor && Door && Keeper->GetStaticMesh()
 		&& Door->GetActorLocation().Equals(AshThreshold::GatehouseHinge, .25))
 	{
-		// The strike plate seats on the courtyard face of the stationary jamb.
-		Keeper->SetWorldLocationAndRotation(FVector(86, -53, 128), FRotator::ZeroRotator);
+		// The strike plate seats on the inner reveal, level with the refitted sliding bolt.
+		Keeper->SetWorldLocationAndRotation(FVector(79, -17.5, 119.25), FRotator::ZeroRotator);
 		if (bHideLegacyOnBeginPlay)
 		{
 			HideTaggedActors({FName(TEXT("AW_Prop_gatehouseKeeper"))}, true);

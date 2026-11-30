@@ -5,7 +5,7 @@
 
 namespace AshThreshold
 {
-inline const FVector GatehouseHinge(-76, -65, 3);
+inline const FVector GatehouseHinge(-66.4, -26, 3);
 }
 
 // Fits the playable leaves before pawn BeginPlay, then optionally mounts visual dressing.

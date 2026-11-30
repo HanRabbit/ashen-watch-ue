@@ -14,8 +14,8 @@ namespace
 constexpr float AuthoredPivotX = 136.0f;
 constexpr float AuthoredPivotY = -104.0f;
 constexpr float AuthoredPivotZ = 300.0f;
-constexpr float ClapperPivotZ = -34.0f;
-constexpr float RopePivotZ = -82.0f;
+constexpr float ClapperPivotZ = -26.0f;
+const FVector LeverEyeCm(-21.2, 28.2, -7.9);
 constexpr float TwoPi = 6.28318530718f;
 
 FName LegacyTag(const TCHAR* Name)
@@ -42,14 +42,18 @@ AAshMorningBell::AAshMorningBell()
 
 	Frame = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Frame"));
 	Frame->SetupAttachment(ModelRoot);
-	ConfigureMeshComponent(Frame, TEXT("/Game/ThreePlayable/MorningBell/StaticMeshes/SM_AshMorningBell_Frame.SM_AshMorningBell_Frame"));
+	ConfigureMeshComponent(Frame, TEXT("/Game/ThreePlayable/WatchFittings/Geometry/SM_AW_SextonCorbels.SM_AW_SextonCorbels"));
 
 	BellSwingRoot = CreateDefaultSubobject<USceneComponent>(TEXT("BellSwingRoot"));
 	BellSwingRoot->SetupAttachment(ModelRoot);
 
 	BellBody = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BellBody"));
 	BellBody->SetupAttachment(BellSwingRoot);
-	ConfigureMeshComponent(BellBody, TEXT("/Game/ThreePlayable/MorningBell/StaticMeshes/SM_AshMorningBell_Bell.SM_AshMorningBell_Bell"));
+	ConfigureMeshComponent(BellBody, TEXT("/Game/ThreePlayable/WatchFittings/Geometry/SM_AW_SextonCasting.SM_AW_SextonCasting"));
+
+	auto* Saddle = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Bound oak headstock"));
+	Saddle->SetupAttachment(BellSwingRoot);
+	ConfigureMeshComponent(Saddle, TEXT("/Game/ThreePlayable/WatchFittings/Geometry/SM_AW_SextonSaddle.SM_AW_SextonSaddle"));
 
 	ClapperRoot = CreateDefaultSubobject<USceneComponent>(TEXT("ClapperRoot"));
 	ClapperRoot->SetupAttachment(BellSwingRoot);
@@ -61,11 +65,11 @@ AAshMorningBell::AAshMorningBell()
 
 	RopeRoot = CreateDefaultSubobject<USceneComponent>(TEXT("RopeRoot"));
 	RopeRoot->SetupAttachment(BellSwingRoot);
-	RopeRoot->SetRelativeLocation(FVector(0.0f, 0.0f, RopePivotZ));
+	RopeRoot->SetRelativeLocation(LeverEyeCm);
 
 	PullRope = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("PullRope"));
 	PullRope->SetupAttachment(RopeRoot);
-	ConfigureMeshComponent(PullRope, TEXT("/Game/ThreePlayable/MorningBell/StaticMeshes/SM_AshMorningBell_Rope.SM_AshMorningBell_Rope"));
+	ConfigureMeshComponent(PullRope, TEXT("/Game/ThreePlayable/WatchFittings/Geometry/SM_AW_SextonLine.SM_AW_SextonLine"));
 
 	SetCanBeDamaged(false);
 	SetActorEnableCollision(false);
@@ -230,7 +234,7 @@ void AAshMorningBell::UpdateAnimation(double NowSeconds)
 
 	const FQuat BellRotation(FVector::ForwardVector, FMath::DegreesToRadians(BellDegrees));
 	const FQuat ClapperRotation(FVector::ForwardVector, FMath::DegreesToRadians(ClapperDegrees));
-	const FQuat RopeRotation(FVector::ForwardVector, FMath::DegreesToRadians(-RopeDegrees));
+	const FQuat RopeRotation(FVector::ForwardVector, FMath::DegreesToRadians(-BellDegrees - RopeDegrees));
 	if (BellSwingRoot)
 	{
 		BellSwingRoot->SetRelativeRotation(BellRotation);

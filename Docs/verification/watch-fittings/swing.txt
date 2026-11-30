@@ -1,0 +1,4 @@
+gatehouse: clear at 329 sampled angles through -82°
+chapelFrontL: clear at 313 sampled angles through 78°
+chapelFrontR: clear at 313 sampled angles through -78°
+955 poses. Fully open leaves clear the 70 cm centered player lane.
