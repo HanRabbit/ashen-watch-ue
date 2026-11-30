@@ -1079,8 +1079,8 @@ struct FAshWatchmanGaitInstanceProxy final : public FAnimInstanceProxy
             Output.ResetToRefPose();
         }
 
-        const FTransform ComponentTransform = GetComponentTransform();
-        const FQuat ComponentRotation = ComponentTransform.GetRotation();
+        const FTransform CompTransform = GetComponentTransform();
+        const FQuat ComponentRotation = CompTransform.GetRotation();
         const FVector ComponentUp = ComponentRotation.UnrotateVector(FVector(0.0f, 0.0f, 1.0f));
         const FVector ComponentForward = ComponentRotation.UnrotateVector(Input.WorldForward.GetSafeNormal());
         const FVector ComponentRight = ComponentRotation.UnrotateVector(Input.WorldRight.GetSafeNormal());
@@ -1122,7 +1122,7 @@ struct FAshWatchmanGaitInstanceProxy final : public FAnimInstanceProxy
                 const FVector AnkleWorld = Input.WorldSoleCm[Side]
                     + FVector(0.0f, 0.0f, Input.AnkleHeightCm)
                     - FootForwardFlat * (Input.SoleForwardCm * FMath::Cos(FootPitch));
-                const FVector Effector = ComponentTransform.InverseTransformPosition(AnkleWorld);
+                const FVector Effector = CompTransform.InverseTransformPosition(AnkleWorld);
                 const FVector Root = Pose.GetComponentSpaceTransform(UpperIndex).GetLocation();
                 const FVector JointTarget = Root + ComponentForward * 200.0f
                     + ComponentRight * (Side == 0 ? -25.0f : 25.0f);
@@ -1142,10 +1142,10 @@ struct FAshWatchmanGaitInstanceProxy final : public FAnimInstanceProxy
                 const float Weight=Input.ContactLockWeight[Side];
                 if (Weight<=.001f || !IsValidBone(U) || !IsValidBone(L) || !IsValidBone(F)) { HaveAnchor[Side]=false;continue; }
                 auto A=Pose.GetComponentSpaceTransform(U),B=Pose.GetComponentSpaceTransform(L),C=Pose.GetComponentSpaceTransform(F);
-                const FVector World=ComponentTransform.TransformPosition(C.GetLocation());
+                const FVector World=CompTransform.TransformPosition(C.GetLocation());
                 if (!HaveAnchor[Side] || FVector::DistSquared2D(World,Anchor[Side])>35.*35.) { Anchor[Side]=World; HaveAnchor[Side]=true; }
                 FVector Delta=Anchor[Side]-World;Delta.Z=0.;Delta=Delta.GetClampedToMaxSize(10.)*Weight;
-                const FVector Eff=ComponentTransform.InverseTransformPosition(World+Delta);
+                const FVector Eff=CompTransform.InverseTransformPosition(World+Delta);
                 const FVector Pole=B.GetLocation()+ComponentForward*28.;
                 AnimationCore::SolveTwoBoneIK(A,B,C,Pole,Eff,false,1.,1.);
                 Pose.SetComponentSpaceTransform(U,A);Pose.SetComponentSpaceTransform(L,B);Pose.SetComponentSpaceTransform(F,C);

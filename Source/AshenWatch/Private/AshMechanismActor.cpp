@@ -92,10 +92,10 @@ void AAshMechanismActor::SetLegacyPropsHidden(const bool bInHidden)
 	HideTaggedActors(LegacyActorTags, bInHidden);
 }
 
-void AAshMechanismActor::HideTaggedActors(const TArray<FName>& Tags, const bool bHide)
+void AAshMechanismActor::HideTaggedActors(const TArray<FName>& InTags, const bool bHide)
 {
 	UWorld* World = GetWorld();
-	if (!World || Tags.IsEmpty())
+	if (!World || InTags.IsEmpty())
 	{
 		return;
 	}
@@ -103,7 +103,7 @@ void AAshMechanismActor::HideTaggedActors(const TArray<FName>& Tags, const bool 
 	for (TActorIterator<AActor> It(World); It; ++It)
 	{
 		AActor* Actor = *It;
-		const bool bMatches = Tags.ContainsByPredicate([Actor](const FName& Tag)
+		const bool bMatches = InTags.ContainsByPredicate([Actor](const FName& Tag)
 		{
 			return Actor->ActorHasTag(Tag);
 		});

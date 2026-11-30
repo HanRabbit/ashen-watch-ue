@@ -33,7 +33,7 @@ struct FPortal
     float Yaw, Width, Height, Radius, Cd;
     FLinearColor Tint;
 };
-const FPortal Keys[] = {
+const FPortal PortalKeys[] = {
     {TEXT("GateCourtyardQuarries"), {-197.8, -11, 202}, 90, 49, 85, 625, 4.3f, {1, .86f, .69f}},
     {TEXT("GateRearQuarries"), {58.4, 806, 207}, -90, 51, 91, 540, 4.2f, {.78f, .87f, 1}},
     {TEXT("GateOpenThreshold"), {0, -58, 142}, 90, 103, 158, 620, 12.f, {.91f, .95f, 1}},
@@ -230,9 +230,9 @@ void UAshGatehouseDaylight::BeginPlay()
         return;
     }
 #endif
-    for (int32 I = 0; I < UE_ARRAY_COUNT(Keys); ++I)
+    for (int32 I = 0; I < UE_ARRAY_COUNT(PortalKeys); ++I)
     {
-        const auto& K = Keys[I];
+        const auto& K = PortalKeys[I];
         auto* L = NewObject<URectLightComponent>(GetOwner(), FName(K.Name));
         GetOwner()->AddInstanceComponent(L);
         L->SetMobility(EComponentMobility::Movable);
@@ -325,7 +325,7 @@ void UAshGatehouseDaylight::BeginPlay()
 void UAshGatehouseDaylight::TickComponent(float Dt, ELevelTick Tick, FActorComponentTickFunction* Fn)
 {
     Super::TickComponent(Dt, Tick, Fn);
-    if (!Director.IsValid() || Portals.Num() != UE_ARRAY_COUNT(Keys))
+    if (!Director.IsValid() || Portals.Num() != UE_ARRAY_COUNT(PortalKeys))
         return;
     if (!Pawn.IsValid())
         Pawn = Cast<AAshPlayPawn>(UGameplayStatics::GetPlayerPawn(this, 0));
@@ -448,11 +448,11 @@ void UAshGatehouseDaylight::TickComponent(float Dt, ELevelTick Tick, FActorCompo
                 // the missing diffuse sky only through this measured opening, with its own
                 // soft shadows. No EV, specular, fog, night or sun-patch boost.
                 const float SkyCd = FMath::Clamp(CVarWestSkyCd.GetValueOnGameThread(), 0.f, 300.f);
-                Level = FMath::Lerp(Day * SkyCd / Keys[I].Cd, 1.f, Night);
+                Level = FMath::Lerp(Day * SkyCd / PortalKeys[I].Cd, 1.f, Night);
             }
 #endif
         }
-        const float Cd = Keys[I].Cd * Level;
+        const float Cd = PortalKeys[I].Cd * Level;
         auto* L = Portals[I].Get();
         if (I < NumGateApertures)
         {

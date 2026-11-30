@@ -556,10 +556,10 @@ void AAshPlayPawn::Present(double Alpha, double Dt)
         O.YawRadians = G.Yaw;
         O.ModeSeconds = G.T;
         const auto& Config=Ashen::GetGhostConfig();
-        const auto& Role=G.Kind==Ashen::EGhostKind::Grey?Config.Grey:Config.Wraith;
-        O.RecoverySeconds=Role.Recover;
+        const auto& GhostRole=G.Kind==Ashen::EGhostKind::Grey?Config.Grey:Config.Wraith;
+        O.RecoverySeconds=GhostRole.Recover;
         O.bWaitingForAttack=G.bWaiting;
-        O.WarningSeconds=Role.Windup*Ashen::WatchRules(Day.Difficulty).StrikeWarning;
+        O.WarningSeconds=GhostRole.Windup*Ashen::WatchRules(Day.Difficulty).StrikeWarning;
         O.Opacity = Ashen::GhostDissolveAlpha(G);
         O.bVisible = O.Opacity > 0;
     }

@@ -33,7 +33,13 @@ $association = (Get-Content -Raw -LiteralPath $project | ConvertFrom-Json).Engin
 if ("$($version.MajorVersion).$($version.MinorVersion)" -ne $association) { throw "Project requires UE $association; wrong UE_ROOT: $EngineRoot" }
 if (!$Iscc) {
     $compiler = Get-Command ISCC.exe -ErrorAction SilentlyContinue
-    if ($compiler) { $Iscc = $compiler.Source } else { $Iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+    if ($compiler) {
+        $Iscc = $compiler.Source
+    } elseif (Test-Path -LiteralPath "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe") {
+        $Iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+    } else {
+        $Iscc = "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
+    }
 }
 Require-File $Iscc
 $revision = git -C $root rev-parse --short=12 HEAD
@@ -56,7 +62,7 @@ $cookLog = Join-Path $out 'BuildCookRun.log'
 & $uat BuildCookRun "-project=$project" -noP4 -unattended -utf8output -targetplatform=Win64 -clientconfig=Shipping -build -nocompileeditor -cook -map=/Game/Maps/ThreePlayable -stage -pak -iostore -compressed -nodebuginfo -package -prereqs -archive "-stagingdirectory=$out\Stage" "-archivedirectory=$archive" | Tee-Object -FilePath $cookLog
 if ($LASTEXITCODE -ne 0) { throw "BuildCookRun failed ($LASTEXITCODE): $cookLog" }
 if (Select-String -Quiet -Path $cookLog -Pattern 'Failed to compile Material.*(/Game/|ThreePlayable)|Default Material will be used in game') { throw "Cooked material failure: $cookLog" }
-$game = Join-Path $archive 'Windows'
+$game = if (Test-Path -LiteralPath (Join-Path $archive 'Windows\AshenWatch.exe')) { Join-Path $archive 'Windows' } else { $archive }
 Assert-X64 "$game\AshenWatch.exe"
 Assert-X64 "$game\AshenWatch\Binaries\Win64\AshenWatch-Win64-Shipping.exe"
 $paks = "$game\AshenWatch\Content\Paks"
@@ -65,7 +71,7 @@ foreach ($ext in @('pak','ucas','utoc')) {
 }
 # 5.8 stages the VC redistributables; do not look for the older UE4Prereq installer.
 Require-File "$game\Engine\Extras\Redist\en-us\vc_redist.x64.exe"
-foreach ($notice in @('Field-Recordings.txt','WatchRegister-OFL.txt')) { Require-File "$game\AshenWatch\Content\ThirdPartyNotices\$notice" }
+foreach ($notice in @('Field-Recordings.txt','WatchRegister-OFL.txt','OldBronzeBell.txt')) { Require-File "$game\AshenWatch\Content\ThirdPartyNotices\$notice" }
 $bytes = (Get-ChildItem -LiteralPath $game -File -Recurse | Measure-Object Length -Sum).Sum
 $defines = @("/DGameDir=$game", "/DInstallerDir=$installer", "/DRevision=$revision")
 if ($bytes -gt 1800000000) { $defines += '/DSplitPayload=1' }

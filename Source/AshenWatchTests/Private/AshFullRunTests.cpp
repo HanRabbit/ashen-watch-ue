@@ -29,8 +29,8 @@ void ReplayWatch(EWatchDifficulty Tier,FReplayResult& R)
     {
         FRunInput I;
         I.Forward = Span.Forward;
-        I.Sprint = Span.Sprint;
-        I.Raise = Span.Raise;
+        I.Sprint = Span.Sprint != 0;
+        I.Raise = Span.Raise != 0;
         I.Yaw = Span.Yaw;
         switch (Span.Action)
         {

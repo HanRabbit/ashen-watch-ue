@@ -17,28 +17,28 @@
 #include "Misc/FileHelper.h"
 namespace
 {
-const FKey Defaults[] = {EKeys::W, EKeys::S, EKeys::A, EKeys::D,  EKeys::LeftShift,
+const FKey DefaultKeys[] = {EKeys::W, EKeys::S, EKeys::A, EKeys::D,  EKeys::LeftShift,
                          EKeys::E, EKeys::F, EKeys::H, EKeys::Tab};
 const TCHAR *const BindLabels[] = {TEXT("前进"), TEXT("后退"), TEXT("左移"), TEXT("右移"), TEXT("冲刺"),
                                    TEXT("交互"), TEXT("提灯"), TEXT("热食"), TEXT("任务")};
 // Index 0 follows the tier. These apply to the 3D scene only, never the HUD or viewport.
 constexpr int SamplingPercents[] = {0, 100, 83, 75};
-const TCHAR *Sec = TEXT("AshenWatch.User");
+const TCHAR *PrefsSection = TEXT("AshenWatch.User");
 } // namespace
 void AAshPlayPawn::LoadPreferences()
 {
     FConfigFile Config;
     if (IFileManager::Get().FileExists(*SettingsPath)) Config.Read(SettingsPath);
     Binds.Reset();
-    for (auto K : Defaults)
+    for (auto K : DefaultKeys)
         Binds.Add(K);
-    Config.GetBool(Sec, TEXT("MouseOnly"), bMouseOnly);
-    Config.GetBool(Sec, TEXT("WatchStarted"), bWatchStarted);
-    Config.GetFloat(Sec, TEXT("Sensitivity"), Sensitivity);
-    Config.GetFloat(Sec, TEXT("Brightness"), Brightness);
-    Config.GetFloat(Sec, TEXT("Volume"), Volume);
-    Config.GetInt(Sec, TEXT("Quality"), Quality);
-    Config.GetInt(Sec, TEXT("SceneSampling"), SceneSampling);
+    Config.GetBool(PrefsSection, TEXT("MouseOnly"), bMouseOnly);
+    Config.GetBool(PrefsSection, TEXT("WatchStarted"), bWatchStarted);
+    Config.GetFloat(PrefsSection, TEXT("Sensitivity"), Sensitivity);
+    Config.GetFloat(PrefsSection, TEXT("Brightness"), Brightness);
+    Config.GetFloat(PrefsSection, TEXT("Volume"), Volume);
+    Config.GetInt(PrefsSection, TEXT("Quality"), Quality);
+    Config.GetInt(PrefsSection, TEXT("SceneSampling"), SceneSampling);
     SceneSampling = FMath::Clamp(SceneSampling, 0, 3);
     if (!FMath::IsFinite(Sensitivity))
         Sensitivity = 1;
@@ -53,7 +53,7 @@ void AAshPlayPawn::LoadPreferences()
     for (int32 I = 0; I < Binds.Num(); ++I)
     {
         FString Name;
-        if (Config.GetString(Sec, *FString::Printf(TEXT("Bind%d"), I), Name))
+        if (Config.GetString(PrefsSection, *FString::Printf(TEXT("Bind%d"), I), Name))
         {
             FKey K{FName(*Name)};
             if (K.IsValid() && K != EKeys::Escape)
@@ -66,15 +66,15 @@ void AAshPlayPawn::WritePreferences()
     FConfigFile Config;
     Config.bCanSaveAllSections = true;
     IFileManager::Get().MakeDirectory(*FPaths::GetPath(SettingsPath), true);
-    Config.SetBool(Sec, TEXT("MouseOnly"), bMouseOnly);
-    Config.SetBool(Sec, TEXT("WatchStarted"), bWatchStarted);
-    Config.SetFloat(Sec, TEXT("Sensitivity"), Sensitivity);
-    Config.SetFloat(Sec, TEXT("Brightness"), Brightness);
-    Config.SetFloat(Sec, TEXT("Volume"), Volume);
-    Config.SetInt64(Sec, TEXT("Quality"), Quality);
-    Config.SetInt64(Sec, TEXT("SceneSampling"), SceneSampling);
+    Config.SetBool(PrefsSection, TEXT("MouseOnly"), bMouseOnly);
+    Config.SetBool(PrefsSection, TEXT("WatchStarted"), bWatchStarted);
+    Config.SetFloat(PrefsSection, TEXT("Sensitivity"), Sensitivity);
+    Config.SetFloat(PrefsSection, TEXT("Brightness"), Brightness);
+    Config.SetFloat(PrefsSection, TEXT("Volume"), Volume);
+    Config.SetInt64(PrefsSection, TEXT("Quality"), Quality);
+    Config.SetInt64(PrefsSection, TEXT("SceneSampling"), SceneSampling);
     for (int32 I = 0; I < Binds.Num(); ++I)
-        Config.SetString(Sec, *FString::Printf(TEXT("Bind%d"), I), *Binds[I].ToString());
+        Config.SetString(PrefsSection, *FString::Printf(TEXT("Bind%d"), I), *Binds[I].ToString());
     FString Ini;
     Config.WriteToString(Ini);
     const FString Temp = SettingsPath + TEXT(".tmp");
@@ -415,7 +415,7 @@ void AAshPlayPawn::Select(int Dir)
         else if (I == 9)
         {
             for (int J = 0; J < 9; ++J)
-                Binds[J] = Defaults[J];
+                Binds[J] = DefaultKeys[J];
             WritePreferences();
         }
         else

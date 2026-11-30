@@ -52,7 +52,7 @@ protected:
 
 	AAshPlayPawn* FindPlayPawn() const;
 	AActor* FindFirstTaggedActor(FName Tag) const;
-	void HideTaggedActors(const TArray<FName>& Tags, bool bHide);
+	void HideTaggedActors(const TArray<FName>& InTags, bool bHide);
 
 	/** Polled every tick when true. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Ash|Mechanism|State")

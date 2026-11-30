@@ -44,11 +44,6 @@ T* CreateOwnedComponent(AActor* Owner, USceneComponent* Parent, const TCHAR* Bas
     return Component;
 }
 
-float Clamp01(const float Value)
-{
-    return FMath::Clamp(Value, 0.0f, 1.0f);
-}
-
 float SmoothWatchmanYaw(const float Current, const float Target, const float DeltaSeconds)
 {
     const float Delta = FMath::FindDeltaAngleRadians(Current, Target);
@@ -682,15 +677,15 @@ void UAshCharactersPresentationComponent::ApplyWatchman(const float DeltaSeconds
     WatchmanVisualRoot->SetWorldLocationAndRotation(BaseWorld, WorldRotation);
 
     const bool bCameraCanOcclude = OverShoulderCamera && OverShoulderCamera->IsCameraUpdateEnabled();
-    const bool bVisible = !bCameraCanOcclude || OverShoulderCamera->GetLastBoomDistanceM() > 0.85f;
-    const bool bShowAux = bVisible
+    const bool bWatchmanVisible = !bCameraCanOcclude || OverShoulderCamera->GetLastBoomDistanceM() > 0.85f;
+    const bool bShowAux = bWatchmanVisible
         && bShowWatchmanOutfit
         && WatchmanModel == EAshCharactersWatchmanModel::OriginalHunter;
     // The original skeleton still animates as leader. Do not unhide its render
     // proxy every tick only to re-hide it when the fitted body takes over.
-    WatchmanVisualRoot->SetVisibility(bVisible, false);
+    WatchmanVisualRoot->SetVisibility(bWatchmanVisible, false);
     const bool bMaskedLeader = bShowAux && bOutfitBound && WatchmanOutfit && WatchmanOutfit->IsCinematicHoodActive();
-    WatchmanMesh->SetVisibility(bVisible && !bMaskedLeader, false);
+    WatchmanMesh->SetVisibility(bWatchmanVisible && !bMaskedLeader, false);
 
     if (bUsingWatchmanGaitInstance)
     {
@@ -801,8 +796,8 @@ void UAshCharactersPresentationComponent::CalibrateWatchmanMesh()
     }
 
     WatchmanMesh->UpdateBounds();
-    FBoxSphereBounds Bounds = WatchmanMesh->GetBounds();
-    const float CurrentHeight = Bounds.BoxExtent.Z * 2.0f;
+    FBoxSphereBounds MeshBounds = WatchmanMesh->GetBounds();
+    const float CurrentHeight = MeshBounds.BoxExtent.Z * 2.0f;
     if (!bWatchmanScaleCalibrated)
     {
         // Sanity gate: retry on later frames rather than amplifying a stale or
@@ -820,23 +815,23 @@ void UAshCharactersPresentationComponent::CalibrateWatchmanMesh()
         {
             WatchmanMesh->SetRelativeScale3D(WatchmanMesh->GetRelativeScale3D() * Correction);
             WatchmanMesh->UpdateBounds();
-            Bounds = WatchmanMesh->GetBounds();
+            MeshBounds = WatchmanMesh->GetBounds();
         }
         bWatchmanScaleCalibrated = true;
         UE_LOG(LogTemp, Log,
             TEXT("AshCharacters watchman scale calibrated: animated=%.1fcm correction=%.4f final=%.1fcm"),
             CurrentHeight,
             Correction,
-            Bounds.BoxExtent.Z * 2.0f);
+            MeshBounds.BoxExtent.Z * 2.0f);
     }
 
     // Center X/Y and seat the animated lowest point at the visual root. This
     // compensates both the odd Mixamo import bounds and the additive cloak origin.
     const FVector RootWorld = WatchmanVisualRoot->GetComponentLocation();
     const FVector BottomCenter(
-        Bounds.Origin.X,
-        Bounds.Origin.Y,
-        Bounds.Origin.Z - Bounds.BoxExtent.Z);
+        MeshBounds.Origin.X,
+        MeshBounds.Origin.Y,
+        MeshBounds.Origin.Z - MeshBounds.BoxExtent.Z);
     const FVector DeltaWorld = RootWorld - BottomCenter;
     const FVector LocalDelta = WatchmanVisualRoot->GetComponentTransform().InverseTransformVector(DeltaWorld);
     WatchmanMesh->AddRelativeLocation(LocalDelta);
@@ -858,7 +853,7 @@ void UAshCharactersPresentationComponent::ApplyLanternAndLight()
 
     const bool bCameraCanOcclude = OverShoulderCamera && OverShoulderCamera->IsCameraUpdateEnabled();
     const bool bBodyVisible = !bCameraCanOcclude || OverShoulderCamera->GetLastBoomDistanceM() > 0.85f;
-    const bool bVisible = bPresentationEnabled && CachedDay.bHasLantern && bBodyVisible;
+    const bool bLanternVisible = bPresentationEnabled && CachedDay.bHasLantern && bBodyVisible;
 
     FVector LanternWorld = FVector::ZeroVector;
     if (!WatchmanRightHandBone.IsNone())
@@ -883,20 +878,20 @@ void UAshCharactersPresentationComponent::ApplyLanternAndLight()
     // new asset has a measured bail grip and exposed wick (its source PBR is opaque).
     const FVector GripLocal(-.233876, 1.160058, 94.484298);
     const FVector WickLocal(-4.624820, -2.470016, -35.053819);
-    const bool bLit = bVisible && CachedDay.bLanternOn && CachedDay.LanternOil > 0.f;
+    const bool bLit = bLanternVisible && CachedDay.bLanternOn && CachedDay.LanternOil > 0.f;
     LanternEmitterWorld = LanternWorld - FVector(0, 0, 16);
     if (const UStaticMesh* Lamp = LanternMesh->GetStaticMesh())
     {
-        const FBox Bounds = Lamp->GetBoundingBox();
-        const FVector Handle = bAuthoredHandLantern ? GripLocal : FVector(Bounds.GetCenter().X, Bounds.GetCenter().Y, Bounds.Max.Z);
+        const FBox LampBounds = Lamp->GetBoundingBox();
+        const FVector Handle = bAuthoredHandLantern ? GripLocal : FVector(LampBounds.GetCenter().X, LampBounds.GetCenter().Y, LampBounds.Max.Z);
         // Rebuild an absolute transform: ignore any previous component scale/attachment motion.
-        const double S = LanternTargetHeightCm / FMath::Max(Bounds.GetSize().Z, 1.);
+        const double S = LanternTargetHeightCm / FMath::Max(LampBounds.GetSize().Z, 1.);
         const FTransform Xf(LampFacing, LanternWorld - LampFacing.RotateVector(Handle * S), FVector(S));
         // An opaque proxy for a frosted chimney must not project its cage from the wick inside it.
         // Only the emitting prop is exempt; when extinguished its silhouette casts normally again.
         if (bool(LanternMesh->CastShadow) == bLit) LanternMesh->SetCastShadow(!bLit);
         LanternMesh->SetWorldTransform(Xf);
-        LanternMesh->SetVisibility(bVisible, false);
+        LanternMesh->SetVisibility(bLanternVisible, false);
         if (bAuthoredHandLantern)
         {
             const FVector Tip = Xf.TransformPosition(WickLocal);
@@ -915,7 +910,7 @@ void UAshCharactersPresentationComponent::ApplyLanternAndLight()
 
     if (LanternLight)
     {
-        LanternLight->SetVisibility(bVisible && bEnableLanternLight && bLit);
+        LanternLight->SetVisibility(bLanternVisible && bEnableLanternLight && bLit);
         LanternLight->SetWorldLocation(LanternWorld + FVector(0.0f, 0.0f, -10.0f));
         if (bLit)
         {
@@ -1050,12 +1045,12 @@ void UAshCharactersPresentationComponent::NormalizeStaticMesh(
         return;
     }
 
-    const FBox Bounds = Mesh->GetStaticMesh()->GetBoundingBox();
-    const float Height = Bounds.Max.Z - Bounds.Min.Z;
+    const FBox MeshBounds = Mesh->GetStaticMesh()->GetBoundingBox();
+    const float Height = MeshBounds.Max.Z - MeshBounds.Min.Z;
     const float Scale = Height > 0.01f ? TargetHeightCm / Height : 1.0f;
-    const FVector Center = Bounds.GetCenter();
+    const FVector Center = MeshBounds.GetCenter();
     Mesh->SetRelativeScale3D(FVector(Scale));
-    Mesh->SetRelativeLocation(FVector(-Center.X * Scale, -Center.Y * Scale, -Bounds.Min.Z * Scale));
+    Mesh->SetRelativeLocation(FVector(-Center.X * Scale, -Center.Y * Scale, -MeshBounds.Min.Z * Scale));
     Mesh->SetRelativeRotation(FRotator(0.0f, YawOffsetDegrees, 0.0f));
 }
 
