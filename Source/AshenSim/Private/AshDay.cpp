@@ -659,7 +659,7 @@ void BurnNightHearth(FDayState& State, const double Dt)
 	{
 		return;
 	}
-	State.Hearth.Burn -= Dt;
+	State.Hearth.Burn -= State.Bolted ? Dt * BoltedHearthBurnFactor : Dt;
 	if (State.Hearth.Burn <= 0.0)
 	{
 		State.Hearth.Burn = 0.0;
@@ -739,7 +739,7 @@ void InteractTarget(FDayState& State, const FDayTarget& Target, const double X, 
 		{
 			State.Bolted = !State.Bolted;
 			Sfx(State, TEXT("bolt"));
-			Toast(State, State.Bolted ? TEXT("门已加闩") : TEXT("门闩已解除"));
+			Toast(State, State.Bolted ? TEXT("门已加闩：灰影拍不开，炉火也烧得更省") : TEXT("门闩已解除"));
 			++State.GhostNavRevision;
 		}
 		break;

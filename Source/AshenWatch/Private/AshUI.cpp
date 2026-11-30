@@ -8,6 +8,7 @@
 #include "AshPlayPawn.h"
 #include "AshNight.h"
 #include "AshNav.h"
+#include "AshGhost.h"
 #include "AshUIDraw.h"
 #include "Engine/Canvas.h"
 #include "GameFramework/HUD.h"
@@ -279,7 +280,7 @@ void DrawGauge(
         bLow);
 }
 
-void DrawStatusBars(FAshUIDraw& Draw, const Ashen::FDayState& Day)
+float DrawStatusBars(FAshUIDraw& Draw, const Ashen::FDayState& Day)
 {
     const float S = Draw.Scale();
     const float PanelW = FMath::Min(Draw.Width()*.35f, 346*S);
@@ -356,6 +357,7 @@ void DrawStatusBars(FAshUIDraw& Draw, const Ashen::FDayState& Day)
         }
     }
     DrawGauge(Draw, TEXT("灯油"), OilText, OilRatio, AshUIStyle::Amber, bOilLow, BarX, BarY, LabelW, TrackW);
+    return Y;
 }
 
 void DrawInventory(FAshUIDraw& Draw, const Ashen::FDayState& Day, const AAshPlayPawn& Pawn)
@@ -384,7 +386,7 @@ void DrawInventory(FAshUIDraw& Draw, const Ashen::FDayState& Day, const AAshPlay
     Draw.Text(Open,Right,Bottom-Draw.LineHeight(.79f),AshUIStyle::Dim,.79f,EAshTextAlign::Right);
 }
 
-void DrawEdgeEffects(FAshUIDraw& Draw, const Ashen::FDayState& Day, const double ThreatAmount)
+void DrawEdgeEffects(FAshUIDraw& Draw, const Ashen::FDayState& Day, const double ThreatAmount, const bool bThreatCues)
 {
     const float S = Draw.Scale();
     const float ColdRatio = FMath::Clamp(float(Day.Cold / Ashen::HearthColdThreshold), 0.f, 1.f);
@@ -414,7 +416,107 @@ void DrawEdgeEffects(FAshUIDraw& Draw, const Ashen::FDayState& Day, const double
 
     Vignette(AshUIStyle::Cold, ColdIntensity);
     Vignette(AshUIStyle::Danger, HurtIntensity);
-    Vignette(FLinearColor(0.01f, 0.008f, 0.009f, 1.f), FMath::Clamp(float(ThreatAmount), 0.f, 1.f));
+    const float Threat = FMath::Clamp(float(ThreatAmount), 0.f, 1.f);
+    Vignette(FLinearColor(0.01f, 0.008f, 0.009f, 1.f), Threat);
+    if (bThreatCues && Threat > .02f)
+    {
+        // A slow heartbeat on the frame edge: readable at a glance, never a full-screen flash.
+        const float Beat = .55f + .45f * FMath::Square(FMath::Sin(float(FApp::GetCurrentTime()) * 3.1f));
+        Vignette(FLinearColor(.38f, .05f, .04f, 1.f), FMath::Min(1.f, 1.6f * Threat * Beat));
+    }
+}
+
+/** Ring markers around the crosshair for shades that hunt the warden or stand close on the same floor. */
+void DrawShadeBearings(FAshUIDraw& Draw, const AAshPlayPawn& Pawn)
+{
+    const Ashen::FDayState& Day = Pawn.DayState();
+    if (Day.Phase != Ashen::EDayPhase::Night || !Pawn.ShowsThreatCues())
+    {
+        return;
+    }
+    const float S = Draw.Scale();
+    const float CX = Draw.Width() * .5f, CY = Draw.Height() * .5f, R = 132.f * S;
+    const Ashen::FWalker& Me = Pawn.Pose();
+    for (const Ashen::FGhostState& G : Pawn.GhostState().Ghosts)
+    {
+        if (G.Mode == Ashen::EGhostMode::Dissolve || G.Mode == Ashen::EGhostMode::Gone || G.Mode == Ashen::EGhostMode::Flee)
+        {
+            continue;
+        }
+        const double Dx = G.X - Me.X, Dz = G.Z - Me.Z, Dist = FMath::Sqrt(Dx * Dx + Dz * Dz);
+        const bool bHunting = Ashen::GhostThreatens(G);
+        const bool bClose = G.Floor == Me.Floor && Dist < 11.0;
+        if (!bHunting && !bClose)
+        {
+            continue;
+        }
+        const float Angle = float(FMath::UnwindRadians(FMath::Atan2(Dx, Dz) - Pawn.ViewYaw()));
+        const float Near = FMath::Clamp(1.f - float(Dist) / 16.f, .25f, 1.f);
+        const bool bStrike = G.Mode == Ashen::EGhostMode::Windup;
+        const float Pulse = bStrike ? .6f + .4f * FMath::Abs(FMath::Sin(float(FApp::GetCurrentTime()) * 12.f)) : 1.f;
+        FLinearColor Tint = G.Kind == Ashen::EGhostKind::Grey ? AshUIStyle::Text : AshUIStyle::Danger;
+        Tint.A = (bHunting ? .92f : .55f) * Near * Pulse;
+        // Screen-space direction: up is ahead, right is the warden's right.
+        const float Sx = FMath::Sin(Angle), Sy = -FMath::Cos(Angle);
+        const float MX = CX + Sx * R, MY = CY + Sy * R;
+        // Chevron pointing outward toward the shade; heavier while it hunts.
+        const float L = (bHunting ? 15.f : 11.f) * S, Wd = (bHunting ? 9.f : 7.f) * S;
+        const float Tx = MX + Sx * L * .5f, Ty = MY + Sy * L * .5f;
+        const float Bx = MX - Sx * L * .5f, By = MY - Sy * L * .5f;
+        const float Px = -Sy, Py = Sx;
+        const FLinearColor Under(0.f, 0.f, 0.f, Tint.A * .7f);
+        Draw.Line(Bx + Px * Wd, By + Py * Wd, Tx, Ty, Under, 4.f * S);
+        Draw.Line(Bx - Px * Wd, By - Py * Wd, Tx, Ty, Under, 4.f * S);
+        Draw.Line(Bx + Px * Wd, By + Py * Wd, Tx, Ty, Tint, 2.f * S);
+        Draw.Line(Bx - Px * Wd, By - Py * Wd, Tx, Ty, Tint, 2.f * S);
+        if (G.Floor != Me.Floor)
+        {
+            Draw.Text(G.Floor > Me.Floor ? TEXT("上") : TEXT("下"), MX - Sx * 18.f * S, MY - Sy * 18.f * S - 8.f * S,
+                Tint, .62f, EAshTextAlign::Center, true);
+        }
+    }
+}
+
+/** How exposed the warden is right now: lit or dark, quiet or loud. Night only. */
+void DrawPresence(FAshUIDraw& Draw, const AAshPlayPawn& Pawn, const float Bottom)
+{
+    const Ashen::FDayState& Day = Pawn.DayState();
+    if (Day.Phase != Ashen::EDayPhase::Night || !Pawn.ShowsThreatCues())
+    {
+        return;
+    }
+    const float S = Draw.Scale();
+    const bool bLit = Ashen::PlayerStandsInLight(Day, Pawn.Pose());
+    const bool bLoud = Pawn.IsMakingNoise();
+    const FString Seen = bLit ? FString(TEXT("身处光中 · 幽影远远就能看见你")) : FString(TEXT("隐于暗处"));
+    const FString Heard = bLoud ? FString(TEXT("脚步声传开 · 9 米内可闻")) : FString();
+    const float X = 38.f * S;
+    const float H = (Heard.IsEmpty() ? 24.f : 46.f) * S;
+    const float Y = Bottom - H;
+    const float W = FMath::Max(float(Draw.Measure(Seen, .78f).X), Heard.IsEmpty() ? 0.f : float(Draw.Measure(Heard, .78f).X)) + 34.f * S;
+    Draw.Shade(X - 7.f * S, Y - 2.f * S, W, H, .82f);
+    // Eye glyph: an open amber eye in light, a closed dim lid in the dark.
+    const float EX = X + 8.f * S, EY = Y + 10.f * S;
+    if (bLit)
+    {
+        Draw.Diamond(EX, EY, 6.f * S, AshUIStyle::Amber);
+        Draw.Diamond(EX, EY, 2.5f * S, AshUIStyle::PanelDeep);
+    }
+    else
+    {
+        Draw.Rect(AshUIStyle::Dim, EX - 6.f * S, EY, 12.f * S, FMath::Max(1.f, 1.5f * S));
+    }
+    Draw.Text(Seen, X + 22.f * S, Y, bLit ? AshUIStyle::Amber : AshUIStyle::Dim, .78f);
+    if (!Heard.IsEmpty())
+    {
+        const float Beat = .6f + .4f * FMath::Abs(FMath::Sin(float(FApp::GetCurrentTime()) * 7.f));
+        Draw.Text(Heard, X + 22.f * S, Y + 22.f * S, AshUIStyle::Danger.CopyWithNewOpacity(Beat), .78f);
+        for (int32 Ring = 0; Ring < 3; ++Ring)
+        {
+            Draw.Rect(AshUIStyle::Danger.CopyWithNewOpacity(Beat * (1.f - Ring * .3f)), EX - 6.f * S + Ring * 5.f * S,
+                Y + 34.f * S - (2.f + Ring * 2.f) * S, 2.f * S, (4.f + Ring * 4.f) * S);
+        }
+    }
 }
 
 void DrawCrosshair(FAshUIDraw& Draw, const bool bActive)
@@ -1101,11 +1203,11 @@ FString RepairGain(const Ashen::ERepairId Id)
     switch (Id)
     {
     case Ashen::ERepairId::Lamp:
-        return TEXT("修好后可投入 1 份油点亮 3 分钟。点亮期间两只鬼都不敢进入庭院西侧的光区。");
+        return TEXT("修好后可投入 1 份油点亮 3 分钟。点亮期间两只鬼都不敢进入庭院西侧的光区；站在光里，寒冷累积减半。适合在庭院里中转、取暖。");
     case Ashen::ERepairId::Gate:
-        return TEXT("解锁通往礼拜堂侧门的近路（单程约 17 秒，主路约 31 秒）。栅门可手动开合，关上能挡住通行和视线。");
+        return TEXT("解锁通往礼拜堂侧门的近路（单程约 17 秒，主路约 31 秒）。栅门可手动开合，关上能挡住通行和视线；夜里当着追兵把铁栅摔上，7 米内的幽影会被震退并丢失你的踪迹。");
     case Ashen::ERepairId::Bolt:
-        return TEXT("在门房内关门后可加闩。加闩的门，灰影拍不开；两只鬼都进不来。");
+        return TEXT("在门房内关门后可加闩。加闩的门，灰影拍不开；两只鬼都进不来。闩上门挡住穿堂风，炉火燃烧慢四分之一，更省柴。");
     default:
         return FString();
     }
@@ -1396,7 +1498,23 @@ FString DefaultDescription(const EAshMenuPage Page, const FString& Label, const 
         }
         if (Label.Contains(TEXT("音量")))
         {
-            return TEXT("调整环境、脚步与交互音量");
+            return TEXT("总音量：脚步、交互、幽影与环境声");
+        }
+        if (Label.Contains(TEXT("环境声")))
+        {
+            return TEXT("只调风声、炉火、礼拜堂与地窖的环境底噪；幽影的声音不受影响");
+        }
+        if (Label.Contains(TEXT("界面缩放")))
+        {
+            return TEXT("放大界面文字与面板（80%–150%），远距离或高分屏时更易读");
+        }
+        if (Label.Contains(TEXT("镜头冲击")))
+        {
+            return TEXT("受击时的镜头震动、色散与动态模糊。关闭后仍保留受伤的颜色提示");
+        }
+        if (Label.Contains(TEXT("危险提示")))
+        {
+            return TEXT("夜间显示幽影方位箭头、可见度与脚步噪声提示，以及受威胁时的红色边缘");
         }
         if (Label.Contains(TEXT("恢复默认")))
         {
@@ -1454,6 +1572,11 @@ FString DefaultDescription(const EAshMenuPage Page, const FString& Label, const 
     }
     else if (Page == EAshMenuPage::Failed)
     {
+        if (Label.Contains(TEXT("余烬")))
+        {
+            return FString::Printf(TEXT("回到最近一次在门房添柴或带回钟舌的时刻（%s 前），炉火、物资和幽影位置一并复原"),
+                *FormatClock(Pawn.EmberAge()));
+        }
         if (Label.Contains(TEXT("重试当晚")))
         {
             return Pawn.HasCheckpoint()
@@ -1680,7 +1803,7 @@ TArray<FAshMenuOption> BuildMenuOptions(const AAshPlayPawn& Pawn, const EAshMenu
             Items = {TEXT("继续游戏"), TEXT("任务与资源"), TEXT("设置"), TEXT("回到标题")};
             break;
         case EAshMenuPage::Settings:
-            Items = {TEXT("操作方式"), TEXT("鼠标灵敏度"), TEXT("亮度"), TEXT("音量"), TEXT("画质"), TEXT("场景采样"), TEXT("键位"), TEXT("完成")};
+            Items = {TEXT("操作方式"), TEXT("鼠标灵敏度"), TEXT("亮度"), TEXT("音量"), TEXT("画质"), TEXT("场景采样"), TEXT("环境声"), TEXT("界面缩放"), TEXT("镜头冲击"), TEXT("危险提示"), TEXT("键位"), TEXT("完成")};
             break;
         case EAshMenuPage::Bindings:
             Items = {TEXT("前进"), TEXT("后退"), TEXT("左移"), TEXT("右移"), TEXT("冲刺"), TEXT("交互"), TEXT("提灯开关"), TEXT("用热食"), TEXT("任务与资源")};
@@ -1695,7 +1818,8 @@ TArray<FAshMenuOption> BuildMenuOptions(const AAshPlayPawn& Pawn, const EAshMenu
             Items = {TEXT("继续游戏"), TEXT("提灯"), TEXT("热食"), TEXT("任务"), TEXT("设置")};
             break;
         case EAshMenuPage::Failed:
-            Items = {TEXT("重试当晚"), TEXT("重开当天"), TEXT("回到标题")};
+            Items = Pawn.HasEmber() ? TArray<FString>{TEXT("从炉边余烬再起"), TEXT("重试当晚"), TEXT("重开当天"), TEXT("回到标题")}
+                                    : TArray<FString>{TEXT("重试当晚"), TEXT("重开当天"), TEXT("回到标题")};
             break;
         case EAshMenuPage::Ended:
             Items = {TEXT("再守一夜"), TEXT("回到标题")};
@@ -1805,6 +1929,10 @@ FAshMenuView BuildMenuView(AAshPlayPawn& Pawn)
         View.Notice = Pawn.HasCheckpoint()
             ? FString::Printf(TEXT("可重试黄昏快照 · 已重试 %d 次"), Pawn.RetryCount())
             : FString(TEXT("尚无黄昏存档：重试当晚不可用。"));
+        if (Pawn.HasEmber())
+        {
+            View.Notice = TEXT("门房炉边留有余烬，可从那一刻再起。 · ") + View.Notice;
+        }
         View.Stats.Add(TPair<FString, FString>(TEXT("用时"), FormatClock(Day.Played)));
         View.Stats.Add(TPair<FString, FString>(Day.Relief.Chapter == Ashen::EReliefChapter::Relief ? TEXT("累计重试") : TEXT("首夜重试"), FString::Printf(TEXT("%d 次"), Pawn.RetryCount())));
         View.StorageMessage = Pawn.StorageMessage();
@@ -2722,7 +2850,7 @@ void DrawCalibrationOverlay(FAshUIDraw& Draw, AAshPlayPawn& Pawn, AAshPlayHUD& H
 void AshUI::DrawGameHUD(AAshPlayHUD& HUD, UCanvas& Canvas, AAshPlayPawn& Pawn)
 {
     FAshHUDMenuRows::Reset(HUD);
-    FAshUIDraw Draw(HUD, Canvas);
+    FAshUIDraw Draw(HUD, Canvas, Pawn.GetUiScaleSetting());
     const Ashen::FDayState& Day = Pawn.DayState();
     const bool bMenu = Pawn.MenuOpen();
     const EAshMenuPage Page = ParseMenuPage(Pawn.MenuPage());
@@ -2740,15 +2868,17 @@ void AshUI::DrawGameHUD(AAshPlayHUD& HUD, UCanvas& Canvas, AAshPlayPawn& Pawn)
         return;
     }
 
-    DrawEdgeEffects(Draw, Day, Pawn.ThreatAmount());
+    DrawEdgeEffects(Draw, Day, Pawn.ThreatAmount(), Pawn.ShowsThreatCues());
     const bool bBoard = Day.BoardOpen;
     const bool bRepair = Day.OpenRepair != Ashen::ERepairId::None;
     if (!bBoard && !bRepair && !bMenu)
     {
         DrawTopLeft(Draw, Day, Pawn.Pose());
-        DrawStatusBars(Draw, Day);
+        const float BarsTop = DrawStatusBars(Draw, Day);
+        DrawPresence(Draw, Pawn, BarsTop - 8.f * Draw.Scale());
         DrawInventory(Draw, Day, Pawn);
         const FString Prompt = Pawn.Prompt();
+        DrawShadeBearings(Draw, Pawn);
         DrawCrosshair(Draw, !Prompt.IsEmpty());
         DrawPrompt(Draw, Pawn, Prompt);
         DrawGuide(Draw, Pawn, Prompt);

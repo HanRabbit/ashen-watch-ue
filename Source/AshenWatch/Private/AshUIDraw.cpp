@@ -215,7 +215,7 @@ bool FAshUIDraw::IsCanvasFontReady()
     return ChineseSize.X > 1.f && ChineseSize.Y > 1.f;
 }
 
-FAshUIDraw::FAshUIDraw(AHUD& InHUD, UCanvas& InCanvas)
+FAshUIDraw::FAshUIDraw(AHUD& InHUD, UCanvas& InCanvas, const float UserScale)
     : HUD(InHUD)
     , Canvas(InCanvas)
 {
@@ -223,6 +223,9 @@ FAshUIDraw::FAshUIDraw(AHUD& InHUD, UCanvas& InCanvas)
     CanvasHeight = FMath::Max(1.f, static_cast<float>(Canvas.ClipY));
     const float Preferred = FMath::Clamp(FMath::Min(CanvasHeight / 1000.f, CanvasWidth / 1370.f), .60f, 2.2f);
     UIScale = FMath::Min(Preferred, FMath::Min(CanvasHeight / 870.f, CanvasWidth / 1120.f));
+    // Larger text may cost layout margin, but never more than the canvas can physically hold.
+    const float User = FMath::Clamp(FMath::IsFinite(UserScale) ? UserScale : 1.f, .8f, 1.5f);
+    UIScale = FMath::Min(UIScale * User, FMath::Min(CanvasHeight / 640.f, CanvasWidth / 900.f));
 }
 
 void FAshUIDraw::Rect(const FLinearColor& Color, float X, float Y, float W, float H) const
@@ -435,6 +438,23 @@ TArray<FString> FAshUIDraw::Wrap(
 
             if (!Current.IsEmpty() && Measure(Candidate, SizeMultiplier, bBold).X > SafeWidth)
             {
+                // Latin words move whole to the next line; CJK still breaks between any two glyphs.
+                int32 Space = INDEX_NONE;
+                if (FChar::IsAlnum(Ch) && Ch < 0x2E80 && Current.FindLastChar(TEXT(' '), Space) && Space > 0)
+                {
+                    bool bLatinTail = true;
+                    for (int32 Tail = Space + 1; Tail < Current.Len() && bLatinTail; ++Tail)
+                    {
+                        bLatinTail = Current[Tail] < 0x2E80 && !FChar::IsWhitespace(Current[Tail]);
+                    }
+                    if (bLatinTail)
+                    {
+                        Lines.Add(Current.Left(Space).TrimEnd());
+                        Current = Current.Mid(Space + 1);
+                        Current.AppendChar(Ch);
+                        continue;
+                    }
+                }
                 Lines.Add(Current.TrimEnd());
                 Current.Reset();
                 if (Ch != TEXT(' ') && Ch != TEXT('\t'))

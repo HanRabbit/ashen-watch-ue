@@ -192,6 +192,8 @@ ASHENSIM_API void UpdateGhosts(
 
 ASHENSIM_API void DissolveGhosts(FGhostWorld& World);
 ASHENSIM_API bool GhostThreatens(const FGhostState& Ghost);
+/** Same lit test the shades use for sight: carried flame, a burning fixed light, or the warm gatehouse. */
+ASHENSIM_API bool PlayerStandsInLight(const FDayState& Day, const FWalker& Walker);
 ASHENSIM_API void InvalidateGhostPaths(FGhostWorld& World);
 
 ASHENSIM_API void QueueGhostNoise(FGhostWorld& World, const FGhostNoise& Noise);

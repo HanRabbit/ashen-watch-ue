@@ -42,7 +42,8 @@ enum class EAshTextAlign : uint8
 class FAshUIDraw
 {
 public:
-    FAshUIDraw(AHUD& InHUD, UCanvas& InCanvas);
+    /** UserScale is the player's accessibility multiplier (0.8-1.5) applied on top of the canvas fit. */
+    FAshUIDraw(AHUD& InHUD, UCanvas& InCanvas, float UserScale = 1.f);
 
     /** True when both HUD typefaces satisfy FCanvasTextItem's UFont requirement. */
     static ASHENWATCH_API bool IsCanvasFontReady();

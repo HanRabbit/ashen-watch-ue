@@ -354,10 +354,12 @@ void UAshAtmosphereAudioComponent::ApplyLoopTargets()
 	const float Grey = GreyNear * FMath::Lerp(0.30f, 0.48f, Night);
 	const float Wraith = WraithNear * 0.32f;
 
-	TargetLoopVolumes.Add(TEXT("cellar"), Zone == EAshAtmosphereZone::Cellar ? .50f * Duck * MasterVolume : 0.f);
-	TargetLoopVolumes.Add(TEXT("wind"), Wind * Duck * MasterVolume);
-	TargetLoopVolumes.Add(TEXT("fire"), Fire * Duck * MasterVolume);
-	TargetLoopVolumes.Add(TEXT("chapel"), Chapel * Duck * MasterVolume);
+	// Shade loops are threat cues and keep the master level; only the place beds take the ambience trim.
+	const float Bed = MasterVolume * FMath::Clamp(AmbienceVolume, 0.f, 1.f);
+	TargetLoopVolumes.Add(TEXT("cellar"), Zone == EAshAtmosphereZone::Cellar ? .50f * Duck * Bed : 0.f);
+	TargetLoopVolumes.Add(TEXT("wind"), Wind * Duck * Bed);
+	TargetLoopVolumes.Add(TEXT("fire"), Fire * Duck * Bed);
+	TargetLoopVolumes.Add(TEXT("chapel"), Chapel * Duck * Bed);
 	TargetLoopVolumes.Add(TEXT("tension"), Tension * MasterVolume);
 	TargetLoopVolumes.Add(TEXT("grey"), Grey * MasterVolume);
 	TargetLoopVolumes.Add(TEXT("wraith"), Wraith * Duck * MasterVolume);

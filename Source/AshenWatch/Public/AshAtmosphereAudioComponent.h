@@ -40,6 +40,8 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Ash Atmosphere|Audio", meta = (ClampMin = "0.0", ClampMax = "2.0"))
 	float MasterVolume = 0.78f;
+	/** Extra trim for the place beds (cellar, wind, fire, chapel); shade loops and one-shots ignore it. */
+	float AmbienceVolume = 1.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Ash Atmosphere|Audio", meta = (ClampMin = "0.0", ClampMax = "1.0"))
 	float ThreatDuck = 0.65f;

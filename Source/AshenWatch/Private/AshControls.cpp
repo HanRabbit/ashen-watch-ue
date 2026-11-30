@@ -24,6 +24,7 @@ const TCHAR *const BindLabels[] = {TEXT("前进"), TEXT("后退"), TEXT("左移"
 // Index 0 follows the tier. These apply to the 3D scene only, never the HUD or viewport.
 constexpr int SamplingPercents[] = {0, 100, 83, 75};
 const TCHAR *PrefsSection = TEXT("AshenWatch.User");
+constexpr int32 SettingsBindings = 10, SettingsCount = 12; // ... ambience, UI scale, camera kick, threat cues, bindings, back
 } // namespace
 void AAshPlayPawn::LoadPreferences()
 {
@@ -39,6 +40,16 @@ void AAshPlayPawn::LoadPreferences()
     Config.GetFloat(PrefsSection, TEXT("Volume"), Volume);
     Config.GetInt(PrefsSection, TEXT("Quality"), Quality);
     Config.GetInt(PrefsSection, TEXT("SceneSampling"), SceneSampling);
+    Config.GetFloat(PrefsSection, TEXT("Ambience"), Ambience);
+    Config.GetFloat(PrefsSection, TEXT("UiScale"), UiScale);
+    Config.GetBool(PrefsSection, TEXT("CameraShake"), bCameraShake);
+    Config.GetBool(PrefsSection, TEXT("ThreatCues"), bThreatCues);
+    if (!FMath::IsFinite(Ambience))
+        Ambience = 1;
+    if (!FMath::IsFinite(UiScale))
+        UiScale = 1;
+    Ambience = FMath::Clamp(Ambience, 0.f, 1.f);
+    UiScale = FMath::Clamp(UiScale, .8f, 1.5f);
     SceneSampling = FMath::Clamp(SceneSampling, 0, 3);
     if (!FMath::IsFinite(Sensitivity))
         Sensitivity = 1;
@@ -73,6 +84,10 @@ void AAshPlayPawn::WritePreferences()
     Config.SetFloat(PrefsSection, TEXT("Volume"), Volume);
     Config.SetInt64(PrefsSection, TEXT("Quality"), Quality);
     Config.SetInt64(PrefsSection, TEXT("SceneSampling"), SceneSampling);
+    Config.SetFloat(PrefsSection, TEXT("Ambience"), Ambience);
+    Config.SetFloat(PrefsSection, TEXT("UiScale"), UiScale);
+    Config.SetBool(PrefsSection, TEXT("CameraShake"), bCameraShake);
+    Config.SetBool(PrefsSection, TEXT("ThreatCues"), bThreatCues);
     for (int32 I = 0; I < Binds.Num(); ++I)
         Config.SetString(PrefsSection, *FString::Printf(TEXT("Bind%d"), I), *Binds[I].ToString());
     FString Ini;
@@ -265,13 +280,13 @@ int32 AAshPlayPawn::MenuItemCount() const
         return HasCheckpoint() ? 4 : 3;
     if (Page == TEXT("Calibrate") || Page == TEXT("WatchOath")) return 4;
     if (Page == TEXT("Settings"))
-        return 8;
+        return SettingsCount;
     if (Page == TEXT("Bindings"))
         return 11;
     if (Page == TEXT("ConfirmNew"))
         return 2;
     if (Page == TEXT("Failed"))
-        return 3;
+        return HasEmber() ? 4 : 3;
     if (Page == TEXT("Ended"))
         return 2;
     if (Page == TEXT("Toolbar"))
@@ -307,8 +322,8 @@ FString AAshPlayPawn::MenuItem(int32 I) const
     }
     if (Page == TEXT("Failed"))
     {
-        const TCHAR *A[] = {TEXT("重试当晚"), TEXT("重开当天"), TEXT("回到标题")};
-        return A[I];
+        const TCHAR *A[] = {TEXT("从炉边余烬再起"), TEXT("重试当晚"), TEXT("重开当天"), TEXT("回到标题")};
+        return A[I + (HasEmber() ? 0 : 1)];
     }
     if (Page == TEXT("Ended"))
         return I == 0 ? TEXT("再守一夜") : TEXT("回到标题");
@@ -333,6 +348,14 @@ FString AAshPlayPawn::MenuItem(int32 I) const
         case 5:
             return SceneSampling ? FString::Printf(TEXT("场景采样    %d%%"), SamplingPercents[SceneSampling]) : TEXT("场景采样    随画质");
         case 6:
+            return FString::Printf(TEXT("环境声    %.2f"), Ambience);
+        case 7:
+            return FString::Printf(TEXT("界面缩放    %d%%"), FMath::RoundToInt(UiScale * 100.f));
+        case 8:
+            return bCameraShake ? TEXT("镜头冲击    开") : TEXT("镜头冲击    关");
+        case 9:
+            return bThreatCues ? TEXT("危险提示    开") : TEXT("危险提示    关");
+        case 10:
             return TEXT("自定义键位");
         }
     }
@@ -374,11 +397,11 @@ void AAshPlayPawn::Select(int Dir)
     }
     if (Page == TEXT("Settings"))
     {
-        if (I >= 6)
+        if (I >= SettingsBindings)
         {
             if (Dir)
                 return;
-            if (I == 6)
+            if (I == SettingsBindings)
                 PushPage(TEXT("Bindings"));
             else
                 Back();
@@ -402,6 +425,14 @@ void AAshPlayPawn::Select(int Dir)
         if (I == 4)
             Quality = (Quality + (Dir < 0 ? 2 : 1)) % 3;
         if (I == 5) SceneSampling = (SceneSampling + (Dir < 0 ? 3 : 1)) % 4;
+        if (I == 6)
+            Adjust(Ambience, 0, 1);
+        if (I == 7)
+            UiScale = (!Dir && UiScale >= 1.449f) ? .8f : FMath::Clamp(UiScale + (Dir < 0 ? -.1f : .1f), .8f, 1.5f);
+        if (I == 8)
+            bCameraShake = !bCameraShake;
+        if (I == 9)
+            bThreatCues = !bThreatCues;
         WritePreferences();
         ApplyPreferences(I == 4 || I == 5);
         return;
@@ -449,11 +480,14 @@ void AAshPlayPawn::Select(int Dir)
     }
     if (Page == TEXT("Failed"))
     {
-        if (I == 0)
+        const int32 Action = I + (HasEmber() ? 0 : 1);
+        if (Action == 0)
+            RestoreEmber();
+        if (Action == 1)
             ResetSession(true, true);
-        if (I == 1)
+        if (Action == 2)
             PushPage(TEXT("ConfirmNew"));
-        if (I == 2)
+        if (Action == 3)
             ChangePage(TEXT("Title"));
         return;
     }

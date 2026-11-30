@@ -47,6 +47,14 @@ class ASHENWATCH_API AAshPlayPawn : public APawn
     float GetBrightnessSetting() const { return Brightness; }
     bool MouseOnly() const { return bMouseOnly; }
     FString WindNote() const;
+    double ViewYaw() const { return Yaw; }
+    float GetUiScaleSetting() const { return UiScale; }
+    bool ShowsThreatCues() const { return bThreatCues; }
+    /** Sprinting at night: the footfalls carry (sim noise radius 9 m). */
+    bool IsMakingNoise() const;
+    /** A night ember (in-memory mid-night checkpoint) exists for this watch. */
+    bool HasEmber() const { return Ember.IsValid(); }
+    double EmberAge() const;
 
   private:
 #if !UE_BUILD_SHIPPING
@@ -95,7 +103,21 @@ class ASHENWATCH_API AAshPlayPawn : public APawn
     void SyncCursor();
     bool IsTitleScene() const;
     void PresentFootstep(const FVector& TravelDir, bool bSprint);
-    float Sensitivity = 1.f, Brightness = 1.f, Volume = .7f;
+    float Sensitivity = 1.f, Brightness = 1.f, Volume = .7f, Ambience = 1.f, UiScale = 1.f;
+    bool bCameraShake = true, bThreatCues = true;
+    /** Mid-night checkpoint taken when the warden tends the gatehouse hearth. Session only. */
+    struct FEmber
+    {
+        Ashen::FDayState Day;
+        Ashen::FWalker Walker;
+        Ashen::FGhostWorld Ghosts;
+        double Yaw = 0, Pitch = 0;
+    };
+    TUniquePtr<FEmber> Ember;
+    double EmberStamp = 0;
+    void CaptureEmber();
+    void RestoreEmber();
+    void ResetPresentation();
     UPROPERTY(Transient) TObjectPtr<AAshMorningBell> MorningBell;
     UPROPERTY(Transient) TObjectPtr<AAshReplyBell> ReplyBell;
     void LocateSceneParts();

@@ -874,6 +874,13 @@ void UpdateGhost(
 
 } // namespace
 
+bool PlayerStandsInLight(const FDayState& Day, const FWalker& Walker)
+{
+	TArray<FGhostLightZone> Lit;
+	BuildGhostLightZones(Day.LampBurn, Day.Braziers.Chapel, Day.Braziers.Side, Lit);
+	return PlayerIsLit(Day, Walker, Lit);
+}
+
 const FGhostConfig& GetGhostConfig()
 {
 	return GhostData::GhostConfigData;
@@ -932,6 +939,52 @@ FGhostState CreateGhostState(const EGhostKind Kind)
 	Ghost.bWaiting = false;
 	return Ghost;
 }
+
+namespace
+{
+/**
+ * The only door on 2F is the stair gate, so a 2F door noise is the repaired gate
+ * being slammed shut. Iron ringing that close breaks a hunt: nearby shades lose
+ * the warden and drift back to patrol, and the slam no longer lures them in.
+ */
+void RepelFromSlammedGate(FGhostWorld& World, const FDayState& Day, TArray<FGhostNoise>& Noises)
+{
+	for (int32 I = Noises.Num() - 1; I >= 0; --I)
+	{
+		const FGhostNoise& Noise = Noises[I];
+		if (Noise.Kind != EGhostNoiseKind::Door || Noise.Floor != EFloor::F2)
+		{
+			continue;
+		}
+		bool bRepelled = false;
+		for (FGhostState& Ghost : World.Ghosts)
+		{
+			const bool bHunting = GhostThreatens(Ghost)
+				|| Ghost.Mode == EGhostMode::Investigate
+				|| Ghost.Mode == EGhostMode::Recover;
+			if (!bHunting || Ghost.Mode == EGhostMode::Bang || Ghost.Floor != EFloor::F2
+				|| std::hypot(Ghost.X - Noise.X, Ghost.Z - Noise.Z) > GateSlamRepelRadius)
+			{
+				continue;
+			}
+			ReleasePermit(World, Ghost, Day);
+			Ghost.Cowed = GhostData::GhostConfigData.CowedSecs;
+			Ghost.bCanSee = false;
+			Ghost.bHasLastKnown = false;
+			Ghost.bSawSprint = false;
+			Ghost.Path.Reset();
+			SetMode(Ghost, EGhostMode::Patrol);
+			EmitSfx(World, TEXT("recoil"), Ghost);
+			EmitSubtitle(World, *FString::Printf(TEXT("【%s】被铁栅的震响逼退，丢了你的踪迹"), GhostName(Ghost.Kind)), Ghost);
+			bRepelled = true;
+		}
+		if (bRepelled)
+		{
+			Noises.RemoveAt(I);
+		}
+	}
+}
+} // namespace
 
 void ResetGhosts(FGhostWorld& World)
 {
@@ -995,6 +1048,11 @@ void UpdateGhosts(
 			bSprinting = true;
 			break;
 		}
+	}
+
+	if (bNight && Day.Repairs.Gate)
+	{
+		RepelFromSlammedGate(World, Day, Noises);
 	}
 
 	TArray<FGhostLightZone> Lit;

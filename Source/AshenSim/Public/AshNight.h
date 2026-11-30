@@ -21,6 +21,10 @@ inline constexpr double GhostNoiseSprintRadius = 9.0;
 inline constexpr double GhostNoiseGateRadius = 14.0;
 inline constexpr double GhostNoiseChestRadius = 40.0;
 inline constexpr double GhostNoiseDoorRadius = 6.0;
+/** Repair tactics: each fixed facility changes the night in its own way. */
+inline constexpr double LampLightColdFactor = 0.5;   // standing in the lit wall-lamp island
+inline constexpr double BoltedHearthBurnFactor = 0.75; // a barred door keeps the draught off the fire
+inline constexpr double GateSlamRepelRadius = 7.0;   // shades this close to a slammed iron gate lose the trail
 
 /**
  * Ghost-owned threat snapshot for one post-movement survival step.

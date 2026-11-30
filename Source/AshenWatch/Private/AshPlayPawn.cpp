@@ -80,7 +80,8 @@ void AAshPlayPawn::CalcCamera(float Dt, FMinimalViewInfo &Out)
         // Vitals read through the lens, not only the HUD: cold drains colour and
         // closes the frame edge, a ghost strike flashes and smears, low health narrows
         // the view. Additive to this view only; no exposure change, no gameplay effect.
-        if (!MenuOpen() && Quality>0 && !IsTitleScene())
+        // Survival feedback, so it stays on at every quality tier; only the smear follows the comfort toggle.
+        if (!MenuOpen() && !IsTitleScene())
         {
             auto& PP=Out.PostProcessSettings;
             const float Chill=VitalsCold, Strike=VitalsHurt, Weak=VitalsWeak;
@@ -94,10 +95,13 @@ void AAshPlayPawn::CalcCamera(float Dt, FMinimalViewInfo &Out)
                 PP.ColorGainMidtones=FVector4(1.f-.05f*Chill+.10f*Strike,1.f-.01f*Chill-.04f*Strike,1.f+.07f*Chill-.06f*Strike,1.f);
                 PP.bOverride_VignetteIntensity=true;
                 PP.VignetteIntensity=FMath::Min(1.2f,PP.VignetteIntensity+.38f*Chill+.55f*Weak+.30f*Strike);
-                PP.bOverride_SceneFringeIntensity=true;
-                PP.SceneFringeIntensity=PP.SceneFringeIntensity+2.4f*Strike;
-                PP.bOverride_MotionBlurAmount=true;
-                PP.MotionBlurAmount=PP.MotionBlurAmount+.45f*Strike;
+                if (bCameraShake)
+                {
+                    PP.bOverride_SceneFringeIntensity=true;
+                    PP.SceneFringeIntensity=PP.SceneFringeIntensity+2.4f*Strike;
+                    PP.bOverride_MotionBlurAmount=true;
+                    PP.MotionBlurAmount=PP.MotionBlurAmount+.45f*Strike;
+                }
             }
         }
         if (IsTitleScene())
@@ -241,22 +245,14 @@ void AAshPlayPawn::ResetSession(bool Restore, bool Retry)
     Day = Ashen::NewDayState();
     Walker = {};
     Ghosts = {};
-    for(auto& Position:PreviousShadeLocations)Position.Reset();
+    Ember.Reset();
     Parents.Reset();
     WindFacts.Reset();
     bSawChain = false;
-    Queued.Reset();
-    Toast.Reset();
-    Subtitle.Reset();
-    ToastSeconds = SubtitleTime = Threat = StepDist = 0;
     BellAge = 100;
     if (MorningBell) MorningBell->ResetToRest();
     if (ReplyBell) ReplyBell->ResetToRest();
-    SpectralSoot=SpectralSilver=0;
-    bNextLeft = true;
-    if (auto* Yard = UAshYardFunctionLibrary::GetAshYardDetails(this))
-        Yard->GetFootprintComponent()->ClearFootprints();
-    bAwaitAim = true;
+    ResetPresentation();
     if (Restore)
     {
         // Checkpoint JSON follows Three.js (positive pitch looks down); UE controls are positive up.
@@ -288,6 +284,75 @@ void AAshPlayPawn::ResetSession(bool Restore, bool Retry)
     UE_LOG(LogTemp, Display, TEXT("AshWatch session: %s; retries=%d"),
            Restore ? TEXT("restored dusk") : TEXT("new watch"), RetryCount());
 }
+void AAshPlayPawn::ResetPresentation()
+{
+    for(auto& Position:PreviousShadeLocations)Position.Reset();
+    Queued.Reset();
+    Toast.Reset();
+    Subtitle.Reset();
+    ToastSeconds = SubtitleTime = Threat = StepDist = 0;
+    SpectralSoot=SpectralSilver=0;
+    VitalsCold=VitalsHurt=VitalsWeak=0;
+    bNextLeft = true;
+    if (auto* Yard = UAshYardFunctionLibrary::GetAshYardDetails(this))
+        Yard->GetFootprintComponent()->ClearFootprints();
+    bAwaitAim = true;
+}
+void AAshPlayPawn::CaptureEmber()
+{
+    // Only a calm hearth makes a fair restart point: no shade mid-strike or inside the gatehouse.
+    for (const auto& G : Ghosts.Ghosts)
+        if (Ashen::GhostThreatens(G)) return;
+    if (!Ember) Ember = MakeUnique<FEmber>();
+    Ember->Day = Day;
+    Ember->Day.PendingEvents.Reset();
+    Ember->Day.PendingNoises.Reset();
+    Ember->Day.LastToast.Reset();
+    Ember->Day.BoardOpen = false;
+    Ember->Day.OpenRepair = Ashen::ERepairId::None;
+    Ember->Day.HurtFlash = 0;
+    Ember->Walker = Walker;
+    Ember->Ghosts = Ghosts;
+    Ember->Ghosts.Events.Reset();
+    Ember->Ghosts.Noises.Reset();
+    Ember->Yaw = Yaw;
+    Ember->Pitch = Pitch;
+    EmberStamp = Day.Played;
+}
+double AAshPlayPawn::EmberAge() const
+{
+    return Ember ? FMath::Max(0., Day.Played - EmberStamp) : 0.;
+}
+void AAshPlayPawn::RestoreEmber()
+{
+    if (!Ember) return;
+    const double Played = FMath::Max(Day.Played, Ember->Day.Played);
+    Day = Ember->Day;
+    Day.Played = Played;
+    Day.Relief.Hold = Ashen::EWatchHold::None;
+    Day.bExternalPause = false;
+    Walker = Ember->Walker;
+    Ghosts = Ember->Ghosts;
+    Ghosts.bInvalidatePathsRequested = true;
+    Yaw = Ember->Yaw;
+    Pitch = Ember->Pitch;
+    Previous = Walker;
+    Steering.Reset(Yaw);
+    ResetPresentation();
+    ChangePage({});
+    if (auto *Cam = Characters->GetOverShoulderCamera())
+        Cam->ResetCamera();
+    Day.SnapshotUser = this;
+    Day.OnDuskSnapshot = [](void *User, const Ashen::FDayState &S)
+    { static_cast<AAshPlayPawn *>(User)->SaveDusk(S); };
+    Toast = TEXT("回到炉边的余烬：炉火、物资与幽影都退回到那一刻");
+    ToastSeconds = 3.5;
+    EmberStamp = Day.Played;
+}
+bool AAshPlayPawn::IsMakingNoise() const
+{
+    return Day.Phase == Ashen::EDayPhase::Night && bSprinting && (MoveForward != 0 || MoveSide != 0) && !Day.IsUiPaused();
+}
 void AAshPlayPawn::SaveDusk(const Ashen::FDayState &S)
 {
     const auto R = Session->SaveDusk(AshCheckpoint::CaptureDusk(S, Walker, Yaw, -Pitch));
@@ -315,7 +380,8 @@ void AAshPlayPawn::PresentFootstep(const FVector& Direction, bool Sprint)
 void AAshPlayPawn::SetSubtitle(const FString &Text, bool Located, double X, double Z)
 {
     Subtitle = Text;
-    SubtitleTime = 3.5;
+    // Reading time grows with the line: about seven CJK glyphs a second, never under 3.5 s.
+    SubtitleTime = FMath::Clamp(1.6 + Text.Len() / 7.0, 3.5, 8.0);
     if (Located)
     {
         double Dx = X - Walker.X, Dz = Z - Walker.Z, Dist = FMath::Sqrt(Dx * Dx + Dz * Dz);
@@ -343,7 +409,16 @@ void AAshPlayPawn::PresentEvents()
         if (E.Kind == Ashen::EDayEventKind::Toast)
         {
             Toast = E.Text;
-            ToastSeconds = 2.5;
+            ToastSeconds = FMath::Clamp(1.4 + E.Text.Len() / 9.0, 2.5, 6.0);
+            // Tending the gatehouse fire at night, or bringing the clapper home, banks an ember.
+            if (Day.Phase == Ashen::EDayPhase::Night &&
+                (E.Text.StartsWith(TEXT("添了柴")) || E.Text.StartsWith(TEXT("钟舌带回了门房"))))
+            {
+                const bool bHad = HasEmber();
+                CaptureEmber();
+                if (HasEmber())
+                    Toast += bHad ? TEXT("  ·  余烬已更新") : TEXT("  ·  炉边留下余烬：倒下可从此处再起");
+            }
             if (!StorageNote.IsEmpty() && Toast.Contains(TEXT("自动存档")))
                 Toast = StorageNote;
         }
@@ -364,6 +439,8 @@ void AAshPlayPawn::PresentEvents()
         }
         if (ReplyBell && E.Kind == Ashen::EDayEventKind::Quest && E.Id == TEXT("signal-ack"))
             ReplyBell->Acknowledge();
+        if (E.Kind == Ashen::EDayEventKind::Phase && (E.Id == TEXT("dawn") || E.Id == TEXT("night")))
+            Ember.Reset();
         if (E.Kind == Ashen::EDayEventKind::Phase && E.Id == TEXT("ended"))
         {
             Session->Complete();
@@ -381,7 +458,7 @@ void AAshPlayPawn::PresentEvents()
         {
             if (Director)
                 Director->PlaySfx2D(TEXT("hurt"));
-            if (auto *Cam = Characters->GetOverShoulderCamera())
+            if (auto *Cam = Characters->GetOverShoulderCamera(); Cam && bCameraShake)
                 Cam->AddHitKick();
         }
         if (E.Kind == Ashen::EGhostEventKind::Toast || E.Kind == Ashen::EGhostEventKind::Hurt)
@@ -445,6 +522,7 @@ void AAshPlayPawn::Tick(float DeltaSeconds)
     if (Director && Director->GetAudioComponent())
     {
         Director->GetAudioComponent()->MasterVolume = Volume;
+        Director->GetAudioComponent()->AmbienceVolume = Ambience;
         Director->GetAudioComponent()->SetPaused(Day.IsUiPaused() || Day.IsTerminal());
     }
     Accum += Dt;

@@ -1,4 +1,5 @@
 #include "AshNight.h"
+#include "AshNav.h"
 
 #include <algorithm>
 #include <cmath>
@@ -219,8 +220,12 @@ void TickNightSurvival(
 		const ERegion Region = RegionAt3(Walker.X, Walker.Z, Walker.Floor);
 		const bool bOpen2F = Region == ERegion::Walk || Region == ERegion::Bridge;
 		const bool bExposed = bOpen2F || Region == ERegion::Courtyard || Region == ERegion::Platform;
+		// A repaired, burning wall lamp makes its light island a windbreak too.
+		const bool bLampWarm = State.Repairs.Lamp && State.LampBurn > 0.0
+			&& GhostInLightZone(GetWallLampZone(), Walker.X, Walker.Z, 0.0, true, Walker.Floor);
 		const double ColdRate = HearthColdRate * (bOpen2F ? OpenWalkColdFactor : 1.0)
-			* (bExposed ? WatchRules(State.Difficulty).OutdoorCold : 1.0);
+			* (bExposed ? WatchRules(State.Difficulty).OutdoorCold : 1.0)
+			* (bLampWarm ? LampLightColdFactor : 1.0);
 		State.Cold = std::min(HearthColdThreshold, State.Cold + ColdRate * Step);
 		if (State.Cold >= HearthColdThreshold)
 		{
