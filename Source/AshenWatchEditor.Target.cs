@@ -7,6 +7,6 @@ public class AshenWatchEditorTarget : TargetRules
 		Type = TargetType.Editor;
 		DefaultBuildSettings = BuildSettingsVersion.Latest;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
-		ExtraModuleNames.AddRange(new[] { "AshenSim", "AshenWatch", "AshenWatchTests" });
+		ExtraModuleNames.AddRange(new[] { "AshLanternBoot", "AshenSim", "AshenWatch", "AshenWatchTests" });
 	}
 }

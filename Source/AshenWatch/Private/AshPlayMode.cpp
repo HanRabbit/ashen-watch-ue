@@ -2,6 +2,8 @@
 
 #include "AshPlayPawn.h"
 #include "AshUI.h"
+#include "AshLanternBoot.h"
+#include "Engine/World.h"
 #include "Engine/Canvas.h"
 #include "GameFramework/PlayerController.h"
 
@@ -41,4 +43,9 @@ void AAshPlayHUD::DrawHUD()
         return;
     }
     AshUI::DrawGameHUD(*this, *Canvas, *Pawn);
+    if (!bSubmittedBootFrame && GetWorld()->GetGameViewport())
+    {
+        bSubmittedBootFrame = true;
+        AshLanternBoot::RevealTitle(GetWorld()->GetGameViewport());
+    }
 }

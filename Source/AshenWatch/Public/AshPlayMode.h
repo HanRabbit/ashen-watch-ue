@@ -37,6 +37,7 @@ public:
     float BrightnessAt(float X) const { return FMath::GridSnap(.5f + 1.5f * FMath::Clamp((X - SliderLeft) / FMath::Max(1.f, SliderWidth), 0.f, 1.f), .05f); }
 
 private:
+    bool bSubmittedBootFrame = false;
     float TitleFocus = -1.f;
     uint64 LastTitleFrame = 0;
     float SliderLeft = 0, SliderWidth = 1;

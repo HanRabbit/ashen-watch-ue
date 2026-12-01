@@ -5,6 +5,11 @@
 	"Description": "Ashen Watch (UE5 migration of the Three.js vertical slice)",
 	"Modules": [
 		{
+			"Name": "AshLanternBoot",
+			"Type": "Runtime",
+			"LoadingPhase": "PreLoadingScreen"
+		},
+		{
 			"Name": "AshenSim",
 			"Type": "Runtime",
 			"LoadingPhase": "Default"
