@@ -305,11 +305,16 @@ FString AAshPlayPawn::MenuItem(int32 I) const
     }
     if (Page == TEXT("Title"))
     {
-        const TCHAR *A[] = {TEXT("从黄昏存档继续"), TEXT("开始新的守夜"), TEXT("设置"), TEXT("任务与资源")};
-        return A[I + (HasCheckpoint() ? 0 : 1)];
+        if (HasCheckpoint())
+        {
+            const TCHAR *A[] = {TEXT("继续守夜"), TEXT("开始新的守夜"), TEXT("设置"), TEXT("任务与资源")};
+            return A[I];
+        }
+        const TCHAR *A[] = {TEXT("开始游戏"), TEXT("设置"), TEXT("任务与资源")};
+        return A[I];
     }
     if (Page == TEXT("Calibrate"))
-        return I == 0 ? TEXT("开始守夜") : I == 1 ? FString::Printf(TEXT("亮度    %.2f"), Brightness) : I == 2 ? FString::Printf(TEXT("守夜难度    %s"),DifficultyName(PendingDifficulty)) : TEXT("返回");
+        return I == 0 ? TEXT("开始游戏") : I == 1 ? FString::Printf(TEXT("亮度    %.2f"), Brightness) : I == 2 ? FString::Printf(TEXT("守夜难度    %s"),DifficultyName(PendingDifficulty)) : TEXT("返回");
     if (Page == TEXT("WatchOath"))
     {
         static const TCHAR* Descriptions[]={ TEXT("灯油耐烧，露天失温慢。幽影出手前，会给你更久的警告。"), TEXT("一芯灯火，一夜风寒。沿用原本的耗油、失温和预警节奏。"), TEXT("油去得快，夜风更冷。幽影起手后留给你的时间更短。") };

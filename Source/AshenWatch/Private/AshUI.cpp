@@ -18,13 +18,6 @@ class FAshHUDMenuRows
 {
 public:
     static void Slider(AAshPlayHUD& HUD, float X, float Width) { HUD.SliderLeft = X; HUD.SliderWidth = Width; }
-    static float TitleFocus(AAshPlayHUD& HUD, int32 Index)
-    {
-        if (HUD.TitleFocus < 0 || GFrameCounter > HUD.LastTitleFrame+1) HUD.TitleFocus=Index;
-        else HUD.TitleFocus=FMath::Lerp(HUD.TitleFocus,float(Index),float(1.-FMath::Exp(-24.*FApp::GetDeltaTime())));
-        HUD.LastTitleFrame=GFrameCounter;
-        return HUD.TitleFocus;
-    }
     static void Reset(AAshPlayHUD& HUD)
     {
         HUD.MenuHitRows.Reset();
@@ -1605,7 +1598,7 @@ FString DefaultDescription(const EAshMenuPage Page, const FString& Label, const 
     }
     else if (Page == EAshMenuPage::Title)
     {
-        if (Label.Contains(TEXT("开始新的守夜")) || Label.Contains(TEXT("新游戏")))
+        if (Label == TEXT("开始新的守夜") || Label == TEXT("开始游戏"))
         {
             return Pawn.HasCheckpoint()
                 ? FString(TEXT("清除现有黄昏存档，重试计数归零"))
@@ -1725,7 +1718,7 @@ FAshMenuOption MakeMenuOption(
     {
         Option.bDisabled = true;
     }
-    if ((Page == EAshMenuPage::Title || Page == EAshMenuPage::Pause)
+    if (Page == EAshMenuPage::Pause
         && Option.Label.Contains(TEXT("从黄昏存档继续"))
         && !Pawn.HasCheckpoint())
     {
@@ -1743,29 +1736,10 @@ TArray<FAshMenuOption> BuildMenuOptions(const AAshPlayPawn& Pawn, const EAshMenu
     TArray<FAshMenuOption> Options;
     const TArray<FString> RawItems = ReadMenuItems(Pawn);
 
-    if (Page == EAshMenuPage::Title)
+    if (Page == EAshMenuPage::Title || Page == EAshMenuPage::Calibrate)
     {
-        // The title's first row is unambiguous: continue only when a dusk snapshot exists,
-        // otherwise row 0 starts a fresh watch directly.
-        TArray<FString> Items;
-        if (Pawn.HasCheckpoint())
-        {
-            Items.Add(TEXT("继续"));
-        }
-        Items.Add(TEXT("新游戏"));
-        Items.Add(TEXT("设置"));
-        Items.Add(TEXT("任务与资源"));
-        for (const FString& Item : Items)
-        {
-            Options.Add(MakeMenuOption(Page, Pawn, Item));
-        }
-        return Options;
-    }
-
-    if (Page == EAshMenuPage::Calibrate)
-    {
-        // Keep the same order as the pawn's keyboard/mouse hit map.
-        for (const FString& Item : RawItems) Options.Add(MakeMenuOption(Page,Pawn,Item));
+        // Keep labels and row order aligned with the pawn's keyboard/mouse actions.
+        for (const FString& Item : RawItems) Options.Add(MakeMenuOption(Page, Pawn, Item));
         return Options;
     }
 
@@ -1823,9 +1797,6 @@ TArray<FAshMenuOption> BuildMenuOptions(const AAshPlayPawn& Pawn, const EAshMenu
             break;
         case EAshMenuPage::Ended:
             Items = {TEXT("再守一夜"), TEXT("回到标题")};
-            break;
-        case EAshMenuPage::Title:
-            Items = {TEXT("新游戏"), TEXT("继续"), TEXT("设置")};
             break;
         default:
             Items = {TEXT("继续游戏")};
@@ -2329,51 +2300,110 @@ void DrawStandardMenuOverlay(FAshUIDraw& Draw, AAshPlayPawn& Pawn, AAshPlayHUD& 
         TextW - 18.f * S);
 }
 
+// Treat the entry as the illuminated first line of a folio, not a separate metal control.
+constexpr float WatchActionType = 1.50f;
+constexpr float WatchActionIndent = 76.f;
+constexpr float WatchActionWidth = 364.f;
+
+float PrimaryWatchActionHeight(FAshUIDraw& Draw, const FAshMenuOption& Option)
+{
+    return FMath::Max(78.f * Draw.Scale(), Draw.DisplaySize(Option.Label, WatchActionType).Y + 22.f * Draw.Scale());
+}
+
+float DrawPrimaryWatchAction(FAshUIDraw& Draw, const FAshMenuOption& Option, bool bFocused,
+                             float X, float Y, float Width, AAshPlayHUD& HUD)
+{
+    const float S = Draw.Scale();
+    const float Height = PrimaryWatchActionHeight(Draw, Option);
+    const float MidY = Y+Height*.5f, TextX = X+WatchActionIndent*S;
+    const float Seal = FMath::Min(Height-4*S, 69*S);
+    const float Tracking = 1.1f*S;
+    const FVector2D Type = Draw.DisplaySize(Option.Label, WatchActionType, Tracking);
+    const FLinearColor Gilt = bFocused ? AshUIStyle::Amber : AshUIStyle::Warm;
+
+    // Reuse the engraved lantern in its chapel arch, rather than the inventory pictogram.
+    // The light stays local to the seal; no animated flicker or bright field behind the text.
+    Draw.Cut(EAshFolioCut::Matte, X, MidY-Seal*.5f, Seal, Seal,
+             FLinearColor(FColor(139, 103, 62)).CopyWithNewOpacity(bFocused ? .13f : .06f));
+    if (!Draw.Cut(EAshFolioCut::Seal, X, MidY-Seal*.5f, Seal, Seal, Gilt))
+        Draw.Diamond(X+Seal*.5f, MidY, 8*S, Gilt);
+    Draw.Display(Option.Label, TextX, MidY-Type.Y*.5f, WatchActionType,
+                 bFocused ? AshUIStyle::Text : AshUIStyle::Warm, Tracking);
+
+    // An open-ended printer's rule closes with a lozenge only on focus. Neither state
+    // changes the text position or the clickable rectangle.
+    const float EndX = X+Width-6*S;
+    const float LeadX = TextX+Type.X+18*S;
+    if (EndX-LeadX > 12*S)
+    {
+        Draw.Rule(LeadX, MidY, EndX-LeadX-5*S, bFocused ? AshUIStyle::LineStrong : AshUIStyle::LineFaint);
+        if (bFocused) Draw.Diamond(EndX, MidY, 3.5f*S, Gilt);
+    }
+    FAshHUDMenuRows::Add(HUD, 0, X, Y, Width, Height);
+    return Height;
+}
+
 void DrawTitleOverlay(FAshUIDraw& Draw, AAshPlayPawn& Pawn, AAshPlayHUD& HUD)
 {
     const float S = Draw.Scale();
     const FAshMenuView View = BuildMenuView(Pawn);
-    const float W=Draw.Width(), H=Draw.Height(), X=FMath::Min(W*.09f,170*S);
-    const float Col=FMath::Min(.46f*W,570*S), WordW=FMath::Min(Col*.92f,456*S), WordH=WordW/3;
-    const int32 Count=View.Options.Num(), Selected=FMath::Clamp(Pawn.MenuIndex(),0,FMath::Max(0,Count-1));
-    const float RowH=FMath::Max(54*S,Draw.DisplaySize(TEXT("守夜"),1.12f).Y+16*S);
-    const float IntroH=Draw.MeasureParagraph(View.Intro,Col,.92f,false,.25f);
-    const float SubH=View.Subtitle.IsEmpty() ? 0 : Draw.MeasureParagraph(View.Subtitle,Col,.84f)+8*S;
-    const float StoreH=View.StorageMessage.IsEmpty() ? 0 : Draw.MeasureParagraph(View.StorageMessage,Col-76*S,.78f)+25*S;
-    const float Block=WordH+38*S+IntroH+SubH+StoreH+49*S+Count*RowH+42*S;
-    float Y=FMath::Max(73*S,(H-Block)*.51f);
+    const float W = Draw.Width(), H = Draw.Height();
+    const float X = FMath::Min(W*.09f, 170*S), Col = FMath::Min(.46f*W, 570*S);
+    const float ButtonW = FMath::Min(Col, WatchActionWidth*S);
+    const int32 Count = View.Options.Num(), Selected = FMath::Clamp(Pawn.MenuIndex(), 0, FMath::Max(0, Count-1));
+    const float PrimaryH = Count > 0 ? PrimaryWatchActionHeight(Draw, View.Options[0]) : 0.f;
+    const float RowH = FMath::Max(39*S, Draw.DisplaySize(TEXT("守夜"), 1.08f).Y+10*S);
+    const float Gap = 5*S;
+    const float IntroH = Draw.MeasureParagraph(View.Intro, Col, .92f, false, .25f);
+    const float StoreH = View.StorageMessage.IsEmpty() ? 0 : Draw.MeasureParagraph(View.StorageMessage, Col-76*S, .78f)+25*S;
+    const bool bShowHint = View.Options.IsValidIndex(Selected) && (Selected != 0 || Pawn.HasCheckpoint());
+    // Reserve the same space regardless of focus; hovering must not move the hit targets.
+    float HintH = 0.f;
+    for (const auto& Option : View.Options)
+        HintH = FMath::Max(HintH, Draw.MeasureParagraph(Option.Description, Col, .80f)+12*S);
+    const float MenuH = PrimaryH + 15*S + FMath::Max(0, Count-1)*(RowH+Gap);
+    const float FooterY = H-33*S-Draw.LineHeight(.75f);
+    const float ContentH = 24*S+IntroH+StoreH+27*S+MenuH;
+    const float MaxWordH = FMath::Min(Col*.92f, 456*S)/3;
+    const float WordH = FMath::Clamp(FooterY-51*S-ContentH-HintH, FMath::Min(64*S, MaxWordH), MaxWordH);
+    const float WordW = WordH*3;
+    const float BlockH = WordH+ContentH+HintH;
+    float Y = FMath::Max(44*S, (FooterY-BlockH)*.5f);
 
-    // One title, one focal point. The other half is a live view, without captions or a frame.
-    Draw.Rect(FLinearColor(0,0,0,.09f),0,0,W,H);
-    Draw.Ink(0,0,FMath::Min(W,FMath::Max(W*.69f,X+Col+130*S)),H,.91f);
-    Draw.Rule(X,Y-22*S,24*S,AshUIStyle::LineStrong);
-    Draw.Text(TEXT("第 一 夜"),X+35*S,Y-33*S,AshUIStyle::Warm,.76f);
-    if (!Draw.Cut(EAshFolioCut::Wordmark,X-4*S,Y,WordW,WordH,AshUIStyle::Text))
-        Draw.Display(View.Title,X,Y,3.1f,AshUIStyle::Text);
-    Y+=WordH+38*S;
-    if (SubH>0) { Draw.Paragraph(View.Subtitle,X,Y,Col,AshUIStyle::Amber,.84f); Y+=SubH; }
-    Y+=Draw.Paragraph(View.Intro,X,Y,Col,AshUIStyle::Dim,.92f,false,.25f);
-    if (StoreH>0) { DrawStorageMessage(Draw,View.StorageMessage,X,Y+3*S,Col); Y+=StoreH; }
-    Y+=49*S;
-    if (Count>0)
+    // The right side stays a live view of the church, without captions or a frame.
+    Draw.Rect(FLinearColor(0, 0, 0, .09f), 0, 0, W, H);
+    Draw.Ink(0, 0, FMath::Min(W, FMath::Max(W*.69f, X+Col+130*S)), H, .91f);
+    Draw.Rule(X, Y-22*S, 24*S, AshUIStyle::LineStrong);
+    Draw.Text(TEXT("第 一 夜"), X+35*S, Y-33*S, AshUIStyle::Warm, .76f);
+    if (!Draw.Cut(EAshFolioCut::Wordmark, X-4*S, Y, WordW, WordH, AshUIStyle::Text))
+        Draw.Display(View.Title, X, Y, 3.1f, AshUIStyle::Text);
+    Y += WordH+24*S;
+    Y += Draw.Paragraph(View.Intro, X, Y, Col, AshUIStyle::Dim, .92f, false, .25f);
+    if (StoreH > 0) { DrawStorageMessage(Draw, View.StorageMessage, X, Y+3*S, Col); Y += StoreH; }
+    Y += 27*S;
+
+    if (Count > 0)
+        Y += DrawPrimaryWatchAction(Draw, View.Options[0], Selected == 0, X, Y, ButtonW, HUD)+15*S;
+    for (int32 I = 1; I < Count; ++I)
     {
-        const float Mark=Y+(FAshHUDMenuRows::TitleFocus(HUD,Selected)+.5f)*RowH;
-        Draw.Rule(X-35*S,Mark,24*S,AshUIStyle::Amber);
+        const auto& Opt = View.Options[I];
+        const bool bFocused = I == Selected;
+        if (bFocused)
+        {
+            const float MarkY = Y+RowH*.5f;
+            Draw.Rule(X+21*S, MarkY, 16*S, AshUIStyle::LineStrong);
+            Draw.Diamond(X+42*S, MarkY, 3.5f*S, AshUIStyle::Amber);
+        }
+        const float LabelY = Y+(RowH-Draw.DisplaySize(Opt.Label, 1.08f).Y)*.5f;
+        Draw.Display(Opt.Label, X+WatchActionIndent*S, LabelY, 1.08f,
+                     bFocused ? AshUIStyle::Text : AshUIStyle::Dim, .35f*S);
+        if (!Opt.bDisabled) FAshHUDMenuRows::Add(HUD, I, X, Y, ButtonW, RowH);
+        Y += RowH+Gap;
     }
-    for (int32 I=0; I<Count; ++I)
-    {
-        const auto& Opt=View.Options[I];
-        const FString Label=Opt.Label==TEXT("新游戏") ? FString(TEXT("开始守夜")) : Opt.Label==TEXT("继续") ? FString(TEXT("继续守夜")) : Opt.Label;
-        const float TypeSize=I==Selected ? 1.18f : 1.10f;
-        Draw.Display(Label,X,Y+(RowH-Draw.DisplaySize(Label,TypeSize).Y)*.5f,TypeSize,
-                     I==Selected ? AshUIStyle::Text : AshUIStyle::Dim,.35f*S);
-        if (!Opt.bDisabled) FAshHUDMenuRows::Add(HUD,I,X-30*S,Y,Col+30*S,RowH);
-        Y+=RowH;
-    }
-    if (View.Options.IsValidIndex(Selected) && (Selected!=0 || Pawn.HasCheckpoint()))
-        Draw.Paragraph(View.Options[Selected].Description,X,Y+14*S,Col,AshUIStyle::Dim,.80f);
+    if (bShowHint && Y+HintH < FooterY)
+        Draw.Paragraph(View.Options[Selected].Description, X, Y+7*S, Col, AshUIStyle::Dim, .80f);
     Draw.Text(Pawn.MouseOnly() ? TEXT("左键  选择") : TEXT("↑ ↓  选择      Enter  /  左键  确认"),
-              X,H-49*S,AshUIStyle::Dim,.75f);
+              X, FooterY, AshUIStyle::Dim, .75f);
 }
 
 // An entry in the watch register, not a graphics preset. The time in the margin is
@@ -2654,12 +2684,14 @@ float DrawCalibrationSwatches(
     const float Brightness,
     const float X,
     const float Y,
-    const float Width)
+    const float Width,
+    const float CellH)
 {
     const float S = Draw.Scale();
     const float Gap = 8.f * S;
     const float CellW = (Width - Gap * 2.f) / 3.f;
-    const float CellH = 86.f * S;
+    const float LabelSize = 1.42f * FMath::Min(1.f, CellH / (54.f * S));
+    const float LabelH = Draw.LineHeight(LabelSize, true);
     const TCHAR* Labels[] = {TEXT("灰"), TEXT("烬"), TEXT("守夜")};
     const int32 BaseColor[][3] = {{9, 9, 10}, {24, 25, 27}, {70, 72, 76}};
 
@@ -2678,13 +2710,12 @@ float DrawCalibrationSwatches(
             static_cast<uint8>(FMath::Clamp(FMath::RoundToInt(BaseColor[Index][2] * Brightness), 0, 255)),
             255);
         const FLinearColor StepColor(Step);
-        const float LabelH = Draw.LineHeight(1.42f, true);
         Draw.Text(
             Labels[Index],
             CellX + CellW * 0.5f,
             Y + (CellH - LabelH) * 0.5f,
             StepColor,
-            1.42f,
+            LabelSize,
             EAshTextAlign::Center,
             true,
             true,
@@ -2763,6 +2794,7 @@ float DrawCalibrationBrightnessOption(
 
 float MeasureCalibrationOption(FAshUIDraw& Draw, const FAshMenuOption& Option, const int32 Index, const float Width)
 {
+    if (Index == 0) return PrimaryWatchActionHeight(Draw, Option);
     return Index == 1 ? 74.f * Draw.Scale() : MeasureMenuOption(Draw, Option, Width);
 }
 
@@ -2777,6 +2809,11 @@ float DrawCalibrationOption(
     const float Brightness,
     AAshPlayHUD& HUD)
 {
+    if (Index == 0)
+    {
+        const float EntryW = FMath::Min(Width, WatchActionWidth*Draw.Scale());
+        return DrawPrimaryWatchAction(Draw, Option, SelectedIndex == 0, X+(Width-EntryW)*.5f, Y, EntryW, HUD);
+    }
     if (Index == 1)
     {
         return DrawCalibrationBrightnessOption(Draw, Option, Index, SelectedIndex, X, Y, Width, Brightness, HUD);
@@ -2792,20 +2829,31 @@ void DrawCalibrationOverlay(FAshUIDraw& Draw, AAshPlayPawn& Pawn, AAshPlayHUD& H
     const float TextW = PanelW - 76.f * S;
     const float Brightness = CalibrationBrightness(View);
 
-    float ContentH = 30.f * S + 18.f * S + 44.f * S + 14.f * S;
-    ContentH += Draw.MeasureParagraph(View.Intro, TextW, 0.94f) + 10.f * S;
-    if (!View.Notice.IsEmpty())
-    {
-        ContentH += Draw.MeasureParagraph(View.Notice, TextW, 0.76f) + 12.f * S;
-    }
-    ContentH += 20.f * S + 111.f * S + 12.f * S;
+    const FString Footer = MenuFooter(Pawn, View.Page);
+    const float FooterW = TextW - 30.f * S;
+    const float FooterH = Draw.Wrap(Footer, FooterW-20*S, .72f).Num()*Draw.LineHeight(.72f)+10*S;
+    const float TitleH = FMath::Max(float(Draw.DisplaySize(View.Title, 1.75f).Y), Draw.LineHeight(1.72f));
+    const float IntroH = Draw.MeasureParagraph(View.Intro, TextW, .94f);
+    const float NoticeH = View.Notice.IsEmpty() ? 0.f : Draw.MeasureParagraph(View.Notice, TextW, .76f)+8*S;
+    float OptionsH = 0.f;
     for (int32 Index = 0; Index < View.Options.Num(); ++Index)
-    {
-        ContentH += MeasureCalibrationOption(Draw, View.Options[Index], Index, TextW) + 7.f * S;
-    }
-    ContentH += 54.f * S;
+        OptionsH += MeasureCalibrationOption(Draw, View.Options[Index], Index, TextW);
 
-    const float PanelH = FMath::Min(Draw.Height() - 50.f * S, ContentH + 28.f * S);
+    // Fit the whole panel before drawing: larger UI should preserve readable text and full
+    // hit regions. Reclaim decorative whitespace and swatch height before reducing any controls.
+    const float FixedH = TitleH+IntroH+NoticeH+OptionsH+FooterH+(20+20+25)*S;
+    const int32 RowGaps = FMath::Max(0, View.Options.Num()-1);
+    const float Room = Draw.Height() - 32*S;
+    const bool bCompact = FixedH+(27+14+7+12+33+86+7*RowGaps)*S > Room;
+    const float TopPad = (bCompact ? 16.f : 27.f)*S;
+    const float TitleGap = (bCompact ? 10.f : 14.f)*S;
+    const float IntroGap = (bCompact ? 4.f : 7.f)*S;
+    const float SwatchGap = (bCompact ? 7.f : 12.f)*S;
+    const float RowGap = (bCompact ? 4.f : 7.f)*S;
+    const float FooterPad = (bCompact ? 20.f : 33.f)*S; // includes space both above and below the hint
+    const float BaseH = FixedH+TopPad+TitleGap+IntroGap+SwatchGap+RowGap*RowGaps+FooterPad;
+    const float SwatchH = FMath::Clamp(Room-BaseH, 34*S, 86*S);
+    const float PanelH = BaseH+SwatchH;
     const float PanelX = (Draw.Width() - PanelW) * 0.5f;
     const float PanelY = (Draw.Height() - PanelH) * 0.5f;
 
@@ -2813,14 +2861,14 @@ void DrawCalibrationOverlay(FAshUIDraw& Draw, AAshPlayPawn& Pawn, AAshPlayHUD& H
     Draw.Panel(PanelX, PanelY, PanelW, PanelH, true, true);
 
     const float X = PanelX + 38.f * S;
-    float CursorY = PanelY + 27.f * S;
+    float CursorY = PanelY + TopPad;
     DrawPanelKicker(Draw, View.Kicker, X, CursorY);
     CursorY += 20.f * S;
     CursorY += DrawPanelTitle(Draw, View.Title, X, CursorY);
     Draw.Rule(X, CursorY + 3.f * S, TextW, AshUIStyle::Line);
-    CursorY += 14.f * S;
+    CursorY += TitleGap;
     CursorY += Draw.Paragraph(View.Intro, X, CursorY, TextW, AshUIStyle::Text, 0.94f);
-    CursorY += 7.f * S;
+    CursorY += IntroGap;
     if (!View.Notice.IsEmpty())
     {
         CursorY += Draw.Paragraph(View.Notice, X, CursorY, TextW, AshUIStyle::Dim, 0.76f);
@@ -2829,8 +2877,8 @@ void DrawCalibrationOverlay(FAshUIDraw& Draw, AAshPlayPawn& Pawn, AAshPlayHUD& H
 
     Draw.Text(TEXT("暗阶参考"), X, CursorY, AshUIStyle::Amber, 0.72f, EAshTextAlign::Left, false, true, 0.35f * S);
     CursorY += 20.f * S;
-    CursorY += DrawCalibrationSwatches(Draw, Brightness, X, CursorY, TextW);
-    CursorY += 12.f * S;
+    CursorY += DrawCalibrationSwatches(Draw, Brightness, X, CursorY, TextW, SwatchH);
+    CursorY += SwatchGap;
 
     int32 SelectedIndex = Pawn.MenuIndex();
     if (View.Options.Num() > 0)
@@ -2840,10 +2888,10 @@ void DrawCalibrationOverlay(FAshUIDraw& Draw, AAshPlayPawn& Pawn, AAshPlayHUD& H
     for (int32 Index = 0; Index < View.Options.Num(); ++Index)
     {
         CursorY += DrawCalibrationOption(Draw, View.Options[Index], Index, SelectedIndex, X, CursorY, TextW, Brightness, HUD);
-        CursorY += 7.f * S;
+        if (Index+1 < View.Options.Num()) CursorY += RowGap;
     }
 
-    Draw.ControlHint(MenuFooter(Pawn, View.Page), PanelX + PanelW * 0.5f, PanelY + PanelH - 37.f * S, TextW - 30.f * S);
+    Draw.ControlHint(Footer, PanelX + PanelW * .5f, CursorY+FooterPad*.5f, FooterW);
 }
 }
 

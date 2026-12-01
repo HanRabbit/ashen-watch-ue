@@ -38,8 +38,6 @@ public:
 
 private:
     bool bSubmittedBootFrame = false;
-    float TitleFocus = -1.f;
-    uint64 LastTitleFrame = 0;
     float SliderLeft = 0, SliderWidth = 1;
     TArray<FAshHUDMenuHitRow> MenuHitRows;
     friend class FAshHUDMenuRows;
